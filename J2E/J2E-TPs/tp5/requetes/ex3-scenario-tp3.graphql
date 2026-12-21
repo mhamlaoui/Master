@@ -1,0 +1,26 @@
+# Exercice 3 - tout le scenario du TP3 en UNE seule requete
+query ScenarioTP3 {
+  nowPlaying(first: 1) {
+    title
+    cast(first: 1) {
+      character
+      person {
+        name
+        birthday
+        profileUrl(size: W185)
+      }
+    }
+  }
+}
+
+# Les autres champs ajoutes a l'exercice 3
+query ToutLeFilm {
+  film(id: "603") {
+    title
+    runtime
+    genres
+    posterUrl(size: W500)
+    directors { name placeOfBirth }
+    cast(first: 3) { character order person { name birthday placeOfBirth profileUrl } }
+  }
+}

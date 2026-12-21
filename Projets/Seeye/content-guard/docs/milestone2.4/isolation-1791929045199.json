@@ -1,0 +1,7 @@
+{
+  "suite": "isolation",
+  "exit_code": 0,
+  "tests": 12,
+  "junit": "isolation-1791929045199.xml",
+  "log": "isolation-1791929045199.log"
+}

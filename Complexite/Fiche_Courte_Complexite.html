@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complexité : fiche pour l’examen (documents autorisés)</title>
+<meta name="claude:search" content="Fiche imprimable en français pour l’examen de calculabilité et complexité (documents autorisés) : méthodes de rédaction, dénombrabilité, machines de Turing types, machines à registres avec invariants, décidabilité R/RE, arrêt, Rice, castor affairé, PCP, Landau, P, NP, réductions, NP-complétude, corrigés des annales 2023, 2025, 2026.">
+<style>
+:root{--acc:#0e7490;--acc-l:#e3f3f7;--ok:#1f9d55;--ok-l:#eaf7ef;--ko:#c53b3b;--ko-l:#fdf0f0;--warn:#b07800;--warn-l:#fff7e2;--ink:#1a2030;--mut:#5b6577;--line:#cfd6e3;--vio:#6b4fbb;--vio-l:#f3effc}
+*{box-sizing:border-box}
+@page{size:A4;margin:9mm 8mm 10mm}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;color:var(--ink);font-size:9.3pt;line-height:1.32;background:#e9edf3}
+.page{max-width:205mm;margin:12px auto;background:#fff;padding:7mm 7mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.cols{column-count:2;column-gap:5mm;column-rule:1px solid #e2e7ef}
+@media screen and (max-width:760px){.cols{column-count:1}.page{padding:12px}}
+@media print{body{background:#fff}.page{margin:0;padding:0;box-shadow:none;max-width:none}.noprint{display:none}}
+h1{font-size:15pt;margin:0 0 1mm;color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--acc);margin-bottom:2mm;padding-bottom:1mm}
+.top .sub{font-size:8.5pt;color:var(--mut)}
+h2{font-size:10.5pt;margin:2.6mm 0 1.2mm;padding:1mm 2.2mm;background:var(--acc);color:#fff;border-radius:3px;break-after:avoid;column-span:none}
+h2 .n{display:inline-block;background:#fff;color:var(--acc);border-radius:50%;width:5mm;height:5mm;text-align:center;line-height:5mm;font-size:8.5pt;margin-right:1.5mm}
+h2 .src{float:right;font-weight:400;font-size:7.8pt;opacity:.9;margin-top:.6mm}
+h3{font-size:9.6pt;margin:2mm 0 .8mm;color:#0b5468;border-bottom:1px solid #c9dde4;break-after:avoid}
+p{margin:.8mm 0}
+ul,ol{margin:.6mm 0;padding-left:4.2mm}
+li{margin:.25mm 0}
+b{color:#0b2f3a}
+.box{border:1.2px solid var(--line);border-radius:4px;padding:1.2mm 2mm;margin:1.3mm 0;break-inside:avoid;background:#fbfcfe}
+.def{border-color:var(--acc);background:var(--acc-l)}
+.thm{border-color:var(--vio);background:var(--vio-l)}
+.ans{border-left:3px solid var(--ok);border-top:0;border-right:0;border-bottom:0;border-radius:0;background:var(--ok-l)}
+.warn{border-color:var(--ko);background:var(--ko-l)}
+.tip{border-color:var(--warn);background:var(--warn-l)}
+.lab{font-weight:700;font-size:7.6pt;text-transform:uppercase;letter-spacing:.03em;margin-right:1mm}
+.def .lab{color:var(--acc)}.thm .lab{color:var(--vio)}.ans .lab{color:var(--ok)}.warn .lab{color:var(--ko)}.tip .lab{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1mm 0;font-size:8.4pt;break-inside:avoid}
+td,th{border:1px solid #c8d0dd;padding:.5mm 1.2mm;text-align:left;vertical-align:top}
+th{background:#e6eef5}
+table.tm td,table.tm th{text-align:center;font-family:Consolas,"Cascadia Mono",monospace;font-size:8.1pt;padding:.4mm .8mm}
+table.tm td.r{font-family:inherit;text-align:left;color:var(--mut)}
+code,.mono{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.95em}
+pre{font-family:Consolas,"Cascadia Mono",monospace;font-size:7.9pt;line-height:1.28;background:#f3f6fa;border:1px solid var(--line);border-radius:4px;padding:1mm 2mm;margin:1mm 0;white-space:pre-wrap;break-inside:avoid}
+.q{font-weight:700;color:#0b5468}
+.y{color:var(--ok);font-weight:700}.n{color:var(--ko);font-weight:700}
+figure{margin:1mm 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto;max-height:46mm}
+.fig2 figure{flex:0 0 52%}.fig2 figure svg{max-height:75mm}
+figcaption{font-size:7.6pt;color:var(--mut)}
+.fig2{display:flex;gap:2mm;align-items:flex-start;break-inside:avoid}
+.fig2>*{flex:1}
+.k{display:inline-block;font-size:7pt;font-weight:700;color:#fff;background:var(--ko);border-radius:3px;padding:0 1.2mm;vertical-align:1px}
+.k.o{background:var(--warn)}
+.dom{display:inline-flex;flex-direction:column;border:1.5px solid #5b6577;border-radius:3px;margin:0 1px;vertical-align:middle;font-family:Consolas,monospace;text-align:center;font-size:8pt;line-height:1.1}
+.dom span{padding:0 3px}.dom span:first-child{border-bottom:1.5px solid #5b6577;background:var(--acc-l)}
+.pb{break-before:column}
+.noprint{max-width:205mm;margin:10px auto 0;font-size:13px;color:var(--mut);text-align:center}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px;fill:var(--ink)}
+svg .small{font-size:12.5px} svg .mono{font-family:Consolas,monospace} svg .nlab{font-size:14px;font-weight:600}
+svg .elab{paint-order:stroke;stroke:#fff;stroke-width:4px}
+svg .box{fill:#fff;stroke:#5b6577;stroke-width:1.5} svg .box2{fill:#eef2f7;stroke:#5b6577;stroke-width:1.5}
+svg .acc{fill:var(--acc-l);stroke:var(--acc);stroke-width:2} svg .ok{fill:var(--ok-l);stroke:var(--ok);stroke-width:2}
+svg .ko{fill:var(--ko-l);stroke:var(--ko);stroke-width:2} svg .warn{fill:var(--warn-l);stroke:var(--warn);stroke-width:2}
+svg .ln{stroke:#5b6577;stroke-width:1.6;fill:none} svg .ln-acc{stroke:var(--acc);stroke-width:2.6;fill:none}
+svg .ln-ok{stroke:var(--ok);stroke-width:2.4;fill:none} svg .ln-ko{stroke:var(--ko);stroke-width:2.4;fill:none}
+svg .dash{stroke-dasharray:5 4} svg .dashbox{fill:none;stroke:#8a94a6;stroke-width:1.5;stroke-dasharray:6 5}
+svg .fill-acc{fill:var(--acc)} svg .fill-line{fill:#5b6577}
+svg .t-acc{fill:var(--acc)} svg .t-ok{fill:var(--ok)} svg .t-ko{fill:var(--ko)}
+</style></head><body>
+<div class="noprint">Pour imprimer : Ctrl+P → A4, marges « Aucune » ou « Par défaut », cocher « Graphiques d’arrière-plan ».</div>
+<div class="page">
+<div class="top"><h1>Calculabilité &amp; Complexité · fiche d’examen</h1><span class="sub">l’essentiel · annales 2023 / 2025 / 2026</span></div>
+<div class="cols">
+<h2><span class="n">1</span>Machine de Turing + « décidable ? »</h2>
+<h3>aⁿb²ⁿ <span class="k">2025</span> <span class="k">2026</span></h3>
+<table class="tm"><tr><th></th><th>a</th><th>b</th><th>□</th><th class="r">rôle</th></tr>
+<tr><th>q₀</th><td>q₁,□,R</td><td>q<sub>n</sub></td><td>q<sub>y</sub></td><td class="r">efface le 1er a</td></tr>
+<tr><th>q₁</th><td>q₁,a,R</td><td>q₁,b,R</td><td>q₂,□,L</td><td class="r">va au bout</td></tr>
+<tr><th>q₂</th><td>q<sub>n</sub></td><td>q₃,□,L</td><td>q<sub>n</sub></td><td class="r">efface dernier b</td></tr>
+<tr><th>q₃</th><td>q<sub>n</sub></td><td>q₄,□,L</td><td>q<sub>n</sub></td><td class="r">efface avant-dernier b</td></tr>
+<tr><th>q₄</th><td>q₄,a,L</td><td>q₄,b,L</td><td>q₀,□,R</td><td class="r">revient</td></tr></table>
+<p>aⁿbⁿ : supprimer q₃ (q₂ lit b → q₄,□,L).</p>
+<div class="box ans"><span class="lab">Décidable</span> Oui. Un tour remplace a·v·bb par v, et a·v·bb ∈ L ⟺ v ∈ L. Chaque tour efface 3 lettres, donc la machine <b>s’arrête sur toute entrée</b>, en q<sub>y</sub> ssi w ∈ L. Coût O(n²).</div>
+<h3>Nombre pair de 01 <span class="k">2023</span></h3>
+<table class="tm"><tr><th></th><th>0</th><th>1</th><th>□</th><th class="r">sens</th></tr>
+<tr><th>q₀</th><td>q₁,0,R</td><td>q₀,1,R</td><td>q<sub>y</sub></td><td class="r">pair</td></tr>
+<tr><th>q₁</th><td>q₁,0,R</td><td>q₂,1,R</td><td>q<sub>y</sub></td><td class="r">pair, dernier 0</td></tr>
+<tr><th>q₂</th><td>q₃,0,R</td><td>q₂,1,R</td><td>q<sub>n</sub></td><td class="r">impair</td></tr>
+<tr><th>q₃</th><td>q₃,0,R</td><td>q₀,1,R</td><td>q<sub>n</sub></td><td class="r">impair, dernier 0</td></tr></table>
+<div class="box ans"><span class="lab">Décidable</span> Oui. La tête avance à chaque pas, donc la machine s’arrête après |w| + 1 pas. L’état garde la parité des 01 lus.</div>
+<div class="box warn">Ne pas oublier la colonne □ ni le mot vide ε. « Décidable » veut dire : s’arrête <b>toujours</b>.</div>
+
+<h2><span class="n">2</span>Machine à registres + invariant</h2>
+<p>R₀ = entrée, R₁ = résultat, R₂ = temporaire. Notation <code>B: R₀⁻ → … → B ; 0 → X</code> : si R₀ ≠ 0, on retire 1, on fait le corps et on revient en B ; si R₀ = 0, on va en X.</p>
+<h3>n(n+1)/2 <span class="k">2025</span></h3>
+<pre>B: R₀⁻ → R₁⁺ → C ; 0 → fin
+C: R₀⁻ → R₁⁺ → R₂⁺ → C ; 0 → E
+E: R₂⁻ → R₀⁺ → E ; 0 → B</pre>
+<div class="box ans">Invariant en B : <b>R₂ = 0 et R₁ + R₀(R₀+1)/2 = n(n+1)/2</b>. Un tour avec R₀ = v : R₀ = v−1 et R₁ += v, car s + v + (v−1)v/2 = s + v(v+1)/2. Sortie : R₀ = 0. Terminaison : R₀ diminue de 1 à chaque tour.<br>Trace n = 3 : R₁ = 0, 3, 5, 6.</div>
+<h3>2ⁿ <span class="k">2026</span></h3>
+<pre>début: R₁⁺ → B
+B: R₀⁻ → D ; 0 → fin
+D: R₁⁻ → R₂⁺ → R₂⁺ → D ; 0 → E
+E: R₂⁻ → R₁⁺ → E ; 0 → B</pre>
+<div class="box ans">Invariant en B : <b>R₂ = 0 et R₁ · 2<sup>R₀</sup> = 2ⁿ</b>. Un tour : R₀ = v−1 et R₁ = 2p, car 2p·2<sup>v−1</sup> = p·2<sup>v</sup>. Sortie : R₀ = 0. Terminaison : R₀ diminue.<br>Trace n = 3 : R₁ = 1, 2, 4, 8.</div>
+<p><b>Motifs</b> : une boucle = une colonne (R⁻ en haut, sortie 0 à droite). Transfert R₀→R₁ : <code>A: R₀⁻ → R₁⁺ → A</code>. Pour garder R₀ : copier dans R₁ et R₂, puis rendre R₂ à R₀.</p>
+<div class="box def"><span class="lab">Preuve par invariant</span> invariant en B · initialisation · un tour (hérédité) · sortie · terminaison (un entier ≥ 0 qui diminue).</div>
+<h2><span class="n">3</span>Décidabilité, RE <span class="k">2025</span></h2>
+<div class="box def"><b>R</b> : la machine s’arrête toujours et répond juste. <b>RE</b> : la machine s’arrête en q<sub>y</sub> ⟺ w ∈ L (elle peut boucler si w ∉ L).</div>
+<table><tr><th></th><th>R</th><th>RE</th></tr>
+<tr><td>∩</td><td class="y">oui</td><td class="y">oui, M₁ <b>puis</b> M₂</td></tr>
+<tr><td>∪</td><td class="y">oui</td><td class="y">oui, <b>en parallèle</b> (un pas chacune)</td></tr>
+<tr><td>complémentaire</td><td class="y">oui, échanger q<sub>y</sub>/q<sub>n</sub></td><td class="n">non (ARRÊT)</td></tr></table>
+<ul><li><b>L ∈ R ⟺ L ∈ RE et L̄ ∈ RE</b> : lancer les deux machines en alternance.</li>
+<li><b>ARRÊT</b> est dans RE (on simule) mais pas dans R. Son complémentaire n’est pas RE.</li>
+<li><b>Arrêt indécidable</b> : D(x) boucle si S dit « x s’arrête sur x », et s’arrête sinon. D(⟨D⟩) donne une contradiction.</li>
+<li><b>Rice</b> : toute propriété non triviale de <b>L(M)</b> est indécidable (L(M) = ∅ ?, ε ∈ L(M) ?…).</li>
+<li><b>Réduction</b> : de l’arrêt <b>vers</b> Y. Si Y était décidable, l’arrêt le serait.</li></ul>
+<div class="box ans"><span class="lab">Q4 ∩</span> Lancer M₁, puis M₂ si M₁ accepte. On arrive en q<sub>y</sub> ⟺ w ∈ L₁ ∩ L₂.<br>
+<span class="lab">Q5 ∪</span> En parallèle : en série, M₁ peut boucler et M₂ n’est jamais lancée.<br>
+<span class="lab">Q6</span> Les langages RE sont dénombrables : une machine est un mot fini, et M ↦ L(M) est surjective.<br>
+<span class="lab">Q7</span> Les non-RE ne sont pas dénombrables, sinon 𝒫(A*) = RE ∪ non-RE le serait (or la diagonale de Cantor montre que non).</div>
+<p><b>Dénombrable</b> = il existe une injection dans ℕ : ℤ, ℕ², ℚ, A*, programmes. <b>Non dénombrables</b> (diagonale) : 𝒫(ℕ), ℝ, les langages.</p>
+
+<h2><span class="n">4</span>Castor B₂ <span class="k">2025</span> · PCP <span class="k">2026</span></h2>
+<div class="box ans"><span class="lab">Q8</span> Trace pas à pas avec la table de l’énoncé : bande finale 11, <b>T(B₂) = 6</b>.<br>
+<span class="lab">Q9</span> β(2) ≥ 6, car B₂ ∈ 𝓜₂ et β est un max.<br>
+<span class="lab">Q10</span> Si β(n) est connu, on simule M pendant β(n) pas. Si elle ne s’est pas arrêtée, elle ne s’arrêtera jamais.<br>
+<span class="lab">Q11</span> β n’est pas calculable : sinon Q10 déciderait l’arrêt sur bande blanche, qui est indécidable.</div>
+<div class="box ans"><span class="lab">Q3</span> d₂ d₁ d₁ d₃ : U = V = <b>101111110</b>.<br>
+<span class="lab">Q4</span> Non, car |uᵢ| = |vᵢ| : le premier domino 12/21 ou 23/32 crée une différence.<br>
+<span class="lab">Q5</span> PCP ∉ NP, car NP ⊆ décidables et PCP est indécidable.<br>
+<span class="lab">Q6</span> SPCP : oui ⟺ uᵢ = vᵢ pour tout i. <span class="lab">Q7-8</span> On compare lettre à lettre : décidable, et en temps linéaire, donc dans P.</div>
+
+<h2><span class="n">5</span>Complexité, NP-complet <span class="k">2023</span></h2>
+<p><b>f = O(g)</b> : ∃α, n₀, ∀n ≥ n₀, f(n) ≤ α·g(n). Il faut donner α et n₀ (n² + 10 ≤ 2n² dès n₀ = 4).<br>
+<b>Tailles</b> : entier N → O(log N) bits ; graphe à n sommets → O(n² log n) ; k sommets → O(k log n).<br>
+<b>P</b> : temps O(nᵏ) en la <b>taille</b>. <b>NP</b> : un témoin de taille polynomiale, vérifiable en temps polynomial, et aucun faux témoin ne passe.</p>
+<div class="box ans"><span class="lab">Q3</span> {3,4,5,6,7} est la seule 5-clique ; il y a 5 4-cliques et aucune 6-clique (1 et 2 n’ont que 2 voisins).<br>
+<span class="lab">Q8-10</span> Vérifier chaque paire de K coûte O(k²n² log n), donc CLIQUE ∈ NP (témoin : K).<br>
+<span class="lab">3-SAT ≤<sub>p</sub> CLIQUE</span> Un sommet par littéral. Arête entre deux sommets <b>sauf</b> s’ils sont dans la même clause ou contradictoires (x, x̄). On cherche k = nombre de clauses.<br>
+(⇒) Prendre un littéral vrai par clause : ils sont reliés deux à deux.<br>
+(⇐) La clique a un sommet par clause (tiroirs) et ne contient jamais x et x̄ ensemble : rendre ces littéraux vrais.<br>
+La construction est en O(k² log k), polynomiale. Donc CLIQUE est <b>NP-complet</b>.</div>
+<div class="box def"><span class="lab">NP-complet</span> X ∈ NP · construction depuis 3-SAT · sens ⇒ · sens ⇐ · coût polynomial · conclusion. 2-SAT ∈ P.</div>
+</div></div></body></html>

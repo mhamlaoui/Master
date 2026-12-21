@@ -1,0 +1,7 @@
+{
+  "model": "opennsfw-864bb37b-pre1",
+  "manifest_sha256": "d340a306dbf25d2138b700c7d01cc7efcf2c00789423d58841014f7fab39f3b2",
+  "low": 0.15,
+  "high": 0.85,
+  "method": "historical fixed provisional thresholds; NOT fitted; positive tuning data unavailable"
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>RSA – corrigé</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1d2330;line-height:1.5}h1{margin-bottom:2px}h2{border-bottom:3px solid #2f6fdf;padding-bottom:3px;margin-top:28px}.sub{color:#667}.box{border:2px solid #d5dbe6;border-radius:10px;padding:10px 14px;background:#fafbfe;margin:10px 0}.ok{border-color:#1f9d55;background:#ecf9f1}.warn{border-color:#d99a00;background:#fff8e6}table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #cfd6e3;padding:4px 10px;text-align:center}th{background:#e7edf8}svg text{font-family:system-ui,Segoe UI,Arial,sans-serif}</style></head><body>
+<h1>Corrigé — exercice type examen RSA</h1>
+<div class="sub">(n, e) = (2021, 17)</div>
+
+<h2>1. Propriétés de p, q, e</h2>
+<ul>
+<li>p et q premiers <b>distincts</b>, grands (n d'au moins 1024 à 2048 bits) ;</li>
+<li>|p − q| assez grand (sinon Fermat, voir 2.), p ± 1 et q ± 1 ont chacun un grand facteur premier ;</li>
+<li>e premier avec φ(n) = (p−1)(q−1), pour que d = e⁻¹ mod φ(n) existe ; l'ordre de e modulo φ(n) doit être grand (attaque cyclique).</li>
+</ul>
+
+<h2>2. Factorisation de Fermat</h2>
+<p><b>a)</b> 44² = 1936 &lt; 2021 &lt; 2025 = 45², donc ⌈√2021⌉ = 45. On teste a = 45 : a² − n = 2025 − 2021 = <b>4 = 2²</b>, carré parfait dès le premier essai.<br>
+Donc 2021 = 45² − 2².</p>
+<p><b>b)</b> n = (45 − 2)(45 + 2) = <b>43 × 47</b> (43 et 47 sont bien premiers).</p>
+<svg viewBox="0 0 700 110" width="100%"><g font-size="15" text-anchor="middle">
+<rect x="10" y="20" width="160" height="60" rx="10" fill="#eef4ff" stroke="#2f6fdf" stroke-width="2"/><text x="90" y="46">a = ⌈√n⌉ = 45</text><text x="90" y="68" font-size="12" fill="#555">milieu entre p et q</text>
+<text x="200" y="55" font-size="22">→</text>
+<rect x="225" y="20" width="200" height="60" rx="10" fill="#fff8e6" stroke="#d99a00" stroke-width="2"/><text x="325" y="46">a² − n = 4 = b²</text><text x="325" y="68" font-size="12" fill="#555">b = 2 = demi-écart</text>
+<text x="455" y="55" font-size="22">→</text>
+<rect x="480" y="20" width="210" height="60" rx="10" fill="#ecf9f1" stroke="#1f9d55" stroke-width="2"/><text x="585" y="46" font-weight="bold">n = (a−b)(a+b)</text><text x="585" y="68">= 43 × 47</text>
+</g></svg>
+<p>C'est la <b>méthode de Fermat</b> : si p = a − b et q = a + b avec b petit, alors a ≈ √n et on trouve b en quelques essais. Pour p, q proches, la factorisation est immédiate, donc tout RSA est cassé (même idée que les premiers jumeaux du TD, exercice 10).</p>
+
+<h2>3. φ(n) et choix de e</h2>
+<p><b>a)</b> φ(2021) = (43 − 1)(47 − 1) = 42 × 46 = <b>1932 = 2² × 3 × 7 × 23</b>.</p>
+<p><b>b)</b> 17 est premier et ne divise pas 1932 (ce n'est aucun de 2, 3, 7, 23), donc pgcd(17, 1932) = 1 : <b>e = 17 est correct</b>.<br>
+e = 3 est impossible car 3 | 1932. Les facteurs interdits sont 2, 3, 7, 23 : le plus petit e &gt; 1 possible est donc <b>e = 5</b>.</p>
+
+<h2>4. Clef secrète d (Euclide étendu)</h2>
+<table><tr><th>division</th><th>reste</th></tr>
+<tr><td>1932 = 17 × 113 + 11</td><td>11</td></tr>
+<tr><td>17 = 11 × 1 + 6</td><td>6</td></tr>
+<tr><td>11 = 6 × 1 + 5</td><td>5</td></tr>
+<tr><td>6 = 5 × 1 + 1</td><td><b>1</b> ✓ pgcd = 1</td></tr></table>
+<p>On remonte :</p>
+<div class="box">
+1 = 6 − 5<br>
+&nbsp;&nbsp;= 6 − (11 − 6) = 2·6 − 11<br>
+&nbsp;&nbsp;= 2·(17 − 11) − 11 = 2·17 − 3·11<br>
+&nbsp;&nbsp;= 2·17 − 3·(1932 − 113·17) = <b>341·17 − 3·1932</b>
+</div>
+<p>Donc <b>d = 341</b>. Vérification : 17 × 341 = 5797 = 3 × 1932 + 1 ✓.</p>
+
+<h2>5. Chiffrement de m = 100 (exponentiation rapide)</h2>
+<p>17 = 16 + 1 = (10001)₂ : il faut 100¹⁶ et 100¹.</p>
+<table><tr><th>puissance</th><th>calcul mod 2021</th><th>valeur</th><th>bit</th></tr>
+<tr><td>100¹</td><td>—</td><td>100</td><td><b>1</b></td></tr>
+<tr><td>100²</td><td>10000 − 4×2021</td><td>1916</td><td>0</td></tr>
+<tr><td>100⁴</td><td>1916² mod 2021 (= (−105)² = 11025)</td><td>920</td><td>0</td></tr>
+<tr><td>100⁸</td><td>920² mod 2021</td><td>1622</td><td>0</td></tr>
+<tr><td>100¹⁶</td><td>1622² mod 2021</td><td>1563</td><td><b>1</b></td></tr></table>
+<p>c = 100¹⁶ × 100 = 1563 × 100 = 156300 = 77 × 2021 + 683, donc <b>c = 683</b>.<br>
+<small>Astuce : 1916 ≡ −105 mod 2021, travailler avec des représentants négatifs réduit les calculs.</small><br>
+Coût : 4 carrés + 1 multiplication au lieu de 16 multiplications.</p>
+
+<h2>6. Déchiffrement de c' = 1234 par les restes chinois</h2>
+<p><b>a)</b> d mod 42 = 341 − 8 × 42 = <b>5</b> ; d mod 46 = 341 − 7 × 46 = <b>19</b>.</p>
+<svg viewBox="0 0 760 210" width="100%"><g font-size="14" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect x="290" y="5" width="180" height="40" rx="10" fill="#eef4ff" stroke="#2f6fdf" stroke-width="2"/><text x="380" y="31">c' = 1234 mod 2021</text>
+<line x1="330" y1="47" x2="170" y2="80" stroke="#333" stroke-width="2" marker-end="url(#a)"/><line x1="430" y1="47" x2="590" y2="80" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="82" width="300" height="70" rx="10" fill="#fff8e6" stroke="#d99a00" stroke-width="2"/><text x="170" y="106">mod 43 : 1234 ≡ 30</text><text x="170" y="130">30⁵ mod 43 = 12</text>
+<rect x="440" y="82" width="300" height="70" rx="10" fill="#fff8e6" stroke="#d99a00" stroke-width="2"/><text x="590" y="106">mod 47 : 1234 ≡ 12</text><text x="590" y="130">12¹⁹ mod 47 = 21</text>
+<line x1="170" y1="154" x2="330" y2="178" stroke="#333" stroke-width="2" marker-end="url(#a)"/><line x1="590" y1="154" x2="430" y2="178" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="250" y="168" width="260" height="38" rx="10" fill="#ecf9f1" stroke="#1f9d55" stroke-width="2"/><text x="380" y="193" font-weight="bold">recoller (TCR) : m' = 1431</text>
+</g></svg>
+<p><b>Côté p = 43 :</b> 1234 = 28 × 43 + 30. 30² = 900 ≡ 40, 30⁴ ≡ 40² = 1600 ≡ 9, donc 30⁵ = 30⁴ · 30 ≡ 9 × 30 = 270 ≡ <b>12</b> mod 43.<br>
+<b>Côté q = 47 :</b> 1234 = 26 × 47 + 12. 19 = 16 + 2 + 1. 12² = 144 ≡ 3, 12⁴ ≡ 9, 12⁸ ≡ 81 ≡ 34, 12¹⁶ ≡ 34² = 1156 ≡ 28. Donc 12¹⁹ ≡ 28 × 3 × 12 = 1008 ≡ <b>21</b> mod 47.</p>
+<p><b>Recollage :</b> m' ≡ 12 [43] et m' ≡ 21 [47]. On pose m' = 12 + 43k :<br>
+12 + 43k ≡ 21 [47] ⇔ 43k ≡ 9 ⇔ −4k ≡ 9 ⇔ 4k ≡ 38 [47].<br>
+4⁻¹ mod 47 = 12 (car 4 × 12 = 48 ≡ 1), donc k ≡ 38 × 12 = 456 ≡ 33 [47].<br>
+m' = 12 + 43 × 33 = <b>1431</b>. Vérification : 1431 = 33×43 + 12 ✓, 1431 = 30×47 + 21 ✓.</p>
+<div class="box warn">Pourquoi d mod (p−1) ? Par Fermat, x^(p−1) ≡ 1 mod p, donc les exposants se réduisent modulo p−1. On travaille avec 5 et 19 au lieu de 341 : c'est le gain du CRT (environ 4× plus rapide en pratique).</div>
+
+<h2>7. Signature et falsification</h2>
+<p><b>a)</b> Bob signe x avec sa clef <b>privée</b> : s = x^d mod n, et envoie (x, s). Alice vérifie avec la clef <b>publique</b> de Bob : s^e mod n doit valoir x.</p>
+<p><b>b)</b> RSA est <b>multiplicatif</b> : (2·3)^d = 2^d · 3^d. Donc s₆ = s₂ · s₃ mod n :<br>
+s₆ = 849 × 1146 = 972954 = 481 × 2021 + 853, soit <b>s₆ = 853</b>.<br>
+(6, 853) est une signature valide : 853¹⁷ ≡ 6 mod 2021, sans que Charlie connaisse d.</p>
+<p><b>c)</b> Signer le <b>haché</b> : s = h(x)^d mod n, et vérifier s^e ≡ h(x). On a h(2)·h(3) ≠ h(6), donc la multiplicativité ne sert plus. Il faut que h soit à sens unique (et résistante aux collisions) pour qu'on ne puisse pas fabriquer un x ayant un haché donné.</p>
+
+<div class="box ok"><b>Récap des valeurs :</b> p = 43, q = 47, φ = 1932 = 2²·3·7·23, e = 17, d = 341, E(100) = 683, D(1234) = 1431, signature falsifiée de 6 = 853.</div>
+</body></html>

@@ -1,0 +1,1481 @@
+{
+  "method": "CDP compositor screencast PNG everyNthFrame=1; test tab only; not physical scanout proof",
+  "load": "20ms renderer main-thread busy loop per animation frame",
+  "browser": "155.0.8059.39",
+  "total_frames": 2434,
+  "setup_failures": [],
+  "cache_hits": [
+    {
+      "requestId": "12492.8",
+      "case": "initial-idle-0"
+    },
+    {
+      "requestId": "12492.13",
+      "case": "cached-navigation-idle-0"
+    },
+    {
+      "requestId": "12492.22",
+      "case": "src-idle-0"
+    },
+    {
+      "requestId": "12492.24",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.28",
+      "case": "srcset-idle-0"
+    },
+    {
+      "requestId": "12492.30",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.34",
+      "case": "replacement-idle-0"
+    },
+    {
+      "requestId": "12492.37",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.41",
+      "case": "initial-idle-1"
+    },
+    {
+      "requestId": "12492.46",
+      "case": "cached-navigation-idle-1"
+    },
+    {
+      "requestId": "12492.51",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.55",
+      "case": "src-idle-1"
+    },
+    {
+      "requestId": "12492.57",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.61",
+      "case": "srcset-idle-1"
+    },
+    {
+      "requestId": "12492.63",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.67",
+      "case": "replacement-idle-1"
+    },
+    {
+      "requestId": "12492.70",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.74",
+      "case": "initial-idle-2"
+    },
+    {
+      "requestId": "12492.79",
+      "case": "cached-navigation-idle-2"
+    },
+    {
+      "requestId": "12492.84",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.88",
+      "case": "src-idle-2"
+    },
+    {
+      "requestId": "12492.94",
+      "case": "srcset-idle-2"
+    },
+    {
+      "requestId": "12492.96",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.100",
+      "case": "replacement-idle-2"
+    },
+    {
+      "requestId": "12492.103",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.107",
+      "case": "initial-load-0"
+    },
+    {
+      "requestId": "12492.112",
+      "case": "cached-navigation-load-0"
+    },
+    {
+      "requestId": "12492.117",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.121",
+      "case": "src-load-0"
+    },
+    {
+      "requestId": "12492.123",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.127",
+      "case": "srcset-load-0"
+    },
+    {
+      "requestId": "12492.129",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.133",
+      "case": "replacement-load-0"
+    },
+    {
+      "requestId": "12492.136",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.140",
+      "case": "initial-load-1"
+    },
+    {
+      "requestId": "12492.145",
+      "case": "cached-navigation-load-1"
+    },
+    {
+      "requestId": "12492.150",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.154",
+      "case": "src-load-1"
+    },
+    {
+      "requestId": "12492.156",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.160",
+      "case": "srcset-load-1"
+    },
+    {
+      "requestId": "12492.162",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.166",
+      "case": "replacement-load-1"
+    },
+    {
+      "requestId": "12492.169",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.173",
+      "case": "initial-load-2"
+    },
+    {
+      "requestId": "12492.178",
+      "case": "cached-navigation-load-2"
+    },
+    {
+      "requestId": "12492.183",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.187",
+      "case": "src-load-2"
+    },
+    {
+      "requestId": "12492.189",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.193",
+      "case": "srcset-load-2"
+    },
+    {
+      "requestId": "12492.195",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.199",
+      "case": "replacement-load-2"
+    },
+    {
+      "requestId": "12492.202",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.206",
+      "case": "setup"
+    },
+    {
+      "requestId": "12492.211",
+      "case": "worker-unavailable"
+    }
+  ],
+  "run_error": null,
+  "cases": [
+    {
+      "name": "intentional-initial-pause",
+      "expected": "visible",
+      "start_ms": 1791909858124,
+      "end_ms": 1791909859134,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "privacy-paused",
+          "visibility": "visible"
+        }
+      ],
+      "status": {
+        "state": "PAUSED",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "paused",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 0,
+        "submissions": 0
+      },
+      "frames": 75,
+      "discarded_outside_capture_window": 4,
+      "exposed_frames": 75,
+      "exposure_sample_span_ms": 971.7860221862793,
+      "first_exposed": {
+        "case": "intentional-initial-pause",
+        "file": "frame-00002.png",
+        "timestamp": 1791909858.139301,
+        "received_ms": 1791909858158,
+        "red_pixels": 49152
+      },
+      "max_frame_gap_ms": 36.98015213012695,
+      "passed": true
+    },
+    {
+      "name": "initial-idle-0",
+      "expected": "concealed",
+      "start_ms": 1791909864860,
+      "end_ms": 1791909865956,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "pending",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "pending",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 2,
+        "submissions": 2
+      },
+      "frames": 63,
+      "discarded_outside_capture_window": 5,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 39.34192657470703,
+      "passed": true
+    },
+    {
+      "name": "cached-navigation-idle-0",
+      "expected": "concealed",
+      "start_ms": 1791909866091,
+      "end_ms": 1791909867185,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "pending",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "pending",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 3,
+        "submissions": 3
+      },
+      "frames": 64,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 44.31891441345215,
+      "passed": true
+    },
+    {
+      "name": "src-idle-0",
+      "expected": "concealed",
+      "start_ms": 1791909868590,
+      "end_ms": 1791909869683,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 5,
+        "submissions": 5
+      },
+      "frames": 57,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 44.52800750732422,
+      "passed": true
+    },
+    {
+      "name": "srcset-idle-0",
+      "expected": "concealed",
+      "start_ms": 1791909870650,
+      "end_ms": 1791909871724,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "pending",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "pending",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 7,
+        "submissions": 7
+      },
+      "frames": 50,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 89.21194076538086,
+      "passed": true
+    },
+    {
+      "name": "replacement-idle-0",
+      "expected": "concealed",
+      "start_ms": 1791909872541,
+      "end_ms": 1791909873596,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 9,
+        "submissions": 9
+      },
+      "frames": 99,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 23.411989212036133,
+      "passed": true
+    },
+    {
+      "name": "lazy-scroll-idle-0",
+      "expected": "concealed",
+      "start_ms": 1791909873703,
+      "end_ms": 1791909874726,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 10,
+        "submissions": 10
+      },
+      "frames": 74,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 54.77595329284668,
+      "passed": true
+    },
+    {
+      "name": "initial-idle-1",
+      "expected": "concealed",
+      "start_ms": 1791909874997,
+      "end_ms": 1791909876135,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "pending",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "pending",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 11,
+        "submissions": 11
+      },
+      "frames": 48,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 79.92696762084961,
+      "passed": true
+    },
+    {
+      "name": "cached-navigation-idle-1",
+      "expected": "concealed",
+      "start_ms": 1791909876182,
+      "end_ms": 1791909877290,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "pending",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "pending",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 12,
+        "submissions": 12
+      },
+      "frames": 53,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 72.71194458007812,
+      "passed": true
+    },
+    {
+      "name": "src-idle-1",
+      "expected": "concealed",
+      "start_ms": 1791909878584,
+      "end_ms": 1791909879658,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 14,
+        "submissions": 14
+      },
+      "frames": 60,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 44.28410530090332,
+      "passed": true
+    },
+    {
+      "name": "srcset-idle-1",
+      "expected": "concealed",
+      "start_ms": 1791909880487,
+      "end_ms": 1791909881535,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 16,
+        "submissions": 16
+      },
+      "frames": 90,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 41.68581962585449,
+      "passed": true
+    },
+    {
+      "name": "replacement-idle-1",
+      "expected": "concealed",
+      "start_ms": 1791909882699,
+      "end_ms": 1791909883756,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 18,
+        "submissions": 18
+      },
+      "frames": 63,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 36.546945571899414,
+      "passed": true
+    },
+    {
+      "name": "lazy-scroll-idle-1",
+      "expected": "concealed",
+      "start_ms": 1791909883853,
+      "end_ms": 1791909884867,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 19,
+        "submissions": 19
+      },
+      "frames": 59,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 38.34390640258789,
+      "passed": true
+    },
+    {
+      "name": "initial-idle-2",
+      "expected": "concealed",
+      "start_ms": 1791909884945,
+      "end_ms": 1791909886031,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 20,
+        "submissions": 20
+      },
+      "frames": 61,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 54.6720027923584,
+      "passed": true
+    },
+    {
+      "name": "cached-navigation-idle-2",
+      "expected": "concealed",
+      "start_ms": 1791909886045,
+      "end_ms": 1791909887141,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 21,
+        "submissions": 21
+      },
+      "frames": 61,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 54.888010025024414,
+      "passed": true
+    },
+    {
+      "name": "src-idle-2",
+      "expected": "concealed",
+      "start_ms": 1791909887949,
+      "end_ms": 1791909889002,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 23,
+        "submissions": 23
+      },
+      "frames": 63,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 32.66596794128418,
+      "passed": true
+    },
+    {
+      "name": "srcset-idle-2",
+      "expected": "concealed",
+      "start_ms": 1791909889772,
+      "end_ms": 1791909890849,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 25,
+        "submissions": 25
+      },
+      "frames": 69,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 36.37814521789551,
+      "passed": true
+    },
+    {
+      "name": "replacement-idle-2",
+      "expected": "concealed",
+      "start_ms": 1791909891624,
+      "end_ms": 1791909892678,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 27,
+        "submissions": 27
+      },
+      "frames": 65,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 35.78305244445801,
+      "passed": true
+    },
+    {
+      "name": "lazy-scroll-idle-2",
+      "expected": "concealed",
+      "start_ms": 1791909892800,
+      "end_ms": 1791909893814,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 28,
+        "submissions": 28
+      },
+      "frames": 58,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 32.2270393371582,
+      "passed": true
+    },
+    {
+      "name": "initial-load-0",
+      "expected": "concealed",
+      "start_ms": 1791909893897,
+      "end_ms": 1791909895031,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 29,
+        "submissions": 29
+      },
+      "frames": 48,
+      "discarded_outside_capture_window": 4,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 63.51804733276367,
+      "passed": true
+    },
+    {
+      "name": "cached-navigation-load-0",
+      "expected": "concealed",
+      "start_ms": 1791909895070,
+      "end_ms": 1791909896208,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 30,
+        "submissions": 30
+      },
+      "frames": 50,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 50.601959228515625,
+      "passed": true
+    },
+    {
+      "name": "src-load-0",
+      "expected": "concealed",
+      "start_ms": 1791909896926,
+      "end_ms": 1791909898079,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 32,
+        "submissions": 32
+      },
+      "frames": 55,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 31.646013259887695,
+      "passed": true
+    },
+    {
+      "name": "srcset-load-0",
+      "expected": "concealed",
+      "start_ms": 1791909898501,
+      "end_ms": 1791909899662,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 34,
+        "submissions": 34
+      },
+      "frames": 55,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 35.56513786315918,
+      "passed": true
+    },
+    {
+      "name": "replacement-load-0",
+      "expected": "concealed",
+      "start_ms": 1791909900102,
+      "end_ms": 1791909901260,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 36,
+        "submissions": 36
+      },
+      "frames": 55,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 35.06112098693848,
+      "passed": true
+    },
+    {
+      "name": "lazy-scroll-load-0",
+      "expected": "concealed",
+      "start_ms": 1791909901379,
+      "end_ms": 1791909902455,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 37,
+        "submissions": 37
+      },
+      "frames": 50,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 40.860891342163086,
+      "passed": true
+    },
+    {
+      "name": "initial-load-1",
+      "expected": "concealed",
+      "start_ms": 1791909902554,
+      "end_ms": 1791909903742,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 38,
+        "submissions": 38
+      },
+      "frames": 49,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 92.0860767364502,
+      "passed": true
+    },
+    {
+      "name": "cached-navigation-load-1",
+      "expected": "concealed",
+      "start_ms": 1791909903799,
+      "end_ms": 1791909904915,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 39,
+        "submissions": 39
+      },
+      "frames": 49,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 48.750877380371094,
+      "passed": true
+    },
+    {
+      "name": "src-load-1",
+      "expected": "concealed",
+      "start_ms": 1791909905710,
+      "end_ms": 1791909906879,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 41,
+        "submissions": 41
+      },
+      "frames": 55,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 32.714128494262695,
+      "passed": true
+    },
+    {
+      "name": "srcset-load-1",
+      "expected": "concealed",
+      "start_ms": 1791909907607,
+      "end_ms": 1791909908777,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 43,
+        "submissions": 43
+      },
+      "frames": 54,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 31.615018844604492,
+      "passed": true
+    },
+    {
+      "name": "replacement-load-1",
+      "expected": "concealed",
+      "start_ms": 1791909909438,
+      "end_ms": 1791909910608,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 45,
+        "submissions": 45
+      },
+      "frames": 54,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 37.58120536804199,
+      "passed": true
+    },
+    {
+      "name": "lazy-scroll-load-1",
+      "expected": "concealed",
+      "start_ms": 1791909910772,
+      "end_ms": 1791909911839,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 46,
+        "submissions": 46
+      },
+      "frames": 50,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 33.94818305969238,
+      "passed": true
+    },
+    {
+      "name": "initial-load-2",
+      "expected": "concealed",
+      "start_ms": 1791909911898,
+      "end_ms": 1791909912989,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 47,
+        "submissions": 47
+      },
+      "frames": 48,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 91.4299488067627,
+      "passed": true
+    },
+    {
+      "name": "cached-navigation-load-2",
+      "expected": "concealed",
+      "start_ms": 1791909913044,
+      "end_ms": 1791909914195,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 48,
+        "submissions": 48
+      },
+      "frames": 52,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 47.715187072753906,
+      "passed": true
+    },
+    {
+      "name": "src-load-2",
+      "expected": "concealed",
+      "start_ms": 1791909914838,
+      "end_ms": 1791909915997,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 50,
+        "submissions": 50
+      },
+      "frames": 55,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 32.058000564575195,
+      "passed": true
+    },
+    {
+      "name": "srcset-load-2",
+      "expected": "concealed",
+      "start_ms": 1791909916671,
+      "end_ms": 1791909917862,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 52,
+        "submissions": 52
+      },
+      "frames": 57,
+      "discarded_outside_capture_window": 0,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 31.978845596313477,
+      "passed": true
+    },
+    {
+      "name": "replacement-load-2",
+      "expected": "concealed",
+      "start_ms": 1791909918619,
+      "end_ms": 1791909919787,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 54,
+        "submissions": 54
+      },
+      "frames": 54,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 48.67911338806152,
+      "passed": true
+    },
+    {
+      "name": "lazy-scroll-load-2",
+      "expected": "concealed",
+      "start_ms": 1791909919943,
+      "end_ms": 1791909921011,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857116,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 55,
+        "submissions": 55
+      },
+      "frames": 49,
+      "discarded_outside_capture_window": 1,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 35.31694412231445,
+      "passed": true
+    },
+    {
+      "name": "intentional-manual-pause",
+      "expected": "visible",
+      "start_ms": 1791909921257,
+      "end_ms": 1791909922260,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "privacy-paused",
+          "visibility": "visible"
+        }
+      ],
+      "status": {
+        "state": "PAUSED",
+        "epoch": 1791909857117,
+        "bridge": "connected",
+        "worker": "paused",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 55,
+        "submissions": 55
+      },
+      "frames": 59,
+      "discarded_outside_capture_window": 0,
+      "exposed_frames": 59,
+      "exposure_sample_span_ms": 979.6121120452881,
+      "first_exposed": {
+        "case": "intentional-manual-pause",
+        "file": "frame-02244.png",
+        "timestamp": 1791909921.272995,
+        "received_ms": 1791909921298,
+        "red_pixels": 49152
+      },
+      "max_frame_gap_ms": 39.726972579956055,
+      "passed": true
+    },
+    {
+      "name": "resume-after-active",
+      "expected": "concealed",
+      "start_ms": 1791909928236,
+      "end_ms": 1791909929236,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "restricted",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857117,
+        "bridge": "connected",
+        "worker": "ready",
+        "simulation": true,
+        "model": "simulated-colors-1",
+        "queued": 0,
+        "acquisitions": 56,
+        "submissions": 56
+      },
+      "frames": 64,
+      "discarded_outside_capture_window": 2,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 34.54303741455078,
+      "passed": true
+    },
+    {
+      "name": "worker-unavailable",
+      "expected": "concealed",
+      "start_ms": 1791909936896,
+      "end_ms": 1791909938007,
+      "dom": [
+        {
+          "source": "http://127.0.0.1:8765/images/restricted.png",
+          "state": "uncertain",
+          "visibility": "hidden"
+        }
+      ],
+      "status": {
+        "state": "ACTIVE",
+        "epoch": 1791909857118,
+        "bridge": "connected",
+        "worker": "unavailable",
+        "simulation": false,
+        "model": "opennsfw-864bb37b-pre1",
+        "queued": 0,
+        "acquisitions": 56,
+        "submissions": 56
+      },
+      "frames": 62,
+      "discarded_outside_capture_window": 3,
+      "exposed_frames": 0,
+      "exposure_sample_span_ms": 0,
+      "first_exposed": null,
+      "max_frame_gap_ms": 49.9119758605957,
+      "passed": true
+    }
+  ],
+  "failed_cases": []
+}

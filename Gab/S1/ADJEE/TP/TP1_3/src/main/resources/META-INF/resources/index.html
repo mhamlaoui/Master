@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bibliothèque</title>
+</head>
+<body>
+
+    <div id="ajout_livre">
+        <form action="/bibliotheque" method="post">
+            <input id="nomL" name="nomL" type="text" placeholder="Nom du livre">
+            <input id="auteurL" name="auteurL" type="text" placeholder="Auteur du livre">
+            <input id="nbEx" name="nbEx" type="number" placeholder="Nombre d'exemplaire">
+            <input type="submit" value="Ajouter">
+        </form>
+    </div>
+
+    <ul>
+        {#for item in items}
+        <li>{item.key}</li>
+        {/for}
+    </ul>
+
+
+
+</body>
+</html>

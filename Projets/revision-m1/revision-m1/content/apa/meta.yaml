@@ -1,0 +1,31 @@
+code: APA
+name: Algorithmique avancée
+color: "#be185d"
+order: 3
+description: Récursivité, diviser pour régner et théorème maître, programmation dynamique (combinaisons, chaînes de matrices, distance d’édition, découpe, plus longue sous-chaîne commune), algorithmes gloutons et preuves d’optimalité, Dijkstra, TD gloutons (stations-service, attribution des skis), séparation et évaluation (sac à dos, plus proche voisin).
+exam: "Les TD suivent toujours la même démarche de programmation dynamique : sous-problèmes, récurrence, algorithme récursif naïf et sa complexité exponentielle, mémoïsation, graphe des dépendances, algorithme itératif, optimisation mémoire, reconstruction de la solution. Savoir aussi prouver l’optimalité d’un glouton et dérouler une séparation et évaluation."
+chapters:
+  - id: recursivite
+    title: Algorithmes, récursivité et diviser pour régner
+    summary: Définition et propriétés d’un algorithme, exponentiation rapide, formes de récursivité, Ackermann, diviser pour régner, théorème maître, tri rapide, tri fusion, Strassen.
+  - id: dynamique
+    title: La programmation dynamique
+    summary: Sous-structure optimale et chevauchement, les étapes de la méthode, l’exemple des combinaisons de la version naïve à la version en mémoire linéaire, chaînes de matrices et nombres de Catalan.
+  - id: edition
+    title: Distance d’édition (TD 1 et TP 0)
+    summary: Chaîne bruitée, récurrence sur les suffixes, complexité naïve au moins 3^min, redondance, mémoïsation, graphe des dépendances, algorithme itératif, mémoire, reconstruction, clavier intelligent.
+  - id: decoupe
+    title: Découpe de chocolat (TD 2)
+    summary: Modélisation, 2^(n−1) découpes, récurrence T′(n) = max(pᵢ + T′(n − i)), complexité naïve Θ(2ⁿ), mémoïsation et itératif en Θ(n²), reconstruction.
+  - id: souschaine
+    title: Plus longue sous-chaîne commune (TD 3)
+    summary: Sous-chaîne contre sous-séquence, plus long préfixe commun ℓᵢⱼ, récurrence sans choix, dépendances diagonales, complexités, reconstruction et mémoire O(m).
+  - id: glouton
+    title: Algorithmes gloutons
+    summary: Comparaison des méthodes, emplois du temps et preuve par déformation, rendu de monnaie, sous-structure optimale et choix glouton, contre-exemples, algorithme de Dijkstra.
+  - id: tdglouton
+    title: TD gloutons — stations-service et skis
+    summary: Formaliser une solution, choix glouton de la station atteignable la plus éloignée et preuve par déformation, attribution des skis (somme des carrés), contre-exemple du meilleur couple d’abord, preuve par échange et formule 2(r_j − r_{i+1})(s_ω(i+1) − s_{i+1}).
+  - id: separation
+    title: Séparation et évaluation
+    summary: Principe branch and bound, évaluation et séparation, élagage, sac à dos et échec du glouton, kD-tree et plus proche voisin, stratégies d’exploration, approximation.

@@ -1,0 +1,747 @@
+{
+  "browser": "155.0.8059.39",
+  "checks": [
+    "real model labeled in browser and status panel",
+    "cold and warm inference through persistent native host",
+    "20 timed warm requests without browser polling in recorded pipeline timing",
+    "worker crash reports error then clean restart succeeds",
+    "three cold-start pause races: zero post-gate acquisition/submission or accepted late results",
+    "private fixture remains excluded in real mode"
+  ],
+  "steady_samples": [
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": true,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 35.3167,
+        "checksum_ms": 25.90409998083487,
+        "decode_ms": 0.41379997855983675,
+        "decoder_init_ms": 87.65199998742901,
+        "import_ms": 479.52470000018366,
+        "inference_ms": 30.463899980532005,
+        "isolation_setup_ms": 6.3104,
+        "job_assign_resume_ms": 0.9071,
+        "lock_wait_ms": 0.1173,
+        "model_load_ms": 95.80040001310408,
+        "numpy_import_ms": 200.26709997910075,
+        "ort_import_ms": 220.43760001542975,
+        "os_process_create_ms": 33.887,
+        "phase_decoder_plugins_at_ms": 690.3492,
+        "phase_model_checksum_at_ms": 568.788,
+        "phase_model_load_at_ms": 594.5506,
+        "phase_numpy_import_at_ms": 89.2188,
+        "phase_onnxruntime_import_at_ms": 289.42679999999996,
+        "phase_pillow_import_at_ms": 509.88180000000006,
+        "pillow_import_ms": 58.82000000565313,
+        "preprocess_ms": 3.263600025093183,
+        "process_create_ms": 41.990100000000005,
+        "python_ready_ms": 688.8815999845974,
+        "readiness_wait_ms": 778.1264,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 34.312999981921166,
+        "queue_ms": 0.800000011920929,
+        "readiness_ms": 821.9000000059605,
+        "acquisition_ms": 8.300000011920929,
+        "native_ms": 36.79999998211861,
+        "pipeline_ms": 867.9000000059605
+      },
+      "metrics": {
+        "cpu_ms": 656.25,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 33.532399999999996,
+        "decode_ms": 1.0509999992791563,
+        "import_ms": 0,
+        "inference_ms": 28.136799985077232,
+        "model_load_ms": 0,
+        "preprocess_ms": 3.626100020483136,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 32.90950000518933,
+        "queue_ms": 865.8999999761581,
+        "readiness_ms": 0,
+        "acquisition_ms": 8,
+        "native_ms": 35,
+        "pipeline_ms": 909
+      },
+      "metrics": {
+        "cpu_ms": 687.5,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 29.9056,
+        "decode_ms": 0.4044999950565398,
+        "import_ms": 0,
+        "inference_ms": 27.02569999382831,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.025199995841831,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 15.625,
+        "worker_total_ms": 29.521300020860508,
+        "queue_ms": 908.4000000059605,
+        "readiness_ms": 0,
+        "acquisition_ms": 5,
+        "native_ms": 31.5,
+        "pipeline_ms": 944.9000000059605
+      },
+      "metrics": {
+        "cpu_ms": 703.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 31.349,
+        "decode_ms": 0.25969999842345715,
+        "import_ms": 0,
+        "inference_ms": 29.004999989410862,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.594500005012378,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 30.925900005968288,
+        "queue_ms": 941.9000000059605,
+        "readiness_ms": 0,
+        "acquisition_ms": 4,
+        "native_ms": 32.400000005960464,
+        "pipeline_ms": 978.4000000059605
+      },
+      "metrics": {
+        "cpu_ms": 734.375,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 37.3197,
+        "decode_ms": 0.4093000025022775,
+        "import_ms": 0,
+        "inference_ms": 34.34459998970851,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.9345000036992133,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 36.781700007850304,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 7.5,
+        "native_ms": 38.5,
+        "pipeline_ms": 46.19999998807907
+      },
+      "metrics": {
+        "cpu_ms": 765.625,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 36.024899999999995,
+        "decode_ms": 0.36449998151510954,
+        "import_ms": 0,
+        "inference_ms": 31.641899986425415,
+        "model_load_ms": 0,
+        "preprocess_ms": 3.412400023080409,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 35.49959999509156,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 5.300000011920929,
+        "native_ms": 37.099999994039536,
+        "pipeline_ms": 42.400000005960464
+      },
+      "metrics": {
+        "cpu_ms": 796.875,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 40.039199999999994,
+        "decode_ms": 0.37230001180432737,
+        "import_ms": 0,
+        "inference_ms": 36.85199999017641,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.148600004147738,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 39.479299972299486,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 8.600000023841858,
+        "native_ms": 41.099999994039536,
+        "pipeline_ms": 49.70000001788139
+      },
+      "metrics": {
+        "cpu_ms": 828.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 33.87,
+        "decode_ms": 0.3344999859109521,
+        "import_ms": 0,
+        "inference_ms": 30.724799988092855,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.0520000252872705,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 33.2230000058189,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 5.4000000059604645,
+        "native_ms": 35.5,
+        "pipeline_ms": 41
+      },
+      "metrics": {
+        "cpu_ms": 875,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 33.2209,
+        "decode_ms": 0.8320999913848937,
+        "import_ms": 0,
+        "inference_ms": 29.763400001684204,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.954700011992827,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 32.64109999872744,
+        "queue_ms": 0.19999998807907104,
+        "readiness_ms": 0,
+        "acquisition_ms": 7,
+        "native_ms": 34.70000001788139,
+        "pipeline_ms": 41.900000005960464
+      },
+      "metrics": {
+        "cpu_ms": 906.25,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 36.894999999999996,
+        "decode_ms": 0.6422000005841255,
+        "import_ms": 0,
+        "inference_ms": 31.975599995348603,
+        "model_load_ms": 0,
+        "preprocess_ms": 3.3819999953266233,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 36.08750001876615,
+        "queue_ms": 0.10000002384185791,
+        "readiness_ms": 0,
+        "acquisition_ms": 7.299999982118607,
+        "native_ms": 38.5,
+        "pipeline_ms": 46
+      },
+      "metrics": {
+        "cpu_ms": 953.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 45.3499,
+        "decode_ms": 0.38660000427626073,
+        "import_ms": 0,
+        "inference_ms": 41.2458999780938,
+        "model_load_ms": 0,
+        "preprocess_ms": 3.1507000094279647,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 44.8898000176996,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 8.5,
+        "native_ms": 46.5,
+        "pipeline_ms": 55.19999998807907
+      },
+      "metrics": {
+        "cpu_ms": 984.375,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 35.8756,
+        "decode_ms": 0.3093999985139817,
+        "import_ms": 0,
+        "inference_ms": 32.86759997718036,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.1942000021226704,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 35.45630001462996,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 6.4000000059604645,
+        "native_ms": 37.099999994039536,
+        "pipeline_ms": 43.5
+      },
+      "metrics": {
+        "cpu_ms": 1015.625,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 43.0171,
+        "decode_ms": 0.5528999899979681,
+        "import_ms": 0,
+        "inference_ms": 39.098899986129254,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.5729000044520944,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 42.322799999965355,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 9.400000005960464,
+        "native_ms": 44.599999994039536,
+        "pipeline_ms": 54.099999994039536
+      },
+      "metrics": {
+        "cpu_ms": 1062.5,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 36.633199999999995,
+        "decode_ms": 0.25599999935366213,
+        "import_ms": 0,
+        "inference_ms": 34.00909999618307,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.7039999947883189,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 36.06710000894964,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 4.5,
+        "native_ms": 38.099999994039536,
+        "pipeline_ms": 42.69999998807907
+      },
+      "metrics": {
+        "cpu_ms": 1109.375,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 39.0796,
+        "decode_ms": 0.683599995682016,
+        "import_ms": 0,
+        "inference_ms": 35.603900003479794,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.0135999948251992,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 38.39139998308383,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 8.699999988079071,
+        "native_ms": 40.599999994039536,
+        "pipeline_ms": 49.29999998211861
+      },
+      "metrics": {
+        "cpu_ms": 1156.25,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 32.8023,
+        "decode_ms": 0.28989999555051327,
+        "import_ms": 0,
+        "inference_ms": 30.00580001389608,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.8490999937057495,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 32.24590001627803,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 6.5,
+        "native_ms": 36.70000001788139,
+        "pipeline_ms": 43.30000001192093
+      },
+      "metrics": {
+        "cpu_ms": 1187.5,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 35.3301,
+        "decode_ms": 0.370699999621138,
+        "import_ms": 0,
+        "inference_ms": 32.273200020426884,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.13499998790212,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 34.85320002073422,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 7.100000023841858,
+        "native_ms": 37,
+        "pipeline_ms": 44.10000002384186
+      },
+      "metrics": {
+        "cpu_ms": 1218.75,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 42.901300000000006,
+        "decode_ms": 0.360500009264797,
+        "import_ms": 0,
+        "inference_ms": 38.91000000294298,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.9888999997638166,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 42.37949999514967,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 9.599999994039536,
+        "native_ms": 44.5,
+        "pipeline_ms": 54.19999998807907
+      },
+      "metrics": {
+        "cpu_ms": 1265.625,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 31.8287,
+        "decode_ms": 0.3674000035971403,
+        "import_ms": 0,
+        "inference_ms": 29.13599999737926,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.807699998607859,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 31.383900000946596,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 6.4000000059604645,
+        "native_ms": 32.80000001192093,
+        "pipeline_ms": 39.20000001788139
+      },
+      "metrics": {
+        "cpu_ms": 1296.875,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 31.064,
+        "decode_ms": 0.5258999881334603,
+        "import_ms": 0,
+        "inference_ms": 27.281899994704872,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.5991000002250075,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 31.25,
+        "worker_total_ms": 30.52260002004914,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 6,
+        "native_ms": 32.10000002384186,
+        "pipeline_ms": 38.20000001788139
+      },
+      "metrics": {
+        "cpu_ms": 1328.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 30.0186,
+        "decode_ms": 0.36169998929835856,
+        "import_ms": 0,
+        "inference_ms": 27.092000003904104,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.9138000207021832,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 15.625,
+        "worker_total_ms": 29.43779999623075,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 5.199999988079071,
+        "native_ms": 31.19999998807907,
+        "pipeline_ms": 36.39999997615814
+      },
+      "metrics": {
+        "cpu_ms": 1343.75,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 29.782300000000003,
+        "decode_ms": 0.248999975156039,
+        "import_ms": 0,
+        "inference_ms": 27.07360000931658,
+        "model_load_ms": 0,
+        "preprocess_ms": 1.9776000117417425,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 15.625,
+        "worker_total_ms": 29.367899987846613,
+        "queue_ms": 0.10000002384185791,
+        "readiness_ms": 0,
+        "acquisition_ms": 6.5,
+        "native_ms": 30.799999982118607,
+        "pipeline_ms": 37.400000005960464
+      },
+      "metrics": {
+        "cpu_ms": 1359.375,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 88.4848,
+        "decode_ms": 0.8051999902818352,
+        "import_ms": 0,
+        "inference_ms": 82.75120001053438,
+        "model_load_ms": 0,
+        "preprocess_ms": 4.031999997096136,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 78.125,
+        "worker_total_ms": 87.7405000210274,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 7.700000017881393,
+        "native_ms": 89.89999997615814,
+        "pipeline_ms": 97.59999999403954
+      },
+      "metrics": {
+        "cpu_ms": 1437.5,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 64.5738,
+        "decode_ms": 0.4115999909117818,
+        "import_ms": 0,
+        "inference_ms": 61.020599998300895,
+        "model_load_ms": 0,
+        "preprocess_ms": 2.463799988618121,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 62.5,
+        "worker_total_ms": 64.00300000677817,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 7.399999976158142,
+        "native_ms": 66.10000002384186,
+        "pipeline_ms": 73.5
+      },
+      "metrics": {
+        "cpu_ms": 1500,
+        "exit_code": 259,
+        "peak_commit_bytes": 95285248,
+        "peak_working_set_bytes": 116731904,
+        "pid": 17332,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    }
+  ],
+  "pause_races": [
+    {
+      "automation_pause_click_ms": 332.9336000000003,
+      "acquisitions_after_gate": 0,
+      "submissions_after_gate": 0,
+      "late_results_accepted": 0
+    },
+    {
+      "automation_pause_click_ms": 1770.7615000000005,
+      "acquisitions_after_gate": 0,
+      "submissions_after_gate": 0,
+      "late_results_accepted": 0
+    },
+    {
+      "automation_pause_click_ms": 1983.3556000000026,
+      "acquisitions_after_gate": 0,
+      "submissions_after_gate": 0,
+      "late_results_accepted": 0
+    }
+  ],
+  "accuracy_validated": false
+}

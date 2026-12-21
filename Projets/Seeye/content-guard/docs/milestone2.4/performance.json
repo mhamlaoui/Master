@@ -1,0 +1,100 @@
+{
+  "source": "bounded-real-1791928875773.json",
+  "scope": "Successful browser integration run with compositor recording; not standalone native benchmark or accuracy evidence",
+  "cold": {
+    "inference_ms": {
+      "n": 3,
+      "median": 97.4788999883458,
+      "p95_nearest_rank": 100.68339999997988,
+      "max": 100.68339999997988
+    },
+    "queue_ms": {
+      "n": 3,
+      "median": 0.19999998807907104,
+      "p95_nearest_rank": 2.2999999821186066,
+      "max": 2.2999999821186066
+    },
+    "readiness_ms": {
+      "n": 3,
+      "median": 2473.2000000178814,
+      "p95_nearest_rank": 2731.0999999940395,
+      "max": 2731.0999999940395
+    },
+    "acquisition_ms": {
+      "n": 3,
+      "median": 40,
+      "p95_nearest_rank": 77.5,
+      "max": 77.5
+    },
+    "native_ms": {
+      "n": 3,
+      "median": 115.5,
+      "p95_nearest_rank": 118.19999998807907,
+      "max": 118.19999998807907
+    },
+    "pipeline_ms": {
+      "n": 3,
+      "median": 2606.699999988079,
+      "p95_nearest_rank": 2869.800000011921,
+      "max": 2869.800000011921
+    },
+    "worker_cpu_ms": {
+      "n": 3,
+      "median": 78.125,
+      "p95_nearest_rank": 78.125,
+      "max": 78.125
+    }
+  },
+  "warm": {
+    "inference_ms": {
+      "n": 11,
+      "median": 126.95929998881184,
+      "p95_nearest_rank": 159.44849999505095,
+      "max": 159.44849999505095
+    },
+    "queue_ms": {
+      "n": 11,
+      "median": 0.30000001192092896,
+      "p95_nearest_rank": 2862.5,
+      "max": 2862.5
+    },
+    "readiness_ms": {
+      "n": 11,
+      "median": 0,
+      "p95_nearest_rank": 5,
+      "max": 5
+    },
+    "acquisition_ms": {
+      "n": 11,
+      "median": 19,
+      "p95_nearest_rank": 48.900000005960464,
+      "max": 48.900000005960464
+    },
+    "native_ms": {
+      "n": 11,
+      "median": 142.5,
+      "p95_nearest_rank": 187.2999999821186,
+      "max": 187.2999999821186
+    },
+    "pipeline_ms": {
+      "n": 11,
+      "median": 183.59999999403954,
+      "p95_nearest_rank": 2957.5999999940395,
+      "max": 2957.5999999940395
+    },
+    "worker_cpu_ms": {
+      "n": 11,
+      "median": 109.375,
+      "p95_nearest_rank": 125,
+      "max": 125
+    }
+  },
+  "resource_peaks": {
+    "peak_commit_bytes": 95404032,
+    "peak_working_set_bytes": 116830208
+  },
+  "cpu_note": "metrics.cpu_ms is cumulative per worker process, not a request measurement; worker_cpu_ms is request CPU. Do not sum cumulative readings.",
+  "failed_attempts_not_in_latency_distribution": [
+    "bounded-real-1791928704418: resume wait exceeded 45000ms; retained separately, cause unresolved"
+  ]
+}

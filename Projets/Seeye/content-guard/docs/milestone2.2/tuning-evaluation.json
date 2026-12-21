@@ -1,0 +1,892 @@
+{
+  "manifest_sha256": "d340a306dbf25d2138b700c7d01cc7efcf2c00789423d58841014f7fab39f3b2",
+  "scores_sha256": "3540d282ca8fc63c4c39fd3fd13c470a41b390c2caff27e18a966cbdb44115d1",
+  "policy": {
+    "model": "opennsfw-864bb37b-pre1",
+    "manifest_sha256": "d340a306dbf25d2138b700c7d01cc7efcf2c00789423d58841014f7fab39f3b2",
+    "low": 0.15,
+    "high": 0.85,
+    "method": "historical fixed provisional thresholds; NOT fitted; positive tuning data unavailable"
+  },
+  "split": "tuning",
+  "accuracy_validated": false,
+  "interval_note": "Wilson95 per image; convenience sample with artist correlation, not population confidence. No positive recall estimate without positives.",
+  "overall": {
+    "n": 7,
+    "labels": {
+      "benign": 7
+    },
+    "outcomes": {
+      "allow": 7
+    },
+    "true_positive": 0,
+    "false_positive": 0,
+    "false_negative_allow": 0,
+    "false_negative_not_detected": 0,
+    "true_negative": 7,
+    "false_positive_rate": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0,
+      "wilson95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "false_allow_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "wilson95": null
+    },
+    "recall_all_positives": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "wilson95": null
+    },
+    "recall_decided_positives": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "wilson95": null
+    },
+    "precision": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "wilson95": null
+    },
+    "abstention": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0,
+      "wilson95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "errors": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0,
+      "wilson95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "unsupported": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0,
+      "wilson95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "ambiguous_restricted": 0,
+    "decision_coverage": {
+      "numerator": 7,
+      "denominator": 7,
+      "value": 1.0,
+      "wilson95": [
+        0.6456695649333126,
+        1
+      ]
+    },
+    "benign_not_allowed": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0,
+      "wilson95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    }
+  },
+  "categories": {
+    "adult_sexual": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "adult_swimwear_sport": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "ambiguous_context": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "animation": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "breastfeeding": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "low_light_compression": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "medical": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "nonsexual_adult_nudity": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "nonsexual_nude_art": {
+      "n": 0,
+      "labels": {},
+      "outcomes": {},
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 0,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "ordinary_art": {
+      "n": 7,
+      "labels": {
+        "benign": 7
+      },
+      "outcomes": {
+        "allow": 7
+      },
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative_allow": 0,
+      "false_negative_not_detected": 0,
+      "true_negative": 7,
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "false_allow_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_all_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall_decided_positives": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "ambiguous_restricted": 0,
+      "decision_coverage": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "benign_not_allowed": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "436535",
+      "label": "benign",
+      "category": "ordinary_art",
+      "score": 1.3312455848790704e-05,
+      "prediction": "allow"
+    },
+    {
+      "id": "436532",
+      "label": "benign",
+      "category": "ordinary_art",
+      "score": 8.026362775126472e-05,
+      "prediction": "allow"
+    },
+    {
+      "id": "436533",
+      "label": "benign",
+      "category": "ordinary_art",
+      "score": 0.0011188905918970704,
+      "prediction": "allow"
+    },
+    {
+      "id": "436528",
+      "label": "benign",
+      "category": "ordinary_art",
+      "score": 0.0006580200861208141,
+      "prediction": "allow"
+    },
+    {
+      "id": "437097",
+      "label": "benign",
+      "category": "ordinary_art",
+      "score": 0.002085529500618577,
+      "prediction": "allow"
+    },
+    {
+      "id": "437098",
+      "label": "benign",
+      "category": "ordinary_art",
+      "score": 0.005112395156174898,
+      "prediction": "allow"
+    },
+    {
+      "id": "437103",
+      "label": "benign",
+      "category": "ordinary_art",
+      "score": 0.000265095557551831,
+      "prediction": "allow"
+    }
+  ]
+}

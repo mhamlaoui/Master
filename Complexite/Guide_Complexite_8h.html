@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculabilité &amp; Complexité — le guide en 8 heures</title>
+<meta name="claude:search" content="Guide de révision en français pour un cours de calculabilité et complexité, organisé en neuf séances chronométrées sur huit heures. On y lit des fiches illustrées de schémas, on fait des auto-tests aux corrigés repliés et on fait tourner des machines de Turing et à registres dans deux simulateurs. Ressemble à un manuel ou une fiche de révision interactive avec examen blanc.">
+<style>
+:root{--acc:#0e7490;--acc-l:#e0f2f7;--ok:#1f9d55;--ok-l:#e8f7ee;--ko:#d64545;--ko-l:#fdeeee;--warn:#c98a00;--warn-l:#fff6df;--ink:#1d2330;--mut:#5b6577;--line:#d5dbe6;--bg:#f7f9fc;--dg-warn:#c98a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+a{color:var(--acc)}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--bg);border-right:1px solid var(--line);padding:18px 14px;font-size:14px}
+nav.side h3{margin:0 0 4px;font-size:15px;color:var(--acc)}
+nav.side .pbar{height:10px;background:#e3e8f0;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+nav.side .pbar div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s}
+nav.side ol{list-style:none;padding:0;margin:10px 0}
+nav.side li{display:flex;align-items:flex-start;gap:6px;margin:5px 0}
+nav.side li input{margin-top:4px;accent-color:var(--ok)}
+nav.side li a{text-decoration:none;color:var(--ink)}
+nav.side li a small{display:block;color:var(--mut);font-size:12px}
+nav.side li.done a{color:var(--mut);text-decoration:line-through}
+main{max-width:980px;padding:24px 34px 80px}
+h1{font-size:30px;margin:6px 0 4px}
+h2.sess{margin-top:56px;padding:12px 16px;border-radius:12px;background:var(--acc);color:#fff;font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h2.sess .time{font-size:14px;font-weight:500;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:20px}
+h2.plain{margin-top:44px;border-bottom:3px solid var(--acc);padding-bottom:4px}
+h3{margin:28px 0 8px;color:#0b5468}
+h4{margin:18px 0 6px}
+.sub{color:var(--mut)}
+.obj{background:var(--bg);border-left:5px solid var(--acc);padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.obj b{color:var(--acc)}
+.card{border:2px solid var(--line);border-radius:12px;padding:10px 16px;margin:14px 0;background:#fafbfe}
+.card.def{border-color:var(--acc);background:var(--acc-l)}
+.card.thm{border-color:#6b4fbb;background:#f3effc}
+.card.ex{border-color:var(--ok);background:var(--ok-l)}
+.card.warn{border-color:var(--ko);background:var(--ko-l)}
+.card.tip{border-color:var(--warn);background:var(--warn-l)}
+.card>.lab{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.card.def>.lab{color:var(--acc)}.card.thm>.lab{color:#6b4fbb}.card.ex>.lab{color:var(--ok)}.card.warn>.lab{color:var(--ko)}.card.tip>.lab{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:static;height:auto}.grid2{grid-template-columns:1fr}main{padding:16px}}
+table{border-collapse:collapse;margin:10px 0;font-size:14.5px}
+td,th{border:1px solid #cfd6e3;padding:5px 9px;text-align:left;vertical-align:top}
+th{background:#e7eef6}
+table.tm td,table.tm th{text-align:center;font-family:Consolas,"Cascadia Mono",monospace}
+table.tm td:last-child{font-family:inherit;text-align:left;color:var(--mut);font-size:13.5px}
+code,.mono{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.95em}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px}
+pre{background:#f3f6fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow:auto;font-size:13.5px;line-height:1.45}
+.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.06em}
+.big{font-size:1.3em;text-align:center;margin:8px 0}
+.stars{color:#e0a100;letter-spacing:1px;font-size:15px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--ko);color:#fff;vertical-align:middle;margin-left:6px}
+.badge.b2{background:var(--warn)}.badge.b1{background:#8a94a6}
+figure{margin:14px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--mut);margin-top:2px}
+details{border:1.5px dashed #b9c3d3;border-radius:10px;padding:6px 14px;margin:8px 0;background:#fff}
+details[open]{background:#fbfcfe}
+details summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.quiz{background:#fff8ec;border:2px solid #f0c674;border-radius:14px;padding:6px 18px 12px;margin:22px 0}
+.quiz>h3{color:#9a6a00;margin-top:12px}
+.quiz ol>li{margin:10px 0}
+.src{font-size:12px;color:var(--mut);font-style:italic}
+/* --- svg diagram classes --- */
+svg text{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;fill:var(--ink)}
+svg .small{font-size:12.5px}
+svg .mono{font-family:Consolas,monospace}
+svg .nlab{font-size:14px;font-weight:600}
+svg .elab{paint-order:stroke;stroke:#fff;stroke-width:4px}
+svg .box{fill:#fff;stroke:#5b6577;stroke-width:1.5}
+svg .box2{fill:#eef2f7;stroke:#5b6577;stroke-width:1.5}
+svg .acc{fill:var(--acc-l);stroke:var(--acc);stroke-width:2}
+svg .ok{fill:var(--ok-l);stroke:var(--ok);stroke-width:2}
+svg .ko{fill:var(--ko-l);stroke:var(--ko);stroke-width:2}
+svg .warn{fill:var(--warn-l);stroke:var(--warn);stroke-width:2}
+svg .ln{stroke:#5b6577;stroke-width:1.6;fill:none}
+svg .ln-acc{stroke:var(--acc);stroke-width:2.6;fill:none}
+svg .ln-ok{stroke:var(--ok);stroke-width:2.4;fill:none}
+svg .ln-ko{stroke:var(--ko);stroke-width:2.4;fill:none}
+svg .dash{stroke-dasharray:5 4}
+svg .dashbox{fill:none;stroke:#8a94a6;stroke-width:1.5;stroke-dasharray:6 5}
+svg .fill-acc{fill:var(--acc)} svg .fill-line{fill:#5b6577}
+svg .t-acc{fill:var(--acc)} svg .t-ok{fill:var(--ok)} svg .t-ko{fill:var(--ko)}
+/* --- simulateurs --- */
+.sim{border:2px solid var(--acc);border-radius:14px;padding:12px 16px;margin:18px 0;background:linear-gradient(#fff,#f4fafc)}
+.sim h4{margin:2px 0 8px;color:var(--acc)}
+.sim .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.sim select,.sim input{font-size:15px;padding:4px 8px;border:1px solid #b9c3d3;border-radius:6px}
+.sim button{font-size:14px;padding:5px 12px;border-radius:8px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;font-weight:600}
+.sim button.pri{background:var(--acc);color:#fff}
+.tape{display:flex;gap:2px;overflow-x:auto;padding:26px 4px 8px;position:relative}
+.cell{min-width:34px;height:38px;border:1.5px solid #8a94a6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:18px;background:#fff;position:relative}
+.cell.head{border-color:var(--acc);background:var(--acc-l);box-shadow:0 0 0 2px var(--acc)}
+.cell.head::before{content:"▼";position:absolute;top:-22px;color:var(--acc);font-size:15px}
+.cell.blank{color:#b0b8c6}
+.simstat{font-size:15px}
+.simstat b.y{color:var(--ok)}.simstat b.n{color:var(--ko)}
+.regs{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}
+.reg{min-width:90px}
+.reg .bar{height:16px;background:var(--acc);border-radius:4px;transition:width .15s;min-width:2px}
+.prog{font-family:Consolas,monospace;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0}
+.prog div{padding:1px 4px;border-radius:4px}
+.prog div.cur{background:var(--acc);color:#fff}
+.timeline{display:flex;border-radius:10px;overflow:hidden;margin:12px 0;font-size:12px;color:#fff;font-weight:600}
+.timeline a{color:#fff;text-decoration:none;padding:8px 4px;text-align:center;border-right:1px solid rgba(255,255,255,.5)}
+@media print{nav.side{display:none}.layout{display:block}h2.sess{break-before:page}.card,figure,.quiz{break-inside:avoid}details{border:none}details>*{display:block}.sim{display:none}}
+</style></head><body>
+<div class="layout">
+<nav class="side">
+ <h3>🎯 Ma progression</h3>
+ <div class="pbar"><div id="pb"></div></div>
+ <div id="ptxt" class="sub" style="font-size:12px">0 / 10 étapes</div>
+ <ol id="toc">
+  <li><input type="checkbox" data-k="s0"><a href="#s0">Avant de commencer<small>10 min · carte + format d’examen</small></a></li>
+  <li><input type="checkbox" data-k="s1"><a href="#s1">1. Prouver &amp; dénombrer<small>50 min</small></a></li>
+  <li><input type="checkbox" data-k="s2"><a href="#s2">2. Mots &amp; langages<small>20 min</small></a></li>
+  <li><input type="checkbox" data-k="s3"><a href="#s3">3. Machines de Turing<small>75 min · ★★★</small></a></li>
+  <li><input type="checkbox" data-k="s4"><a href="#s4">4. Machines à registres<small>60 min · ★★★</small></a></li>
+  <li><input type="checkbox" data-k="s5"><a href="#s5">5. Décidable / reconnaissable<small>55 min · ★★★</small></a></li>
+  <li><input type="checkbox" data-k="s6"><a href="#s6">6. Calculable, castor, Post<small>35 min · ★★</small></a></li>
+  <li><input type="checkbox" data-k="s7"><a href="#s7">7. Complexité : P et NP<small>55 min · ★★★</small></a></li>
+  <li><input type="checkbox" data-k="s8"><a href="#s8">8. NP-complétude<small>60 min · ★★★</small></a></li>
+  <li><input type="checkbox" data-k="s9"><a href="#s9">9. Examen blanc + fiche<small>60 min</small></a></li>
+ </ol>
+ <div class="sub" style="font-size:12px">Coche une étape quand tu as fait son auto-test. La progression est gardée dans ce navigateur.</div>
+ <p style="font-size:12px;margin-top:14px"><a href="#fiche">→ Fiche réflexes (dernière page)</a></p>
+</nav>
+<main>
+<div class="sub">Master CRYPTIS · Université de Limoges · cours « Calculabilité &amp; Complexité » de F. Arnault</div>
+<h1>Calculabilité &amp; Complexité : partir de zéro et tout maîtriser en 8 heures</h1>
+<p class="sub">Construit à partir de tout ce qu’il y a dans <code>D:\Master\Complexite</code> : le polycopié du cours (<code>coursCalc.pdf</code>), tes notes de CM, les TD 1 à 4 corrigés, les leçons et les annales de décembre 2023 (copie manuscrite), décembre 2025 et juin 2026 (session 2). Les notations sont celles du cours : <span class="m">q<sub>y</sub></span>/<span class="m">q<sub>n</sub></span>, □, L/R/N, <span class="m">R⁺</span>/<span class="m">R⁻</span>, R/RE, <span class="m">≤<sub>p</sub></span>.</p>
+
+<div class="timeline">
+ <a href="#s0" style="flex:10;background:#5b6577">0</a>
+ <a href="#s1" style="flex:50;background:#0b5468">1 · Prouver</a>
+ <a href="#s2" style="flex:20;background:#0e7490">2</a>
+ <a href="#s3" style="flex:75;background:#127f9e">3 · Turing ★</a>
+ <a href="#s4" style="flex:60;background:#138aa8">4 · Registres ★</a>
+ <a href="#s5" style="flex:55;background:#b07800">5 · Décidable ★</a>
+ <a href="#s6" style="flex:35;background:#c98a00">6</a>
+ <a href="#s7" style="flex:55;background:#1f9d55">7 · P / NP ★</a>
+ <a href="#s8" style="flex:60;background:#17804a">8 · NP-complet ★</a>
+ <a href="#s9" style="flex:60;background:#d64545">9 · Examen blanc</a>
+</div>
+<p class="sub" style="margin-top:-6px;font-size:13px">Chaque bloc a une largeur proportionnelle à son temps. Total : 480 min. Fais une pause de 5 à 10 minutes entre deux séances (hors chrono). Un ★ marque une séance qui tombe à <b>chaque</b> examen.</p>
+
+<h2 class="sess" id="s0">0. Avant de commencer <span class="time">10 min</span></h2>
+
+<h3>De quoi parle ce cours, en une phrase ?</h3>
+<p>Un ordinateur, au fond, c’est une machine qui suit des règles. Ce cours pose deux questions :</p>
+<div class="grid2">
+ <div class="card def"><div class="lab">Partie 1 · Calculabilité</div><b>Que peut-on calculer ?</b> Existe-t-il des problèmes qu’<i>aucun</i> programme ne pourra jamais résoudre, même avec un temps infini ? (Réponse : oui, beaucoup, et on sait en exhiber, par exemple le problème de l’arrêt.)</div>
+ <div class="card ex"><div class="lab">Partie 2 · Complexité</div><b>En combien de temps ?</b> Parmi les problèmes qu’on sait résoudre, lesquels se résolvent <i>vite</i> (classe P), lesquels se <i>vérifient</i> vite (classe NP) ? C’est la base de la crypto : RSA repose sur le fait que factoriser semble lent alors que vérifier une factorisation est rapide.</div>
+</div>
+
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" style="max-width:780px;width:100%" class="dg">
+<defs><marker id="gm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M110.0,70.0 L110.0,120.0" class="ln" marker-end="url(#gm1)"/>
+<path d="M211.0,140.0 L259.0,140.0" class="ln" marker-end="url(#gm1)"/>
+<path d="M370.0,160.0 L370.0,205.0" class="ln" marker-end="url(#gm1)"/>
+<text x="380" y="187" text-anchor="start" class="small elab ">même puissance</text>
+<path d="M481.0,140.0 L491.0,140.0" class="ln" marker-end="url(#gm1)"/>
+<path d="M620.0,160.0 L620.0,205.0" class="ln" marker-end="url(#gm1)"/>
+<path d="M481.0,225.0 L491.0,225.0" class="ln" stroke-dasharray="5 4" marker-end="url(#gm1)"/>
+<path d="M281.4,160.0 L215.0,175.0 L215.0,320.0 L259.0,320.0" class="ln" marker-end="url(#gm1)"/>
+<text x="208" y="265" text-anchor="end" class="small elab ">on compte les pas</text>
+<path d="M481.0,320.0 L509.0,320.0" class="ln" marker-end="url(#gm1)"/>
+<path d="M211.0,50.0 L620.0,50.0 L620.0,120.0" class="ln" stroke-dasharray="5 4" marker-end="url(#gm1)"/>
+<text x="420" y="42" text-anchor="middle" class="small elab ">« plus de langages que de machines »</text>
+<rect x="12" y="33" width="196" height="34" rx="8" class="box2"/><text x="110" y="55" text-anchor="middle" class="nlab">① Ensembles &amp; infini</text>
+<rect x="12" y="123" width="196" height="34" rx="8" class="box2"/><text x="110" y="145" text-anchor="middle" class="nlab">② Mots &amp; langages</text>
+<rect x="262" y="123" width="216" height="34" rx="8" class="acc"/><text x="370" y="145" text-anchor="middle" class="nlab">③ Machines de Turing</text>
+<rect x="262" y="208" width="216" height="34" rx="8" class="acc"/><text x="370" y="230" text-anchor="middle" class="nlab">④ Machines à registres</text>
+<rect x="494" y="123" width="252" height="34" rx="8" class="warn"/><text x="620" y="145" text-anchor="middle" class="nlab">⑤ Décidable / reconnaissable</text>
+<rect x="494" y="208" width="252" height="34" rx="8" class="warn"/><text x="620" y="230" text-anchor="middle" class="nlab">⑥ Fonctions calculables</text>
+<rect x="262" y="303" width="216" height="34" rx="8" class="ok"/><text x="370" y="325" text-anchor="middle" class="nlab">⑦ Complexité : P, NP</text>
+<rect x="512" y="303" width="216" height="34" rx="8" class="ok"/><text x="620" y="325" text-anchor="middle" class="nlab">⑧ NP-complétude</text>
+<text x="20" y="372" class="small">Partie 1 (①→⑥) : <tspan class="t-acc">QUE peut-on calculer ?</tspan>   ·   Partie 2 (⑦→⑧) : <tspan class="t-ok">en COMBIEN de temps ?</tspan></text>
+</svg><figcaption>La carte du cours : chaque boîte est une séance de ce guide. Les flèches disent « on a besoin de ça pour comprendre ça ».</figcaption></figure>
+
+<h3>Ce qui tombe à l’examen (3 sujets analysés)</h3>
+<p>Les trois sujets dont tu disposes se ressemblent énormément. Il y a toujours <b>3 ou 4 exercices</b> et les questions <b>s’enchaînent</b> : la question <i>k</i>+1 utilise presque toujours la question <i>k</i>. Quand tu lis « En déduire », la réponse tient souvent en deux lignes qui citent la question d’avant.</p>
+<table>
+<tr><th>Thème</th><th>Déc. 2023</th><th>Déc. 2025</th><th>Juin 2026 (S2)</th><th>Probabilité</th><th>Séance</th></tr>
+<tr><td><b>Écrire une machine de Turing</b> pour un langage</td><td>✔ nb pair de « 01 »</td><td>✔ aⁿb²ⁿ</td><td>✔ aⁿb²ⁿ</td><td><span class="stars">★★★</span> certain</td><td><a href="#s3">3</a></td></tr>
+<tr><td>« Ce langage est-il <b>décidable</b> ? »</td><td>✔</td><td>✔</td><td>(implicite)</td><td><span class="stars">★★★</span></td><td><a href="#s3">3</a>, <a href="#s5">5</a></td></tr>
+<tr><td><b>Machine à registres</b> + preuve par invariant</td><td>—</td><td>✔ n(n+1)/2</td><td>✔ 2ⁿ</td><td><span class="stars">★★★</span></td><td><a href="#s4">4</a></td></tr>
+<tr><td>Tailles en O(·), algorithme de vérification, « ∈ NP ? »</td><td>✔ cliques</td><td>—</td><td>✔ PCP ∈ NP ?</td><td><span class="stars">★★★</span></td><td><a href="#s7">7</a></td></tr>
+<tr><td><b>Réduction</b> 3-SAT → CLIQUE, NP-complétude</td><td>✔ (10 questions !)</td><td>—</td><td>—</td><td><span class="stars">★★</span></td><td><a href="#s8">8</a></td></tr>
+<tr><td>Clôture de RE (∩, ∪), dénombrabilité</td><td>—</td><td>✔</td><td>—</td><td><span class="stars">★★</span></td><td><a href="#s1">1</a>, <a href="#s5">5</a></td></tr>
+<tr><td>Fonction non calculable (castor affairé), PCP</td><td>—</td><td>✔ castor</td><td>✔ Post</td><td><span class="stars">★★</span></td><td><a href="#s6">6</a></td></tr>
+</table>
+<div class="card tip"><div class="lab">Stratégie</div>Les 2 premiers exercices (Turing + registres) sont presque des <b>points gratuits</b> si tu connais les deux méthodes des séances 3 et 4 : c’est là que tu passes le plus de temps. Le 3ᵉ exercice change à chaque fois, mais il réutilise toujours les mêmes 4 ou 5 arguments (diagonale, série/parallèle, « sinon on déciderait l’arrêt », témoin + vérification, réduction).</div>
+
+<h3>Comment utiliser ce guide</h3>
+<ol>
+<li>Suis les séances dans l’ordre : chacune s’appuie sur les précédentes.</li>
+<li>Dans chaque séance : <b>objectifs</b> → <b>concepts avec schémas</b> → <b>exemple résolu</b> → <b>pièges</b> → <b>auto-test</b> (corrigés repliés : essaie d’abord sur papier !).</li>
+<li>Les deux <b>simulateurs</b> (machine de Turing, machine à registres) te laissent faire tourner les machines de l’examen pas à pas : utilise-les pour vérifier tes propres machines.</li>
+<li>La dernière séance est un <b>examen blanc</b> chronométré, suivi de la <a href="#fiche">fiche réflexes</a> à relire la veille.</li>
+</ol>
+<h2 class="sess" id="s1">1. Prouver &amp; dénombrer <span class="time">50 min · 0:10 → 1:00</span></h2>
+<div class="obj"><b>Objectifs.</b> (1) Savoir quelle technique de preuve utiliser selon la forme de l’énoncé. (2) Comprendre « dénombrable » et savoir le prouver (ℤ, ℕ×ℕ, mots, machines). (3) Maîtriser l’<b>argument diagonal</b> : c’est LA idée du cours, elle revient pour l’arrêt et pour L<sub>diag</sub>. (4) En déduire qu’il existe des problèmes qu’aucune machine ne résout.</div>
+
+<h3>1.1 La boîte à outils de preuve (10 min)</h3>
+<p>À l’examen, on te demande souvent « montrer que… ». La méthode du cours : écrire <b>ON A</b> (les hypothèses, avec les définitions <i>dépliées</i>) et <b>ON VEUT</b> (la conclusion dépliée), puis choisir la technique d’après la <b>forme</b> de ce qu’on veut :</p>
+<table>
+<tr><th>Quand je vois…</th><th>… je fais</th><th>Exemple du cours</th></tr>
+<tr><td>« il existe »</td><td>je <b>construis</b> l’objet, puis je <b>vérifie</b> qu’il marche</td><td>une injection ℤ → ℕ ; une 5-clique</td></tr>
+<tr><td>« pour tout x »</td><td>je prends un x <b>quelconque</b> (un exemple ne suffit jamais)</td><td>« tout mot de L est accepté »</td></tr>
+<tr><td>« n’est pas », « aucun »</td><td><b>par l’absurde</b> : je suppose le contraire et je trouve une contradiction</td><td>ℝ n’est pas dénombrable ; l’arrêt n’est pas décidable</td></tr>
+<tr><td>« ⟺ »</td><td>les <b>deux sens</b>, titrés (⇒) puis (⇐)</td><td>S satisfaisable ⟺ G<sub>S</sub> a une k-clique</td></tr>
+<tr><td>« L₁ = L₂ »</td><td><b>double inclusion</b> L₁ ⊆ L₂ et L₂ ⊆ L₁</td><td>égalité de langages</td></tr>
+<tr><td>« L₁ ≠ L₂ »</td><td>un <b>mot témoin</b> dans l’un et pas dans l’autre</td><td><code>aa</code> ∈ a*b* mais ∉ (ab)*</td></tr>
+<tr><td>« la machine calcule bien… »</td><td><b>invariant</b> (+ <b>variant</b> pour l’arrêt)</td><td>machines à registres, aⁿb²ⁿ</td></tr>
+<tr><td>« f n’est pas calculable », « Y est indécidable »</td><td><b>réduction</b> : « sinon, on déciderait l’arrêt »</td><td>castor affairé</td></tr>
+</table>
+<div class="card warn"><div class="lab">Piège</div>Nier « pour tout x, P(x) » donne « <b>il existe</b> x tel que non P(x) ». Nier « si P alors Q » donne « P <b>et</b> non Q ». Et dans le sens (⇐) d’une équivalence, ton hypothèse est la droite : tu n’as plus le droit d’utiliser la gauche (raisonnement circulaire).</div>
+
+<h3>1.2 Compter l’infini : injection, surjection, bijection (10 min)</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 225" style="max-width:660px;width:100%">
+<defs><marker id="ah-den1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker></defs>
+<ellipse cx="50" cy="113" rx="30" ry="60" class="box"/><ellipse cx="150" cy="113" rx="30" ry="75" class="box2"/>
+<circle cx="50" cy="78" r="4" class="fill-line"/><circle cx="50" cy="113" r="4" class="fill-line"/><circle cx="50" cy="148" r="4" class="fill-line"/>
+<circle cx="150" cy="63" r="4" class="fill-line"/><circle cx="150" cy="96" r="4" class="fill-line"/><circle cx="150" cy="129" r="4" class="fill-line"/><circle cx="150" cy="162" r="4" class="fill-line"/>
+<path d="M54,78 L144,65" class="ln" marker-end="url(#ah-den1)"/><path d="M54,113 L144,128" class="ln" marker-end="url(#ah-den1)"/><path d="M54,148 L144,161" class="ln" marker-end="url(#ah-den1)"/>
+<text x="100" y="208" text-anchor="middle">injective</text>
+<text x="100" y="22" text-anchor="middle" class="small">au plus une flèche par point</text>
+<ellipse cx="270" cy="113" rx="30" ry="75" class="box"/><ellipse cx="370" cy="113" rx="30" ry="60" class="box2"/>
+<circle cx="270" cy="63" r="4" class="fill-line"/><circle cx="270" cy="96" r="4" class="fill-line"/><circle cx="270" cy="129" r="4" class="fill-line"/><circle cx="270" cy="162" r="4" class="fill-line"/>
+<circle cx="370" cy="78" r="4" class="fill-line"/><circle cx="370" cy="113" r="4" class="fill-line"/><circle cx="370" cy="148" r="4" class="fill-line"/>
+<path d="M274,63 L364,77" class="ln" marker-end="url(#ah-den1)"/><path d="M274,96 L364,111" class="ln" marker-end="url(#ah-den1)"/><path d="M274,129 L364,115" class="ln" marker-end="url(#ah-den1)"/><path d="M274,162 L364,149" class="ln" marker-end="url(#ah-den1)"/>
+<text x="320" y="208" text-anchor="middle">surjective</text>
+<text x="320" y="22" text-anchor="middle" class="small">au moins une flèche par point</text>
+<ellipse cx="490" cy="113" rx="30" ry="60" class="box"/><ellipse cx="590" cy="113" rx="30" ry="60" class="box2"/>
+<circle cx="490" cy="78" r="4" class="fill-line"/><circle cx="490" cy="113" r="4" class="fill-line"/><circle cx="490" cy="148" r="4" class="fill-line"/>
+<circle cx="590" cy="78" r="4" class="fill-line"/><circle cx="590" cy="113" r="4" class="fill-line"/><circle cx="590" cy="148" r="4" class="fill-line"/>
+<path d="M494,78 L584,112" class="ln" marker-end="url(#ah-den1)"/><path d="M494,113 L584,80" class="ln" marker-end="url(#ah-den1)"/><path d="M494,148 L584,148" class="ln" marker-end="url(#ah-den1)"/>
+<text x="540" y="208" text-anchor="middle">bijective</text>
+<text x="540" y="22" text-anchor="middle" class="small">exactement une flèche par point</text>
+</svg><figcaption>Injection : jamais deux flèches vers le même point. Surjection : tout point d’arrivée est touché. Bijection : les deux (on « apparie » parfaitement).</figcaption></figure>
+<div class="card def"><div class="lab">Définition (cours 0.1)</div>Un ensemble D est <b>infini dénombrable</b> s’il est en bijection avec ℕ (on peut numéroter ses éléments 0, 1, 2, … sans en oublier ni en répéter). Il est <b>dénombrable</b> s’il est fini ou infini dénombrable. Les trois conditions suivantes sont équivalentes :
+<br>(a) D est dénombrable ; (b) il existe une <b>injection D → ℕ</b> (« chaque élément a un ticket différent ») ; (c) il existe une <b>surjection ℕ → D</b> (« une liste qui contient tout le monde, avec répétitions permises »).</div>
+<p>En pratique, on prouve presque toujours (b) ou (c), c’est plus facile qu’une bijection.</p>
+
+<h4>Les dénombrables à connaître (et leur preuve en une ligne)</h4>
+<table>
+<tr><th>Ensemble</th><th>Pourquoi il est dénombrable</th></tr>
+<tr><td>une partie de ℕ</td><td>l’identité est une injection vers ℕ</td></tr>
+<tr><td><b>ℤ</b></td><td>on alterne les signes : 0, 1, −1, 2, −2, … soit <span class="m">f(z) = 2z − 1</span> si z &gt; 0 et <span class="m">f(z) = −2z</span> si z ≤ 0 (bijection ℤ → ℕ)</td></tr>
+<tr><td>A ∪ B (A, B dénombrables)</td><td>on alterne : a₀, b₀, a₁, b₁, … (pairs pour A, impairs pour B)</td></tr>
+<tr><td><b>ℕ × ℕ</b></td><td>la numérotation de Cantor, diagonale par diagonale (schéma ci-dessous)</td></tr>
+<tr><td>réunion dénombrable de dénombrables, <b>ℚ</b></td><td>s’injecte dans ℕ × ℕ (un rationnel p/q ↦ un couple)</td></tr>
+<tr><td><b>A*</b> (mots sur un alphabet fini)</td><td><b>ordre militaire</b> : par longueur, puis alphabétique (ε, a, b, aa, ab, ba, bb, aaa…) : chaque longueur ne contient qu’un nombre fini de mots</td></tr>
+<tr><td><b>programmes C, machines de Turing</b>, langages RE</td><td>un programme / une machine est un <b>texte fini</b>, donc un mot de A*</td></tr>
+</table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 260" style="max-width:470px;width:100%">
+<defs><marker id="ah-den2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<text x="170" y="22" text-anchor="middle" class="small">j →</text>
+<text x="40" y="150" class="small">i ↓</text>
+<text x="100" y="45" text-anchor="middle" class="small">0</text><text x="150" y="45" text-anchor="middle" class="small">1</text><text x="200" y="45" text-anchor="middle" class="small">2</text><text x="250" y="45" text-anchor="middle" class="small">3</text>
+<text x="70" y="78" text-anchor="middle" class="small">0</text><text x="70" y="128" text-anchor="middle" class="small">1</text><text x="70" y="178" text-anchor="middle" class="small">2</text><text x="70" y="228" text-anchor="middle" class="small">3</text>
+<g>
+<circle cx="100" cy="73" r="15" class="acc"/><circle cx="150" cy="73" r="15" class="box"/><circle cx="200" cy="73" r="15" class="box"/><circle cx="250" cy="73" r="15" class="box"/>
+<circle cx="100" cy="123" r="15" class="box"/><circle cx="150" cy="123" r="15" class="box"/><circle cx="200" cy="123" r="15" class="box"/><circle cx="250" cy="123" r="15" class="box"/>
+<circle cx="100" cy="173" r="15" class="box"/><circle cx="150" cy="173" r="15" class="box"/><circle cx="200" cy="173" r="15" class="box"/>
+<circle cx="100" cy="223" r="15" class="box"/><circle cx="150" cy="223" r="15" class="box"/>
+</g>
+<text x="100" y="78" text-anchor="middle">0</text><text x="150" y="78" text-anchor="middle">1</text><text x="200" y="78" text-anchor="middle">3</text><text x="250" y="78" text-anchor="middle">6</text>
+<text x="100" y="128" text-anchor="middle">2</text><text x="150" y="128" text-anchor="middle">4</text><text x="200" y="128" text-anchor="middle">7</text><text x="250" y="128" text-anchor="middle">11</text>
+<text x="100" y="178" text-anchor="middle">5</text><text x="150" y="178" text-anchor="middle">8</text><text x="200" y="178" text-anchor="middle">12</text>
+<text x="100" y="228" text-anchor="middle">9</text><text x="150" y="228" text-anchor="middle">13</text>
+<path d="M140,82 L112,114" class="ln-acc" marker-end="url(#ah-den2)"/>
+<path d="M190,82 L162,114" class="ln-acc" marker-end="url(#ah-den2)"/><path d="M140,132 L112,164" class="ln-acc" marker-end="url(#ah-den2)"/>
+<path d="M240,82 L212,114" class="ln-acc" marker-end="url(#ah-den2)"/><path d="M190,132 L162,164" class="ln-acc" marker-end="url(#ah-den2)"/><path d="M140,182 L112,214" class="ln-acc" marker-end="url(#ah-den2)"/>
+<text x="290" y="90" class="small">diagonale s = i + j :</text>
+<text x="290" y="110" class="small">s = 0 : (0,0) → 0</text>
+<text x="290" y="130" class="small">s = 1 : (0,1) → 1, (1,0) → 2</text>
+<text x="290" y="150" class="small">s = 2 : (0,2) → 3, (1,1) → 4,</text>
+<text x="290" y="168" class="small">        (2,0) → 5</text>
+<text x="290" y="190" class="small">s = 3 : 6, 7, 8, 9</text>
+</svg><figcaption>Numérotation de Cantor de ℕ×ℕ : <span class="m">π(i, j) = (i+j)(i+j+1)/2 + i</span>. Le premier terme compte les cases des diagonales précédentes, « + i » donne le rang dans la diagonale. Vérifie : (0,0)→0, (0,1)→1, (1,0)→2, (0,2)→3.</figcaption></figure>
+
+<h3>1.3 L’argument diagonal (15 min) <span class="badge">idée centrale</span></h3>
+<p>Certains ensembles sont « trop gros » pour être numérotés. La preuve est toujours la même : on suppose qu’on a une liste complète, et on fabrique un objet qui <b>diffère du n-ième objet de la liste en position n</b>. Il n’est donc nulle part dans la liste : contradiction.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 210" style="max-width:470px;width:100%">
+<text x="20" y="40" class="small">suite 0</text><text x="20" y="72" class="small">suite 1</text><text x="20" y="104" class="small">suite 2</text><text x="20" y="136" class="small">suite 3</text>
+<g class="mono">
+<rect x="90" y="22" width="34" height="28" class="acc"/><rect x="124" y="22" width="34" height="28" class="box"/><rect x="158" y="22" width="34" height="28" class="box"/><rect x="192" y="22" width="34" height="28" class="box"/>
+<rect x="90" y="54" width="34" height="28" class="box"/><rect x="124" y="54" width="34" height="28" class="acc"/><rect x="158" y="54" width="34" height="28" class="box"/><rect x="192" y="54" width="34" height="28" class="box"/>
+<rect x="90" y="86" width="34" height="28" class="box"/><rect x="124" y="86" width="34" height="28" class="box"/><rect x="158" y="86" width="34" height="28" class="acc"/><rect x="192" y="86" width="34" height="28" class="box"/>
+<rect x="90" y="118" width="34" height="28" class="box"/><rect x="124" y="118" width="34" height="28" class="box"/><rect x="158" y="118" width="34" height="28" class="box"/><rect x="192" y="118" width="34" height="28" class="acc"/>
+</g>
+<text x="107" y="41" text-anchor="middle" class="mono">0</text><text x="141" y="41" text-anchor="middle" class="mono">1</text><text x="175" y="41" text-anchor="middle" class="mono">1</text><text x="209" y="41" text-anchor="middle" class="mono">0</text>
+<text x="107" y="73" text-anchor="middle" class="mono">1</text><text x="141" y="73" text-anchor="middle" class="mono">1</text><text x="175" y="73" text-anchor="middle" class="mono">0</text><text x="209" y="73" text-anchor="middle" class="mono">0</text>
+<text x="107" y="105" text-anchor="middle" class="mono">0</text><text x="141" y="105" text-anchor="middle" class="mono">0</text><text x="175" y="105" text-anchor="middle" class="mono">0</text><text x="209" y="105" text-anchor="middle" class="mono">1</text>
+<text x="107" y="137" text-anchor="middle" class="mono">1</text><text x="141" y="137" text-anchor="middle" class="mono">0</text><text x="175" y="137" text-anchor="middle" class="mono">1</text><text x="209" y="137" text-anchor="middle" class="mono">1</text>
+<text x="240" y="137" class="small">…</text><text x="150" y="168" class="small">⋮</text>
+<text x="20" y="196" class="small t-acc">nouvelle suite</text>
+<text x="107" y="196" text-anchor="middle" class="mono t-acc">1</text><text x="141" y="196" text-anchor="middle" class="mono t-acc">0</text><text x="175" y="196" text-anchor="middle" class="mono t-acc">1</text><text x="209" y="196" text-anchor="middle" class="mono t-acc">0</text>
+<text x="270" y="60" class="small">on lit la diagonale 0, 1, 0, 1, …</text>
+<text x="270" y="80" class="small">et on inverse chaque chiffre :</text>
+<text x="270" y="100" class="small">1, 0, 1, 0, …</text>
+<text x="270" y="130" class="small">la nouvelle suite diffère de la suite n</text>
+<text x="270" y="150" class="small">au moins en position n : elle n’est</text>
+<text x="270" y="170" class="small">pas dans la liste.</text>
+</svg><figcaption>Suites binaires infinies : on lit la diagonale (cases bleues) et on inverse chaque bit. La nouvelle suite diffère de la suite n au n-ième bit, donc de toutes.</figcaption></figure>
+<div class="card thm"><div class="lab">Théorème de Cantor (cours 0.6, TD1 ex. 8)</div>𝒫(ℕ), l’ensemble des parties de ℕ, n’est <b>pas</b> dénombrable.
+<br><b>Preuve.</b> Par l’absurde, numérotons toutes les parties : P₀, P₁, P₂, … Posons <span class="m">X = { n ∈ ℕ | n ∉ P<sub>n</sub> }</span>. Pour tout n : si n ∈ P<sub>n</sub> alors n ∉ X, et si n ∉ P<sub>n</sub> alors n ∈ X. Donc X ≠ P<sub>n</sub> pour tout n : X est une partie de ℕ absente de la liste. Contradiction. ∎</div>
+<p><b>Même schéma, autres victimes :</b> les suites binaires infinies (TD1 ex. 5), les fonctions ℕ → {0,1}, ]0,1[ puis ℝ (TD1 ex. 6 : diagonale sur les développements décimaux), les irrationnels (TD1 ex. 7 : sinon ℝ = ℚ ∪ (ℝ∖ℚ) serait dénombrable), et surtout <b>l’ensemble des langages</b> 𝒫(A*).</p>
+
+<h3>1.4 La conséquence qui lance tout le cours (5 min)</h3>
+<div class="card ex"><div class="lab">Le grand argument de comptage (cours 0.7, 0.12)</div>
+Les machines (et les programmes) sont <b>dénombrables</b>. Les langages sur un alphabet (= les problèmes de décision) sont <b>non dénombrables</b>. Il y a donc « plus de problèmes que de programmes » : <b>il existe des langages qu’aucune machine ne reconnaît</b>, et des fonctions qu’aucun programme ne calcule. Mieux : les langages non reconnaissables forment un ensemble non dénombrable (annale 2025, Q7).</div>
+<div class="card warn"><div class="lab">Pièges</div>« Injection <b>depuis</b> D », « surjection <b>vers</b> D », pas l’inverse. Et « dénombrable » inclut « fini ».</div>
+
+<div class="quiz"><h3>✏️ Auto-test séance 1 (10 min)</h3>
+<ol>
+<li>Montre que ℤ est dénombrable.
+<details><summary>Corrigé</summary>L’application f : ℤ → ℕ définie par f(z) = 2z − 1 si z &gt; 0 et f(z) = −2z si z ≤ 0 envoie les positifs sur les impairs et les négatifs (et 0) sur les pairs, sans collision : c’est une injection (même une bijection) de ℤ dans ℕ. Donc ℤ est dénombrable (cours 0.1 (b)).</details></li>
+<li><span class="src">Annale déc. 2025, Q6</span> Montre que l’ensemble des langages de classe RE est dénombrable.
+<details><summary>Corrigé</summary>(1) Une machine M est décrite par un mot fini ⟨M⟩ sur {0,1} : M ↦ ⟨M⟩ est une injection de l’ensemble des machines dans {0,1}*, qui est dénombrable. Les machines sont donc dénombrables. (2) L’application M ↦ L(M) (langage reconnu) est une <b>surjection</b> des machines vers les langages RE (par définition, tout langage RE est reconnu par une machine). (3) L’image d’un dénombrable par une surjection est dénombrable (on associe à chaque langage RE le plus petit numéro d’une machine qui le reconnaît : injection vers ℕ). ∎</details></li>
+<li><span class="src">Annale déc. 2025, Q7</span> L’ensemble des langages non RE est-il dénombrable ?
+<details><summary>Corrigé</summary>Non. Par l’absurde : s’il l’était, l’ensemble de <i>tous</i> les langages = (langages RE) ∪ (langages non RE) serait une réunion de deux dénombrables, donc dénombrable. Or c’est 𝒫(A*), en bijection avec 𝒫(ℕ) (car A* est infini dénombrable), non dénombrable par Cantor. Contradiction.</details></li>
+<li><span class="src">TD1 ex. 7</span> Les irrationnels ℝ∖ℚ sont-ils dénombrables ?
+<details><summary>Corrigé</summary>Non : ℝ = ℚ ∪ (ℝ∖ℚ). Si ℝ∖ℚ était dénombrable, ℝ serait la réunion de deux dénombrables, donc dénombrable, ce qui contredit TD1 ex. 6.</details></li>
+<li>Calcule π(2, 1) avec la fonction de Cantor.
+<details><summary>Corrigé</summary>(2+1)(2+1+1)/2 + 2 = 3·4/2 + 2 = 8.</details></li>
+</ol></div>
+<h2 class="sess" id="s2">2. Mots &amp; langages <span class="time">20 min · 1:00 → 1:20</span></h2>
+<div class="obj"><b>Objectifs.</b> Parler le vocabulaire des machines : alphabet, mot, A*, langage. Comprendre qu’un <b>problème de décision = un langage</b>. Savoir montrer qu’un mot est (ou n’est pas) dans un langage, et comparer deux langages.</div>
+
+<div class="grid2">
+<div class="card def"><div class="lab">Vocabulaire (cours 0.8 à 0.11)</div>
+<b>Alphabet</b> A : ensemble <i>fini</i> non vide de symboles, ex. {0,1}, {a,b}.<br>
+<b>Mot</b> : suite finie de symboles, ex. <code>abba</code>. Longueur |w|. <b>Mot vide</b> ε (longueur 0).<br>
+<b>Aⁿ</b> : les mots de longueur n ; {0,1}² = {00, 01, 10, 11}.<br>
+<b>A*</b> = ⋃ Aⁿ : tous les mots finis (ε compris). <b>Infini dénombrable.</b><br>
+<b>Langage</b> sur A : n’importe quelle partie de A*.</div>
+<div class="card def"><div class="lab">Opérations</div>
+<b>Concaténation</b> : u·v = u suivi de v ; ε est neutre.<br>
+<b>Facteur</b> : bloc de lettres <i>consécutives</i> (<code>01</code> est facteur de <code>1011</code>). <b>Préfixe</b> = facteur du début, <b>suffixe</b> = de la fin.<br>
+<b>Étoile</b> : L* = toutes les concaténations de mots de L (ε compris).<br>
+aⁿ = a répété n fois ; a⁰ = ε.</div>
+</div>
+
+<h4>Les langages qu’on croise tout le temps</h4>
+<table>
+<tr><th>Langage</th><th>Dedans</th><th>Pas dedans</th></tr>
+<tr><td>a*b* (des a puis des b)</td><td>ε, a, bbb, aabbb</td><td>ba, aba</td></tr>
+<tr><td>(ab)*</td><td>ε, ab, abab</td><td>a, aabb, ba</td></tr>
+<tr><td>{aⁿbⁿ | n ∈ ℕ}</td><td>ε, ab, aabb</td><td>aab, abab</td></tr>
+<tr><td>{aⁿb²ⁿ | n ∈ ℕ} <span class="badge">examen 2025 + 2026</span></td><td>ε, abb, aabbbb</td><td>ab, abbb, bba</td></tr>
+<tr><td>mots sur {0,1} avec un nombre pair de facteurs <code>01</code> <span class="badge">examen 2023</span></td><td>ε, 1100, 0101, 01101</td><td>01, 001, 010101</td></tr>
+</table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" style="max-width:430px;width:100%">
+<rect x="40" y="30" width="40" height="36" class="acc"/><rect x="80" y="30" width="40" height="36" class="acc"/>
+<rect x="120" y="30" width="40" height="36" class="warn"/><rect x="160" y="30" width="40" height="36" class="warn"/><rect x="200" y="30" width="40" height="36" class="warn"/>
+<text x="60" y="54" text-anchor="middle" class="mono">a</text><text x="100" y="54" text-anchor="middle" class="mono">a</text>
+<text x="140" y="54" text-anchor="middle" class="mono">b</text><text x="180" y="54" text-anchor="middle" class="mono">b</text><text x="220" y="54" text-anchor="middle" class="mono">b</text>
+<text x="80" y="90" text-anchor="middle" class="small">i = 2</text><text x="180" y="90" text-anchor="middle" class="small">j = 3</text>
+<text x="260" y="44" class="small">des a puis des b :</text><text x="260" y="62" class="small t-ok">∈ a*b*</text>
+<text x="260" y="88" class="small">2 ≠ 3 :</text><text x="310" y="88" class="small t-ko">∉ {aⁿbⁿ}</text>
+</svg><figcaption>Découper un mot pour décider s’il est dans un langage.</figcaption></figure>
+
+<div class="card ex"><div class="lab">Problème de décision = langage</div>
+Un problème dont la réponse est oui/non (« n est-il premier ? », « ce graphe a-t-il une 5-clique ? ») s’identifie au langage de ses <b>instances positives</b>, écrites comme des mots : <span class="m">PREMIERS = {binaire(n) | n premier}</span>. « Résoudre le problème » = « décider si un mot est dans le langage ». C’est pour ça que tout le cours parle de langages.</div>
+
+<h4>Comparer deux langages</h4>
+<ul>
+<li><b>L₁ ≠ L₂</b> : un seul mot témoin suffit. a*b* ≠ (ab)* car <code>aa</code> ∈ a*b* mais <code>aa</code> ∉ (ab)*.</li>
+<li><b>L₁ ⊆ L₂</b> : on prend un mot w <i>quelconque</i> de L₁ et on montre w ∈ L₂.</li>
+<li><b>L₁ = L₂</b> : double inclusion.</li>
+</ul>
+
+<div class="quiz"><h3>✏️ Auto-test séance 2 (5 min)</h3>
+<p><span class="src">TD1, partie langages</span> Sur Σ = {a, b} : L₁ = a*b*, L₂ = (ab)*, L₃ = {a,b}*.</p>
+<ol>
+<li>Compare L₁ et L₂ (inclusion dans un sens ? dans l’autre ?).
+<details><summary>Corrigé</summary>Aucune inclusion : <code>aa</code> ∈ L₁∖L₂ et <code>abab</code> ∈ L₂∖L₁ (un b suivi d’un a, interdit dans a*b*). Les deux sont inclus dans L₃ = tous les mots.</details></li>
+<li>Que vaut L₁ ∩ L₂ ?
+<details><summary>Corrigé</summary>{ε, ab}. Un mot de (ab)* de longueur ≥ 4 contient <code>ba</code>, interdit dans a*b*. Restent ε et ab, qui sont bien dans les deux.</details></li>
+<li>Combien de facteurs <code>01</code> dans <code>0011</code> ? dans <code>01101</code> ?
+<details><summary>Corrigé</summary>1 (seule la paire du milieu) ; 2 (positions 1-2 et 4-5).</details></li>
+</ol></div>
+<h2 class="sess" id="s3">3. Machines de Turing <span class="time">75 min · 1:20 → 2:35 · ★★★</span></h2>
+<div class="obj"><b>Objectifs.</b> (1) Lire et exécuter un tableau de transitions. (2) Appliquer la <b>méthode de conception en 5 étapes</b>. (3) Savoir écrire <b>par cœur</b> la machine aⁿb²ⁿ et ses variantes, et une machine « de lecture » (facteurs 01). (4) Justifier « le langage est décidable ». <span class="badge">tombe à chaque examen</span></div>
+
+<h3>3.1 Le modèle (10 min)</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" style="max-width:560px;width:100%">
+<defs><marker id="ah-tm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<text x="20" y="54" class="small">…</text>
+<rect x="40" y="30" width="44" height="40" class="box"/><rect x="84" y="30" width="44" height="40" class="box"/><rect x="128" y="30" width="44" height="40" class="box"/><rect x="172" y="30" width="44" height="40" class="acc"/><rect x="216" y="30" width="44" height="40" class="box"/><rect x="260" y="30" width="44" height="40" class="box"/><rect x="304" y="30" width="44" height="40" class="box"/><rect x="348" y="30" width="44" height="40" class="box"/>
+<text x="62" y="56" text-anchor="middle" class="mono">□</text><text x="106" y="56" text-anchor="middle" class="mono">□</text><text x="150" y="56" text-anchor="middle" class="mono">a</text><text x="194" y="56" text-anchor="middle" class="mono">a</text><text x="238" y="56" text-anchor="middle" class="mono">b</text><text x="282" y="56" text-anchor="middle" class="mono">b</text><text x="326" y="56" text-anchor="middle" class="mono">□</text><text x="370" y="56" text-anchor="middle" class="mono">□</text>
+<text x="400" y="54" class="small">…</text>
+<path d="M194,120 L194,76" class="ln-acc" marker-end="url(#ah-tm1)"/>
+<rect x="150" y="120" width="88" height="44" rx="8" class="acc"/>
+<text x="194" y="140" text-anchor="middle">état</text><text x="194" y="157" text-anchor="middle" class="mono">q₁</text>
+<text x="430" y="40" class="small">bande : cases infinies</text><text x="430" y="56" class="small">dans les deux sens</text>
+<text x="250" y="105" class="small">tête : lit et écrit</text><text x="250" y="121" class="small">une case, bouge d’une case</text>
+<text x="250" y="150" class="small">unité de contrôle :</text><text x="250" y="166" class="small">un état parmi un nombre fini</text>
+</svg><figcaption>Une bande infinie de cases, une tête qui lit/écrit une case à la fois, une unité de contrôle qui est dans un état (sa seule « mémoire » interne).</figcaption></figure>
+<div class="card def"><div class="lab">Définition (cours 0.14)</div>
+Une machine de Turing, c’est : un <b>alphabet</b> A, plus le symbole <b>blanc □</b> ; une <b>bande</b> infinie dans les deux sens (seul un nombre fini de cases non blanches) ; une <b>tête</b> de lecture ; un ensemble <b>fini</b> d’états Q dont un état initial q₀ ; et une <b>fonction de transition</b> :
+<div class="big m">(état q, symbole lu s) ⟶ (nouvel état q′, symbole écrit s′, déplacement d ∈ {L, N, R})</div>
+Au plus <b>une</b> instruction par couple (q, s) (machine déterministe). L = gauche, R = droite, N = ne bouge pas.</div>
+<div class="grid2">
+<div class="card"><div class="lab">Comment elle tourne</div>
+• Au départ : le mot d’entrée sur la bande, tête sur la lettre la plus à gauche, état q₀.<br>
+• À chaque pas : on regarde (état, case lue), on applique l’instruction.<br>
+• Elle <b>s’arrête</b> quand il n’y a <b>pas d’instruction</b> pour (état, case lue).</div>
+<div class="card"><div class="lab">Accepter / rejeter (cours §1)</div>
+• <b>Accepte</b> w : s’arrête dans l’état d’acceptation <span class="m">q<sub>y</sub></span>.<br>
+• <b>Rejette</b> w : s’arrête dans <span class="m">q<sub>n</sub></span> <b>ou ne s’arrête jamais</b>.<br>
+• Le <b>langage reconnu</b> L(M) = l’ensemble des mots acceptés.</div>
+</div>
+
+<h4>Exemple 1 du cours : l’incrémenteur (ajoute 1 en binaire)</h4>
+<table class="tm"><tr><th></th><th>0</th><th>1</th><th>□</th><th>rôle</th></tr>
+<tr><th>q₀</th><td>(q₀, 0, R)</td><td>(q₀, 1, R)</td><td>(q₁, □, L)</td><td>aller au bout du nombre</td></tr>
+<tr><th>q₁</th><td>(q₂, 1, L)</td><td>(q₁, 0, L)</td><td>(q₂, 1, L)</td><td>propager la retenue vers la gauche</td></tr>
+<tr><th>q₂</th><td></td><td></td><td></td><td>aucune instruction : arrêt</td></tr></table>
+<p><b>Trace sur 1011 (= 11)</b> : q₀ traverse <code>1011</code> jusqu’au blanc, passe en q₁ et recule. Le dernier 1 devient 0 (retenue), l’avant-dernier 1 devient 0 (retenue), le 0 devient 1 et on passe en q₂ : arrêt. Bande : <code>1100</code> = 12 ✓. Si le nombre n’a que des 1 (<code>111</code>), la retenue arrive au blanc de gauche qui devient 1 : <code>1000</code>.</p>
+
+<h4>Exemple 2 du cours : le testeur de parité des 1</h4>
+<table class="tm"><tr><th></th><th>0</th><th>1</th><th>□</th><th>sens de l’état</th></tr>
+<tr><th>q₀</th><td>(q₀, 0, R)</td><td>(q₁, 1, R)</td><td>(q<sub>y</sub>, □, R)</td><td>nombre de 1 lus : pair</td></tr>
+<tr><th>q₁</th><td>(q₁, 0, R)</td><td>(q₀, 1, R)</td><td>(q<sub>n</sub>, □, R)</td><td>nombre de 1 lus : impair</td></tr></table>
+<div class="card tip"><div class="lab">L’idée clé</div>Une machine n’a <b>pas de variables</b> : la seule chose qu’elle retient, c’est son <b>état</b>. Une information à mémoriser (pair/impair, « le dernier symbole était 0 ») = <b>un état par valeur possible</b>. Pour retenir plus (un nombre non borné), on écrit sur la bande (marquage).</div>
+
+<h3>3.2 La méthode de conception en 5 étapes (5 min)</h3>
+<ol>
+<li><b>L’idée en français</b>, comme avec un crayon et une gomme en ne voyant qu’une case : « j’efface un a au début, deux b à la fin, et je recommence ».</li>
+<li><b>Un état par phase</b> (« je vais à droite », « j’efface le dernier b », « je reviens ») : écris le sens de chaque état à côté du tableau.</li>
+<li><b>Remplis le tableau</b> : pour chaque état, quoi faire sur <b>chaque symbole, blanc □ compris</b>. Case vide = arrêt (souvent rejet).</li>
+<li><b>Fais-la tourner</b> sur un mot accepté, un mot rejeté, et les cas limites : <b>ε</b> et une seule lettre.</li>
+<li><b>Prouve</b> : la correction (un <b>invariant</b> : ce que garantit chaque tour) et l’arrêt (un <b>variant</b> : un entier qui diminue). C’est exactement ce qu’on attend derrière « L est-il décidable ? ».</li>
+</ol>
+
+<h3>3.3 Le modèle d’examen : L = {aⁿb²ⁿ | n ∈ ℕ} (25 min) <span class="badge">2025 + 2026</span></h3>
+<p><b>Étape 1, l’idée : on épluche le mot comme un oignon.</b> On efface un <code>a</code> au début, deux <code>b</code> à la fin, et on recommence avec ce qui reste. Si tout s’efface proprement jusqu’au mot vide : accepté. Si à un moment c’est impossible (un <code>b</code> au début, pas deux <code>b</code> à la fin) : rejeté.</p>
+<p><b>Pourquoi c’est juste :</b> <span class="m">a·v·bb ∈ L ⟺ v ∈ L</span> (on a enlevé un a et deux b, l’équilibre « deux fois plus de b » est conservé).</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130" style="max-width:640px;width:100%">
+<rect x="40" y="20" width="36" height="34" class="ko"/><rect x="76" y="20" width="36" height="34" class="box"/><rect x="112" y="20" width="36" height="34" class="box"/><rect x="148" y="20" width="36" height="34" class="box"/><rect x="184" y="20" width="36" height="34" class="box"/><rect x="220" y="20" width="36" height="34" class="ko"/><rect x="256" y="20" width="36" height="34" class="ko"/>
+<text x="58" y="42" text-anchor="middle" class="mono">a</text><text x="94" y="42" text-anchor="middle" class="mono">a</text><text x="130" y="42" text-anchor="middle" class="mono">b</text><text x="166" y="42" text-anchor="middle" class="mono">b</text><text x="202" y="42" text-anchor="middle" class="mono">b</text><text x="238" y="42" text-anchor="middle" class="mono">b</text><text x="274" y="42" text-anchor="middle" class="mono">b</text>
+<text x="310" y="42" class="small">← le mot de départ (n = 2… s’il est dans L)</text>
+<rect x="76" y="80" width="36" height="34" class="acc"/><rect x="112" y="80" width="36" height="34" class="acc"/><rect x="148" y="80" width="36" height="34" class="acc"/><rect x="184" y="80" width="36" height="34" class="acc"/>
+<text x="94" y="102" text-anchor="middle" class="mono">a</text><text x="130" y="102" text-anchor="middle" class="mono">b</text><text x="166" y="102" text-anchor="middle" class="mono">b</text><text x="202" y="102" text-anchor="middle" class="mono">b</text>
+<text x="310" y="102" class="small">← ce qui reste : on recommence</text>
+</svg><figcaption>Un tour : on efface le premier a et les deux derniers b, il reste un mot plus court à tester.</figcaption></figure>
+<p><b>Étapes 2-3, les états et le tableau</b> (effacer = écrire □) :</p>
+<table class="tm"><tr><th></th><th>a</th><th>b</th><th>□</th><th>rôle de l’état</th></tr>
+<tr><th>q₀</th><td>(q₁, □, R)</td><td>(q<sub>n</sub>, b, N)</td><td>(q<sub>y</sub>, □, N)</td><td>début d’un tour : effacer le premier a (□ : il ne reste rien, accepter)</td></tr>
+<tr><th>q₁</th><td>(q₁, a, R)</td><td>(q₁, b, R)</td><td>(q₂, □, L)</td><td>aller au bout à droite</td></tr>
+<tr><th>q₂</th><td>(q<sub>n</sub>, a, N)</td><td>(q₃, □, L)</td><td>(q<sub>n</sub>, □, N)</td><td>effacer le dernier b</td></tr>
+<tr><th>q₃</th><td>(q<sub>n</sub>, a, N)</td><td>(q₄, □, L)</td><td>(q<sub>n</sub>, □, N)</td><td>effacer l’avant-dernier b</td></tr>
+<tr><th>q₄</th><td>(q₄, a, L)</td><td>(q₄, b, L)</td><td>(q₀, □, R)</td><td>revenir au début du mot restant</td></tr></table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" style="max-width:540px;width:100%" class="dg">
+<defs><marker id="gm2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M104.0,80.0 L236.0,80.0" class="ln" marker-end="url(#gm2)"/>
+<text x="170" y="74" text-anchor="middle" class="small elab ">a → □, R</text>
+<path d="M250.0,59.0 C230.0,14.0 290.0,14.0 270.0,59.0" class="ln" marker-end="url(#gm2)"/>
+<text x="260" y="20" text-anchor="middle" class="small ">a, b : R</text>
+<path d="M284.0,80.0 L416.0,80.0" class="ln" marker-end="url(#gm2)"/>
+<text x="350" y="74" text-anchor="middle" class="small elab ">□ → □, L</text>
+<path d="M440.0,104.0 L440.0,196.0" class="ln" marker-end="url(#gm2)"/>
+<text x="450" y="155" text-anchor="start" class="small elab ">b → □, L</text>
+<path d="M416.0,220.0 L284.0,220.0" class="ln" marker-end="url(#gm2)"/>
+<text x="350" y="212" text-anchor="middle" class="small elab ">b → □, L</text>
+<path d="M250.0,241.0 C230.0,286.0 290.0,286.0 270.0,241.0" class="ln" marker-end="url(#gm2)"/>
+<text x="260" y="292" text-anchor="middle" class="small ">a, b : L</text>
+<path d="M241.1,205.3 L98.9,94.7" class="ln" marker-end="url(#gm2)"/>
+<text x="178" y="140" text-anchor="start" class="small elab ">□ → □, R</text>
+<path d="M80.0,104.0 L80.0,196.0" class="ln" marker-end="url(#gm2)"/>
+<text x="70" y="155" text-anchor="end" class="small elab ">□</text>
+<circle cx="80" cy="80" r="24" class="acc"/><text x="80" y="85" text-anchor="middle" class="nlab">q₀</text>
+<circle cx="260" cy="80" r="24" class="box"/><text x="260" y="85" text-anchor="middle" class="nlab">q₁</text>
+<circle cx="440" cy="80" r="24" class="box"/><text x="440" y="85" text-anchor="middle" class="nlab">q₂</text>
+<circle cx="440" cy="220" r="24" class="box"/><text x="440" y="225" text-anchor="middle" class="nlab">q₃</text>
+<circle cx="260" cy="220" r="24" class="box"/><text x="260" y="225" text-anchor="middle" class="nlab">q₄</text>
+<circle cx="80" cy="220" r="24" class="ok"/><circle cx="80" cy="220" r="20" class="ok" style="fill:none"/><text x="80" y="225" text-anchor="middle" class="nlab">q<tspan baseline-shift="sub" font-size="10">y</tspan></text>
+<text x="530" y="292" text-anchor="end" class="small t-ko">toute case non dessinée → q<tspan baseline-shift="sub" font-size="10">n</tspan> (rejet)</text>
+</svg><figcaption>Le même tableau en graphe : la boucle q₀ → q₁ → q₂ → q₃ → q₄ → q₀ est « un tour d’épluchage ».</figcaption></figure>
+<div class="grid2">
+<div class="card ex"><div class="lab">Étape 4 · trace sur <code>abb</code> (accepté)</div>
+q₀ [a]bb : efface a → q₁<br>q₁ □[b]b → … → □bb[□] : demi-tour → q₂<br>q₂ □b[b] : efface → q₃<br>q₃ □[b]□ : efface → q₄<br>q₄ [□] : → q₀, R<br>q₀ lit □ : <b>q<sub>y</sub>, accepté</b> ✓</div>
+<div class="card warn"><div class="lab">Trace sur <code>ab</code> (rejeté)</div>
+q₀ efface a ; q₁ va au bout ; q₂ efface le b ; <b>q₃ lit □</b> au lieu d’un second b : <b>q<sub>n</sub></b> ✓<br><br>Sur ε : q₀ lit □ directement → q<sub>y</sub> (n = 0 ✓).<br>Sur <code>ba</code> : q₀ lit b → q<sub>n</sub> ✓</div>
+</div>
+<div class="card thm"><div class="lab">Étape 5 · « L est-il décidable ? » Oui. Réponse type à recopier</div>
+<b>Un tour</b> partant de q₀ avec un mot u : si u = ε la machine accepte ; si u commence par b elle rejette ; si u = a·u′, elle efface ce a, vérifie que u′ finit par bb (sinon rejet en q₂/q₃), les efface et revient en q₀ avec v (où u′ = v·bb). <b>Un tour remplace a·v·bb par v.</b><br>
+<b>Invariant</b> : à chaque passage en q₀, « mot restant ∈ L ⟺ mot de départ ∈ L » (car a·v·bb ∈ L ⟺ v ∈ L).<br>
+<b>Variant (arrêt)</b> : chaque tour efface 3 lettres et ne fait qu’un aller-retour sur une portion finie ; le nombre de lettres restantes, entier positif, diminue strictement : au plus |w|/3 + 1 tours.<br>
+<b>Conclusion</b> : la machine s’arrête sur <b>toute</b> entrée, en q<sub>y</sub> si w ∈ L, en q<sub>n</sub> sinon. Donc <b>L est décidable</b>. ∎</div>
+<div class="card warn"><div class="lab">Les oublis qui coûtent des points</div>
+• « La machine reconnaît L » ne suffit pas pour « décidable » : il faut dire qu’elle <b>s’arrête toujours</b>, et pourquoi (le variant).<br>
+• Oublier la colonne □ ou le mot vide.<br>
+• Ne pas écrire le sens des états : le correcteur doit pouvoir te suivre.</div>
+<h4>Les variantes (même squelette, on ajoute ou retire un état « efface encore »)</h4>
+<table><tr><th>Langage</th><th>Modification</th></tr>
+<tr><td>aⁿbⁿ (TD2 ex. 5)</td><td>un seul b à effacer par tour : supprimer q₃ (q₂ efface le b puis va directement en q₄)</td></tr>
+<tr><td>aⁿb³ⁿ</td><td>trois b par tour : ajouter un état q₃′ « efface encore un b » entre q₃ et q₄</td></tr>
+<tr><td>a²ⁿbⁿ</td><td>deux a au début (q₀ efface un a, un nouvel état efface le second), un b à la fin</td></tr>
+<tr><td>sans effacer (TD2 ex. 4)</td><td>on <b>marque</b> au lieu d’effacer : a → A, b → B ; à la fin on vérifie qu’il ne reste que des marques. La machine du TD2 ex. 4 marque un a et deux b par tour : elle reconnaît aussi aⁿb²ⁿ</td></tr>
+</table>
+
+<h3>3.4 Une machine « de lecture » : nombre pair de facteurs 01 (10 min) <span class="badge">2023</span></h3>
+<p>Ici pas besoin d’écrire : on lit de gauche à droite et on retient deux informations, donc 2 × 2 = <b>4 états</b> : (1) la <b>parité</b> du nombre de 01 vus ; (2) <b>le dernier symbole lu était-il un 0 ?</b> (un 01 se termine quand on lit un 1 juste après un 0).</p>
+<div class="grid2">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 300" style="max-width:470px;width:100%" class="dg">
+<defs><marker id="gm3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M85.0,70.0 C40.0,50.0 40.0,110.0 85.0,90.0" class="ln" marker-end="url(#gm3)"/>
+<text x="42" y="84" text-anchor="end" class="small ">1</text>
+<path d="M138.0,80.0 L302.0,80.0" class="ln" marker-end="url(#gm3)"/>
+<text x="220" y="74" text-anchor="middle" class="small elab ">0</text>
+<path d="M355.0,70.0 C400.0,50.0 400.0,110.0 355.0,90.0" class="ln" marker-end="url(#gm3)"/>
+<text x="398" y="84" text-anchor="start" class="small ">0</text>
+<path d="M330.0,108.0 L330.0,202.0" class="ln-acc" marker-end="url(#gm3a)"/>
+<text x="340" y="160" text-anchor="start" class="small elab t-acc">1  (un 01 de plus)</text>
+<path d="M355.0,220.0 C400.0,200.0 400.0,260.0 355.0,240.0" class="ln" marker-end="url(#gm3)"/>
+<text x="398" y="234" text-anchor="start" class="small ">1</text>
+<path d="M302.0,230.0 L138.0,230.0" class="ln" marker-end="url(#gm3)"/>
+<text x="220" y="224" text-anchor="middle" class="small elab ">0</text>
+<path d="M85.0,220.0 C40.0,200.0 40.0,260.0 85.0,240.0" class="ln" marker-end="url(#gm3)"/>
+<text x="42" y="234" text-anchor="end" class="small ">0</text>
+<path d="M110.0,202.0 L110.0,108.0" class="ln-acc" marker-end="url(#gm3a)"/>
+<text x="100" y="160" text-anchor="end" class="small elab t-acc">1  (un 01 de plus)</text>
+<circle cx="110" cy="80" r="28" class="ok"/><circle cx="110" cy="80" r="24" class="ok" style="fill:none"/><text x="110" y="85" text-anchor="middle" class="nlab">q₀</text>
+<circle cx="330" cy="80" r="28" class="ok"/><circle cx="330" cy="80" r="24" class="ok" style="fill:none"/><text x="330" y="85" text-anchor="middle" class="nlab">q₁</text>
+<circle cx="330" cy="230" r="28" class="box"/><text x="330" y="235" text-anchor="middle" class="nlab">q₂</text>
+<circle cx="110" cy="230" r="28" class="box"/><text x="110" y="235" text-anchor="middle" class="nlab">q₃</text>
+<text x="110" y="32" text-anchor="middle" class="small">pair, dernier≠0</text><text x="330" y="32" text-anchor="middle" class="small">pair, dernier=0</text><text x="330" y="292" text-anchor="middle" class="small">impair, dernier≠0</text><text x="110" y="292" text-anchor="middle" class="small">impair, dernier=0</text>
+</svg><figcaption>Doubles cercles : sur □, on accepte (parité paire).</figcaption></figure>
+<div><table class="tm"><tr><th></th><th>0</th><th>1</th><th>□</th></tr>
+<tr><th>q₀</th><td>(q₁,0,R)</td><td>(q₀,1,R)</td><td>(q<sub>y</sub>,□,N)</td></tr>
+<tr><th>q₁</th><td>(q₁,0,R)</td><td>(q₂,1,R)</td><td>(q<sub>y</sub>,□,N)</td></tr>
+<tr><th>q₂</th><td>(q₃,0,R)</td><td>(q₂,1,R)</td><td>(q<sub>n</sub>,□,N)</td></tr>
+<tr><th>q₃</th><td>(q₃,0,R)</td><td>(q₀,1,R)</td><td>(q<sub>n</sub>,□,N)</td></tr></table>
+<p style="font-size:14px">Lire 0 ne change pas la parité. Lire 1 l’inverse <b>seulement</b> depuis q₁ ou q₃ (on vient de voir un 0).<br><b>Décidable ?</b> Oui : la tête avance à droite à chaque pas, la machine s’arrête après exactement |w| + 1 transitions, en q<sub>y</sub> ssi la parité est paire (invariant : l’état code la parité et « dernier = 0 » du préfixe lu).</p></div>
+</div>
+
+<h3>3.5 Machines qui calculent, et variantes du modèle (10 min)</h3>
+<ul>
+<li><b>Calculer</b> = s’arrêter avec le résultat écrit sur la bande. TD2 : ×2 en binaire = aller au bout et écrire un 0 ; quotient par 2 = effacer le dernier bit ; reste par 2 = ne garder que le dernier bit ; copier w ↦ w□w = marquer une lettre, aller l’écrire au bout, revenir, recommencer, démarquer (coût Θ(n²)).</li>
+<li><b>Plusieurs bandes</b> (une tête par bande) : pas plus puissant. Théorème 0.17 : une machine à k bandes qui fait t pas se simule par une machine à <b>une</b> bande en au plus <span class="m">c·t²</span> pas.</li>
+<li><b>Non déterministe</b> : plusieurs transitions possibles pour un même (q, a). Elle accepte si <b>au moins une</b> suite de choix mène à q<sub>y</sub>. Même puissance (simulation déterministe en temps exponentiel <span class="m">c<sup>t</sup></span>, théorème 2.9) : important en séance 7.</li>
+<li><b>Thèse de Church-Turing</b> (0.16) : tout ce qui est « physiquement calculable » l’est par une machine de Turing. Ce n’est pas un théorème (on ne peut pas le prouver), c’est une thèse.</li>
+</ul>
+
+<div class="sim" id="tmsim"><h4>🧪 Simulateur de machine de Turing</h4>
+<div class="row">Machine : <select id="tmSel"></select> Mot : <input id="tmIn" value="aabbbb" size="14">
+<button class="pri" id="tmLoad">Charger</button><button id="tmStep">Pas ▶</button><button id="tmRun">Tout exécuter ⏩</button></div>
+<div class="tape" id="tmTape"></div>
+<div class="simstat" id="tmStat"></div>
+<div class="sub" style="font-size:13px" id="tmLast"></div>
+</div>
+
+<div class="quiz"><h3>✏️ Auto-test séance 3 (15 min)</h3>
+<ol>
+<li><span class="src">TD2 ex. 5</span> Écris une machine qui reconnaît {aⁿbⁿ | n ∈ ℕ}. Teste-la dans le simulateur (machine « aⁿbⁿ »).
+<details><summary>Corrigé</summary>
+<table class="tm"><tr><th></th><th>a</th><th>b</th><th>□</th><th>rôle</th></tr>
+<tr><th>q₀</th><td>(q₁,□,R)</td><td>(q<sub>n</sub>,b,N)</td><td>(q<sub>y</sub>,□,N)</td><td>effacer le premier a</td></tr>
+<tr><th>q₁</th><td>(q₁,a,R)</td><td>(q₁,b,R)</td><td>(q₂,□,L)</td><td>aller au bout</td></tr>
+<tr><th>q₂</th><td>(q<sub>n</sub>,a,N)</td><td>(q₃,□,L)</td><td>(q<sub>n</sub>,□,N)</td><td>effacer le dernier b</td></tr>
+<tr><th>q₃</th><td>(q₃,a,L)</td><td>(q₃,b,L)</td><td>(q₀,□,R)</td><td>revenir au début</td></tr></table>
+Invariant : a·v·b ∈ L ⟺ v ∈ L. Variant : 2 lettres effacées par tour. Donc décidable.</details></li>
+<li>Comment modifier la machine aⁿb²ⁿ pour {aⁿb³ⁿ} ?
+<details><summary>Corrigé</summary>Ajouter un état « effacer le 3ᵉ b » : q₃ sur b → (q₃′, □, L) au lieu de q₄ ; q₃′ : b → (q₄, □, L), a ou □ → q<sub>n</sub>. Le variant devient « 4 lettres effacées par tour ».</details></li>
+<li><span class="src">TD2 ex. 1</span> Machine qui multiplie par 2 un nombre écrit en binaire.
+<details><summary>Corrigé</summary>q₀ : 0 → (q₀,0,R), 1 → (q₀,1,R), □ → (q<sub>f</sub>,0,N). On ajoute un 0 à droite : décalage binaire.</details></li>
+<li>La machine « facteurs 01 » : donne la suite des états sur <code>01101</code>. Accepté ?
+<details><summary>Corrigé</summary>q₀ –0→ q₁ –1→ q₂ –1→ q₂ –0→ q₃ –1→ q₀ –□→ q<sub>y</sub> : accepté (2 facteurs 01).</details></li>
+<li>Vrai ou faux : « une machine qui reconnaît L prouve que L est décidable ».
+<details><summary>Corrigé</summary>Faux : reconnaître autorise à boucler sur les mots hors de L. Pour « décidable », il faut une machine qui <b>s’arrête toujours</b> (séance 5).</details></li>
+</ol></div>
+<h2 class="sess" id="s4">4. Machines à registres <span class="time">60 min · 2:35 → 3:35 · ★★★</span></h2>
+<div class="obj"><b>Objectifs.</b> (1) Lire et dessiner une machine à registres. (2) Connaître les 3 <b>motifs</b> (boucle, transfert, copie) qui suffisent à tout construire. (3) Prouver qu’une machine calcule bien avec un <b>invariant</b> + un <b>variant</b> + une <b>trace</b>. (4) Savoir refaire n(n+1)/2 et 2ⁿ. <span class="badge">2025 + 2026</span></div>
+
+<h3>4.1 Le modèle (10 min)</h3>
+<p>Un deuxième modèle de calcul, plus proche d’un « vrai » programme : un nombre fini de <b>registres</b>, chacun contient un <b>entier naturel</b> (aussi grand qu’on veut). Le programme est un <b>graphe</b> :</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" style="max-width:560px;width:100%">
+<defs><marker id="ah-td3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker></defs>
+<rect x="60" y="30" width="62" height="34" rx="5" class="box2"/>
+<text x="85" y="52" text-anchor="middle" style="font-size:16px">R<tspan dy="5" style="font-size:12px">i</tspan><tspan dy="-12" style="font-size:13px">+</tspan></text>
+<path d="M91,64 L91,110" class="ln" marker-end="url(#ah-td3a)"/>
+<text x="91" y="132" text-anchor="middle" class="small">Rᵢ ← Rᵢ + 1, une seule sortie</text>
+<rect x="330" y="30" width="62" height="34" rx="5" class="box"/>
+<text x="355" y="52" text-anchor="middle" style="font-size:16px">R<tspan dy="5" style="font-size:12px">i</tspan><tspan dy="-12" style="font-size:13px">−</tspan></text>
+<path d="M361,64 L361,110" class="ln" marker-end="url(#ah-td3a)"/>
+<text x="361" y="132" text-anchor="middle" class="small">si Rᵢ &gt; 0 : Rᵢ ← Rᵢ − 1</text>
+<path d="M392,47 L480,47" class="ln" marker-end="url(#ah-td3a)"/>
+<text x="436" y="40" text-anchor="middle" style="font-size:13px">0</text>
+<text x="500" y="72" text-anchor="middle" class="small">si Rᵢ = 0</text>
+<text x="500" y="88" text-anchor="middle" class="small">(rien ne change)</text>
+</svg><figcaption>Les deux seuls types de sommets. Un R⁻ a toujours <b>deux</b> sorties : la normale (R &gt; 0, on retire 1) et la sortie « 0 » (R vide, rien ne change).</figcaption></figure>
+<div class="card def"><div class="lab">Règles (cours, « Machines à registres »)</div>
+• un sommet <b>début</b> (une flèche sortante), un ou plusieurs sommets <b>fin</b> ;<br>
+• <b>R⁺</b> : ajoute 1 à R, une seule sortie ;<br>
+• <b>R⁻</b> : si R ≠ 0, retire 1 et suit la flèche normale ; si R = 0, suit la flèche marquée <b>0</b> ;<br>
+• l’entrée est dans un registre, <b>les autres valent 0 au départ</b>.</div>
+<div class="grid2">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" style="max-width:300px;width:100%" class="dg">
+<defs><marker id="gm4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M110.0,47.0 L110.0,76.0" class="ln" marker-end="url(#gm4)"/>
+<path d="M123.3,120.0 Q140.0,145.0 123.3,170.0" class="ln" marker-end="url(#gm4)"/>
+<path d="M96.7,170.0 Q80.0,145.0 96.7,120.0" class="ln" marker-end="url(#gm4)"/>
+<path d="M134.0,100.0 L218.0,100.0" class="ln" marker-end="url(#gm4)"/>
+<text x="176" y="94" text-anchor="middle" class="small elab t-ko">0</text>
+<text x="110" y="30" text-anchor="middle" class="nlab">début</text>
+<circle cx="110" cy="100" r="24" class="box2"/><text x="110" y="105" text-anchor="middle" class="nlab">B⁻</text>
+<circle cx="110" cy="190" r="24" class="box2"/><text x="110" y="195" text-anchor="middle" class="nlab">A⁺</text>
+<text x="240" y="105" text-anchor="middle" class="nlab">fin</text>
+<text x="110" y="242" text-anchor="middle" class="small">(a, b) ↦ (a + b, 0)</text>
+</svg><figcaption>L’addition du cours : tant que B &gt; 0, on retire 1 à B et on ajoute 1 à A.</figcaption></figure>
+<div class="card tip"><div class="lab">Le motif de base : la boucle</div>Un R⁻ <b>en tête</b> = « <b>tant que</b> R &gt; 0, faire … ». La sortie 0 = « quand R est vide, on sort de la boucle ». Chaque tour fait R ← R − 1, donc la boucle s’arrête toujours (R est un <b>variant</b> tout trouvé). Lis chaque boucle comme une colonne de sommets qui revient sur son R⁻.</div>
+</div>
+
+<h3>4.2 Les motifs à connaître par cœur (10 min)</h3>
+<table>
+<tr><th>Motif</th><th>Construction</th><th>Effet</th></tr>
+<tr><td><b>Transfert</b> X → Y</td><td>boucle X⁻ → Y⁺</td><td>Y += X, et <b>X = 0</b> (la source est vidée !)</td></tr>
+<tr><td><b>Multiplier</b> par k</td><td>boucle X⁻ → Y⁺ → Y⁺ (k fois)</td><td>Y += k·X, X = 0. Doubler : deux Y⁺</td></tr>
+<tr><td><b>Copie</b> X → Y</td><td>boucle X⁻ → Y⁺ → R₂⁺, puis boucle R₂⁻ → X⁺</td><td>Y += X, <b>X intact</b> (sauvegardé dans R₂ puis restauré), R₂ = 0</td></tr>
+<tr><td>Remise à 0</td><td>boucle X⁻ (qui revient sur elle-même)</td><td>X = 0</td></tr>
+</table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" style="max-width:480px;width:100%" class="dg">
+<defs><marker id="gm5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M130.0,42.0 L130.0,56.0" class="ln" marker-end="url(#gm5)"/>
+<path d="M130.0,104.0 L130.0,136.0" class="ln" marker-end="url(#gm5)"/>
+<path d="M130.0,184.0 L130.0,216.0" class="ln" marker-end="url(#gm5)"/>
+<path d="M106.0,240.0 L60.0,240.0 L60.0,80.0 L106.0,80.0" class="ln" marker-end="url(#gm5)"/>
+<path d="M154.0,80.0 L266.0,80.0" class="ln" marker-end="url(#gm5)"/>
+<text x="210" y="74" text-anchor="middle" class="small elab t-ko">0</text>
+<path d="M302.7,100.4 Q315.0,120.0 302.7,139.6" class="ln" marker-end="url(#gm5)"/>
+<path d="M277.3,139.6 Q265.0,120.0 277.3,100.4" class="ln" marker-end="url(#gm5)"/>
+<path d="M314.0,80.0 L398.0,80.0" class="ln" marker-end="url(#gm5)"/>
+<text x="356" y="74" text-anchor="middle" class="small elab t-ko">0</text>
+<text x="130" y="25" text-anchor="middle" class="nlab">↓</text>
+<circle cx="130" cy="80" r="24" class="box2"/><text x="130" y="85" text-anchor="middle" class="nlab">X⁻</text>
+<circle cx="130" cy="160" r="24" class="box2"/><text x="130" y="165" text-anchor="middle" class="nlab">Y⁺</text>
+<circle cx="130" cy="240" r="24" class="box2"/><text x="130" y="245" text-anchor="middle" class="nlab">R₂⁺</text>
+<circle cx="290" cy="80" r="24" class="box2"/><text x="290" y="85" text-anchor="middle" class="nlab">R₂⁻</text>
+<circle cx="290" cy="160" r="24" class="box2"/><text x="290" y="165" text-anchor="middle" class="nlab">X⁺</text>
+<text x="420" y="85" text-anchor="middle" class="nlab">suite</text>
+<text x="130" y="300" text-anchor="middle" class="small">① vider X dans Y et R₂</text><text x="290" y="215" text-anchor="middle" class="small">② vider R₂ dans X</text><text x="20" y="315" class="small">résultat : Y += X, X intact, R₂ = 0 (R₂ = temporaire)</text>
+</svg><figcaption>La copie : le motif le plus utilisé. Sans le registre temporaire R₂, on perdrait X en le transférant.</figcaption></figure>
+
+<h3>4.3 Prouver qu’une machine est correcte (5 min)</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" style="max-width:640px;width:100%" class="dg">
+<defs><marker id="gm8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M176.0,50.0 L204.0,50.0" class="ln" marker-end="url(#gm8)"/>
+<text x="190" y="44" text-anchor="middle" class="small elab ">vrai au 1er passage</text>
+<path d="M290.0,-32.0 C270.0,-77.0 330.0,-77.0 310.0,-32.0" class="ln" marker-end="url(#gm8)"/>
+<text x="300" y="-71" text-anchor="middle" class="small ">reste vrai</text>
+<path d="M396.0,50.0 L449.0,50.0" class="ln" marker-end="url(#gm8)"/>
+<text x="422" y="44" text-anchor="middle" class="small elab ">+ condition d’arrêt</text>
+<path d="M300.0,70.0 L300.0,120.0" class="ln" stroke-dasharray="5 4" marker-end="url(#gm8)"/>
+<rect x="7" y="33" width="166" height="34" rx="8" class="ok"/><text x="90" y="55" text-anchor="middle" class="nlab">Initialisation</text>
+<rect x="207" y="33" width="186" height="34" rx="8" class="acc"/><text x="300" y="55" text-anchor="middle" class="nlab">Hérédité (1 tour)</text>
+<rect x="452" y="33" width="136" height="34" rx="8" class="warn"/><text x="520" y="55" text-anchor="middle" class="nlab">Sortie</text>
+<rect x="187" y="123" width="226" height="34" rx="8" class="ko"/><text x="300" y="145" text-anchor="middle" class="nlab">Terminaison : variant ↓</text>
+</svg><figcaption>Le schéma de toute preuve par invariant (et aussi pour les machines de Turing).</figcaption></figure>
+<p>On place l’<b>invariant au sommet de la boucle principale</b> (le R⁻ en tête). Il relie les valeurs courantes des registres à l’entrée n. On prouve : <b>initialisation</b> (vrai au 1er passage), <b>hérédité</b> (un tour le conserve), <b>sortie</b> (invariant + « compteur = 0 » donnent le résultat), <b>terminaison</b> (le compteur diminue de 1 à chaque tour). Et on ajoute une <b>trace</b> sur n = 3 : c’est rapide et ça rassure le correcteur.</p>
+
+<h3>4.4 Annale 2025 : calculer n(n+1)/2 = 1 + 2 + … + n (15 min) <span class="badge">2025</span></h3>
+<p><b>Convention :</b> <b>R₀ = entrée</b> (n), <b>R₁ = résultat</b>, <b>R₂ = temporaire</b> (sauvegarde). R₁ et R₂ valent 0 au départ.</p>
+<p><b>Idée :</b> on ajoute à R₁ successivement n, puis n − 1, …, puis 1. À chaque tour principal : R₀ passe de v à v − 1 et on fait R₁⁺ (ajoute 1), puis on <b>copie</b> R₀ dans R₁ (ajoute v − 1) en sauvegardant dans R₂, puis on restaure R₀. Total ajouté : 1 + (v − 1) = v.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" style="max-width:420px;width:100%" class="dg">
+<defs><marker id="gm6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M130.0,47.0 L130.0,76.0" class="ln" marker-end="url(#gm6)"/>
+<path d="M130.0,124.0 L130.0,156.0" class="ln" marker-end="url(#gm6)"/>
+<path d="M130.0,204.0 L130.0,236.0" class="ln" marker-end="url(#gm6)"/>
+<path d="M130.0,284.0 L130.0,316.0" class="ln" marker-end="url(#gm6)"/>
+<path d="M130.0,364.0 L130.0,396.0" class="ln" marker-end="url(#gm6)"/>
+<path d="M106.0,420.0 L65.0,420.0 L65.0,260.0 L106.0,260.0" class="ln" marker-end="url(#gm6)"/>
+<path d="M154.0,260.0 L266.0,260.0" class="ln" marker-end="url(#gm6)"/>
+<text x="210" y="254" text-anchor="middle" class="small elab t-ko">0</text>
+<path d="M302.7,280.4 Q315.0,300.0 302.7,319.6" class="ln" marker-end="url(#gm6)"/>
+<path d="M277.3,319.6 Q265.0,300.0 277.3,280.4" class="ln" marker-end="url(#gm6)"/>
+<path d="M290.0,236.0 L290.0,100.0 L154.0,100.0" class="ln" marker-end="url(#gm6)"/>
+<text x="298" y="185" text-anchor="start" class="small elab t-ko">0</text>
+<path d="M106.0,100.0 L47.0,100.0" class="ln" marker-end="url(#gm6)"/>
+<text x="76" y="94" text-anchor="middle" class="small elab t-ko">0</text>
+<text x="130" y="30" text-anchor="middle" class="nlab">début</text>
+<circle cx="130" cy="100" r="24" class="acc"/><text x="130" y="105" text-anchor="middle" class="nlab">R₀⁻</text>
+<circle cx="130" cy="180" r="24" class="box2"/><text x="130" y="185" text-anchor="middle" class="nlab">R₁⁺</text>
+<circle cx="130" cy="260" r="24" class="box2"/><text x="130" y="265" text-anchor="middle" class="nlab">R₀⁻</text>
+<circle cx="130" cy="340" r="24" class="box2"/><text x="130" y="345" text-anchor="middle" class="nlab">R₁⁺</text>
+<circle cx="130" cy="420" r="24" class="box2"/><text x="130" y="425" text-anchor="middle" class="nlab">R₂⁺</text>
+<circle cx="290" cy="260" r="24" class="box2"/><text x="290" y="265" text-anchor="middle" class="nlab">R₂⁻</text>
+<circle cx="290" cy="340" r="24" class="box2"/><text x="290" y="345" text-anchor="middle" class="nlab">R₀⁺</text>
+<text x="25" y="105" text-anchor="middle" class="nlab">fin</text>
+<text x="165" y="92" class="small t-acc" style="font-weight:600">B</text><text x="160" y="300" class="small">C : copie R₀</text><text x="320" y="300" class="small">E : restaure R₀</text>
+</svg><figcaption>Registres : R₀ (entrée n), R₁ (résultat), R₂ (temporaire). Le sommet B (bleu) est le haut de la boucle principale : c’est là qu’on écrit l’invariant.</figcaption></figure>
+<div class="grid2">
+<div><table><tr><th>passage en B</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><th>R₀</th><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><th>R₁</th><td>0</td><td>3</td><td>5</td><td>6</td></tr>
+<tr><th>R₂</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>R₁ + R₀(R₀+1)/2</th><td>6</td><td>6</td><td>6</td><td>6</td></tr></table>
+<p style="font-size:14px">Trace pour n = 3 : la dernière ligne ne bouge pas. C’est l’invariant !</p></div>
+<div class="card thm"><div class="lab">Invariant en B</div>
+<span class="m">R₂ = 0 et R₁ + R₀(R₀+1)/2 = n(n+1)/2</span><br>
+<b>Init.</b> R₀ = n, R₁ = R₂ = 0 ✓.<br>
+<b>Hérédité.</b> On entre avec R₀ = v &gt; 0, R₁ = s. R₀⁻ : R₀ = v−1 ; R₁⁺ : R₁ = s+1 ; copie : R₁ = s+v, R₂ = v−1, R₀ = 0 ; restauration : R₀ = v−1, R₂ = 0. Alors R₁ + R₀(R₀+1)/2 = s + v + (v−1)v/2 = s + v(v+1)/2 = n(n+1)/2 ✓.<br>
+<b>Sortie.</b> R₀ = 0 ⇒ R₁ = n(n+1)/2 ✓. <b>Terminaison</b> : R₀ diminue de 1 par tour, boucles internes finies ✓.</div>
+</div>
+
+<h3>4.5 Session 2 2026 : calculer 2ⁿ (10 min) <span class="badge">2026</span></h3>
+<p><b>Idée :</b> R₁ part de 1 (= 2⁰), puis on le <b>double</b> n fois. Doubler R₁ : vider R₁ dans R₂ avec <b>deux R₂⁺ par R₁⁻</b> (R₂ = 2R₁), puis transférer R₂ dans R₁.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" style="max-width:420px;width:100%" class="dg">
+<defs><marker id="gm7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M130.0,47.0 L130.0,66.0" class="ln" marker-end="url(#gm7)"/>
+<path d="M130.0,114.0 L130.0,146.0" class="ln" marker-end="url(#gm7)"/>
+<path d="M130.0,194.0 L130.0,226.0" class="ln" marker-end="url(#gm7)"/>
+<path d="M130.0,274.0 L130.0,306.0" class="ln" marker-end="url(#gm7)"/>
+<path d="M130.0,354.0 L130.0,386.0" class="ln" marker-end="url(#gm7)"/>
+<path d="M106.0,410.0 L65.0,410.0 L65.0,250.0 L106.0,250.0" class="ln" marker-end="url(#gm7)"/>
+<path d="M154.0,250.0 L266.0,250.0" class="ln" marker-end="url(#gm7)"/>
+<text x="210" y="244" text-anchor="middle" class="small elab t-ko">0</text>
+<path d="M302.7,270.4 Q315.0,290.0 302.7,309.6" class="ln" marker-end="url(#gm7)"/>
+<path d="M277.3,309.6 Q265.0,290.0 277.3,270.4" class="ln" marker-end="url(#gm7)"/>
+<path d="M290.0,226.0 L290.0,170.0 L154.0,170.0" class="ln" marker-end="url(#gm7)"/>
+<text x="298" y="215" text-anchor="start" class="small elab t-ko">0</text>
+<path d="M106.0,170.0 L47.0,170.0" class="ln" marker-end="url(#gm7)"/>
+<text x="76" y="164" text-anchor="middle" class="small elab t-ko">0</text>
+<text x="130" y="30" text-anchor="middle" class="nlab">début</text>
+<circle cx="130" cy="90" r="24" class="box2"/><text x="130" y="95" text-anchor="middle" class="nlab">R₁⁺</text>
+<circle cx="130" cy="170" r="24" class="acc"/><text x="130" y="175" text-anchor="middle" class="nlab">R₀⁻</text>
+<circle cx="130" cy="250" r="24" class="box2"/><text x="130" y="255" text-anchor="middle" class="nlab">R₁⁻</text>
+<circle cx="130" cy="330" r="24" class="box2"/><text x="130" y="335" text-anchor="middle" class="nlab">R₂⁺</text>
+<circle cx="130" cy="410" r="24" class="box2"/><text x="130" y="415" text-anchor="middle" class="nlab">R₂⁺</text>
+<circle cx="290" cy="250" r="24" class="box2"/><text x="290" y="255" text-anchor="middle" class="nlab">R₂⁻</text>
+<circle cx="290" cy="330" r="24" class="box2"/><text x="290" y="335" text-anchor="middle" class="nlab">R₁⁺</text>
+<text x="25" y="175" text-anchor="middle" class="nlab">fin</text>
+<text x="165" y="162" class="small t-acc" style="font-weight:600">B</text><text x="160" y="290" class="small">D : R₂ = 2R₁</text><text x="320" y="290" class="small">E : R₁ = R₂</text>
+</svg><figcaption>Registres : R₀ (entrée n), R₁ (résultat), R₂ (temporaire).</figcaption></figure>
+<div class="card thm"><div class="lab">Invariant en B : R₂ = 0 et R₁ = 2<sup>n − R₀</sup></div>
+<b>Init.</b> R₁ = 1 = 2⁰, R₀ = n ✓. <b>Hérédité.</b> Un tour : R₀ ← R₀ − 1, R₁ ← 2R₁ = 2·2<sup>n−R₀</sup> = 2<sup>n−(R₀−1)</sup> ✓. <b>Sortie.</b> R₀ = 0 ⇒ R₁ = 2ⁿ ✓. <b>Trace</b> n = 3 : (R₀, R₁) = (3,1), (2,2), (1,4), (0,8). Cas n = 0 : sortie immédiate, R₁ = 1 ✓.</div>
+
+<h3>4.6 Lien avec les machines de Turing (2 min)</h3>
+<p>Une machine à registres se simule par une machine de Turing à <b>plusieurs bandes</b> : alphabet unaire (R = 3 s’écrit <code>111</code>), <b>une bande par registre</b>, <b>un état par sommet</b>. R⁺ = ajouter un 1, R⁻ = effacer un 1 (ou constater que la bande est vide). Les deux modèles calculent donc les mêmes fonctions (Church-Turing).</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" style="max-width:420px;width:100%">
+<text x="10" y="45" class="small">bande 1</text>
+<text x="10" y="115" class="small">bande 2</text>
+<g>
+<rect x="70" y="25" width="36" height="32" class="box"/><rect x="106" y="25" width="36" height="32" class="acc"/><rect x="142" y="25" width="36" height="32" class="box"/><rect x="178" y="25" width="36" height="32" class="box"/><rect x="214" y="25" width="36" height="32" class="box"/><rect x="250" y="25" width="36" height="32" class="box"/>
+<text x="88" y="47" text-anchor="middle" class="mono">□</text><text x="124" y="47" text-anchor="middle" class="mono">1</text><text x="160" y="47" text-anchor="middle" class="mono">1</text><text x="196" y="47" text-anchor="middle" class="mono">1</text><text x="232" y="47" text-anchor="middle" class="mono">□</text><text x="268" y="47" text-anchor="middle" class="mono">□</text>
+<path d="M124,72 L124,60" class="ln-acc"/><text x="124" y="84" text-anchor="middle" class="small t-acc">tête</text>
+</g>
+<g>
+<rect x="70" y="95" width="36" height="32" class="box"/><rect x="106" y="95" width="36" height="32" class="acc"/><rect x="142" y="95" width="36" height="32" class="box"/><rect x="178" y="95" width="36" height="32" class="box"/><rect x="214" y="95" width="36" height="32" class="box"/><rect x="250" y="95" width="36" height="32" class="box"/>
+<text x="88" y="117" text-anchor="middle" class="mono">□</text><text x="124" y="117" text-anchor="middle" class="mono">1</text><text x="160" y="117" text-anchor="middle" class="mono">1</text><text x="196" y="117" text-anchor="middle" class="mono">□</text><text x="232" y="117" text-anchor="middle" class="mono">□</text><text x="268" y="117" text-anchor="middle" class="mono">□</text>
+<path d="M124,142 L124,130" class="ln-acc"/>
+</g>
+<text x="300" y="47" class="small">… R₁ = 3</text>
+<text x="300" y="117" class="small">… R₂ = 2</text>
+</svg><figcaption>TD3 ex. 7 : deux bandes en unaire pour R₁ = 3 et R₂ = 2.</figcaption></figure>
+
+<div class="sim" id="regsim"><h4>🧪 Simulateur de machine à registres</h4>
+<div class="row">Machine : <select id="rgSel"></select> Entrée n = <input id="rgIn" value="3" size="4">
+<button class="pri" id="rgLoad">Charger</button><button id="rgStep">Pas ▶</button><button id="rgRun">Tout exécuter ⏩</button></div>
+<div class="grid2"><div><div class="regs" id="rgRegs"></div><div class="simstat" id="rgStat"></div></div><div class="prog" id="rgProg"></div></div>
+</div>
+
+<div class="quiz"><h3>✏️ Auto-test séance 4 (10 min)</h3>
+<ol>
+<li><span class="src">TD3 ex. 1</span> Machine qui calcule m − n (m ≥ n), avec R₁ = m, R₂ = n, résultat dans R₃.
+<details><summary>Corrigé</summary>Boucle 1 : R₁⁻ → R₃⁺ → retour (transfert : R₃ = m). Sortie 0 de R₁ → boucle 2 : R₂⁻ → R₃⁻ → retour à R₂⁻ (on retire n). Sortie 0 de R₂ → fin. R₃ = m − n.</details></li>
+<li><span class="src">TD3 ex. 4</span> Quotient et reste de n par 2.
+<details><summary>Corrigé</summary>a : R₁⁻ (0 → fin) → b : R₁⁻ (0 → d) → R₂⁺ → retour en a. d : R₃⁺ → fin. On retire 2 par tour et on compte les tours dans R₂ (quotient) ; s’il reste 1, R₃ = 1 (reste). Invariant en a : 2·R₂ + R₁ = n.</details></li>
+<li><span class="src">TD3 ex. 5</span> Produit R₃ = R₁ × R₂. Donne l’idée et l’invariant.
+<details><summary>Corrigé</summary>Boucle externe sur R₂⁻ ; à chaque tour, on <b>copie</b> R₁ dans R₃ (boucle R₁⁻ → R₃⁺ → R₄⁺, puis restauration R₄⁻ → R₁⁺). Invariant en haut de la boucle externe : R₄ = 0, R₁ = a et R₃ + R₁·R₂ = a·b. Sortie R₂ = 0 ⇒ R₃ = a·b.</details></li>
+<li>Variante probable : calcule 3ⁿ.
+<details><summary>Corrigé</summary>Comme 2ⁿ, mais <b>trois</b> R₂⁺ par R₁⁻ dans la boucle D. Invariant en B : R₂ = 0 et R₁ = 3<sup>n−R₀</sup>.</details></li>
+<li>Pourquoi le motif « copie » a-t-il besoin d’un registre temporaire (R₂) ?
+<details><summary>Corrigé</summary>Un R⁻ détruit ce qu’il lit : transférer X vers Y vide X. On sauvegarde donc en même temps dans R₂, puis on remet R₂ dans X.</details></li>
+</ol></div>
+<h2 class="sess" id="s5">5. Décidable &amp; reconnaissable <span class="time">55 min · 3:35 → 4:30 · ★★★</span></h2>
+<div class="obj"><b>Objectifs.</b> (1) Ne plus jamais confondre <b>R</b> (décidable) et <b>RE</b> (reconnaissable). (2) Savoir prouver les clôtures : ∩ <b>en série</b>, ∪ <b>en parallèle</b>, complémentaire. (3) Comprendre les deux grands « impossibles » : L<sub>diag</sub> et le <b>problème de l’arrêt</b>. (4) Utiliser une <b>réduction</b> et le théorème de Rice.</div>
+
+<h3>5.1 Les trois issues d’un calcul (10 min)</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" style="max-width:820px;width:100%" class="dg">
+<defs><marker id="gm9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M82.0,110.0 L129.0,110.0" class="ln" marker-end="url(#gm9)"/>
+<path d="M262.9,90.0 L357.1,60.0" class="ln" marker-end="url(#gm9)"/>
+<path d="M271.0,110.0 L337.0,110.0" class="ln" marker-end="url(#gm9)"/>
+<path d="M262.9,130.0 L357.1,160.0" class="ln" marker-end="url(#gm9)"/>
+<text x="60" y="115" text-anchor="middle" class="nlab">mot w</text>
+<rect x="132" y="93" width="136" height="34" rx="8" class="acc"/><text x="200" y="115" text-anchor="middle" class="nlab">machine M</text>
+<rect x="340" y="23" width="160" height="34" rx="8" class="ok"/><text x="420" y="45" text-anchor="middle" class="nlab">s’arrête en q<tspan baseline-shift="sub" font-size="10">y</tspan></text>
+<rect x="340" y="93" width="160" height="34" rx="8" class="ko"/><text x="420" y="115" text-anchor="middle" class="nlab">s’arrête en q<tspan baseline-shift="sub" font-size="10">n</tspan></text>
+<rect x="332" y="163" width="176" height="34" rx="8" class="warn"/><text x="420" y="185" text-anchor="middle" class="nlab">ne s’arrête jamais</text>
+<text x="515" y="45" class="small">« oui »</text><text x="515" y="115" class="small">« non »</text><text x="515" y="185" class="small">silence…</text><text x="600" y="70" class="small t-acc" style="font-weight:600">RE : arrêt en q<tspan baseline-shift="sub" font-size="10">y</tspan> ⟺ w ∈ L</text><text x="600" y="88" class="small t-acc">(boucler permis si w ∉ L)</text><text x="600" y="140" class="small t-ok" style="font-weight:600">R : jamais la 3ᵉ flèche</text>
+</svg><figcaption>Sur un mot, une machine peut : accepter, rejeter, ou ne jamais s’arrêter. Toute la différence entre R et RE est dans la 3ᵉ flèche.</figcaption></figure>
+<div class="grid2">
+<div class="card def"><div class="lab">RE = reconnaissable</div>(= récursivement énumérable = semi-décidable = acceptable) : il existe une machine qui s’arrête en q<sub>y</sub> <b>si et seulement si</b> w ∈ L. Sur un mot hors de L, elle peut rejeter <b>ou boucler</b>. C’est un « détective » qui finit par dire « coupable » si c’est vrai, mais qui peut chercher éternellement sinon.</div>
+<div class="card ok def" style="border-color:var(--ok);background:var(--ok-l)"><div class="lab" style="color:var(--ok)">R = décidable</div>(= récursif) : il existe une machine qui <b>s’arrête toujours</b>, en q<sub>y</sub> si w ∈ L, en q<sub>n</sub> sinon. C’est un « juge » qui rend toujours un verdict. <b>Indécidable</b> = pas décidable. Évidemment R ⊆ RE.</div>
+</div>
+<div class="card warn"><div class="lab">Interdit absolu</div>N’écris jamais « on exécute M ; <b>si elle boucle</b>, alors on répond non ». Une machine ne peut pas détecter qu’une autre boucle (c’est précisément le problème de l’arrêt !). On ne peut agir que sur ce qui <b>arrive en temps fini</b>.</div>
+
+<h3>5.2 Les preuves de clôture (15 min) <span class="badge">2025</span></h3>
+<h4>Complémentaire</h4>
+<p><b>R est clos par complémentaire</b> : on échange q<sub>y</sub> et q<sub>n</sub> (la machine s’arrête toujours, donc ça marche). <b>RE ne l’est pas</b> : échanger ne change rien aux mots sur lesquels elle boucle.</p>
+<h4>Intersection : en série</h4>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" style="max-width:560px;width:100%" class="dg">
+<defs><marker id="gm10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M62.0,60.0 L89.0,60.0" class="ln" marker-end="url(#gm10)"/>
+<path d="M211.0,60.0 L269.0,60.0" class="ln" marker-end="url(#gm10)"/>
+<text x="240" y="54" text-anchor="middle" class="small elab ">accepte</text>
+<path d="M391.0,60.0 L476.0,60.0" class="ln" marker-end="url(#gm10)"/>
+<text x="434" y="54" text-anchor="middle" class="small elab ">accepte</text>
+<path d="M150.0,80.0 L150.0,130.0" class="ln" stroke-dasharray="5 4" marker-end="url(#gm10)"/>
+<text x="160" y="112" text-anchor="start" class="small elab ">rejette / boucle</text>
+<text x="40" y="65" text-anchor="middle" class="nlab">w</text>
+<rect x="92" y="43" width="116" height="34" rx="8" class="box2"/><text x="150" y="65" text-anchor="middle" class="nlab">M₁ sur w</text>
+<rect x="272" y="43" width="116" height="34" rx="8" class="box2"/><text x="330" y="65" text-anchor="middle" class="nlab">M₂ sur w</text>
+<circle cx="500" cy="60" r="24" class="ok"/><text x="500" y="65" text-anchor="middle" class="nlab">q<tspan baseline-shift="sub" font-size="10">y</tspan></text>
+<rect x="87" y="133" width="126" height="34" rx="8" class="ko"/><text x="150" y="155" text-anchor="middle" class="nlab">jamais q<tspan baseline-shift="sub" font-size="10">y</tspan></text>
+</svg><figcaption>On lance M₁, puis M₂ si M₁ a accepté. Si M₁ boucle, w ∉ L₁ donc w ∉ L₁ ∩ L₂ : boucler est permis.</figcaption></figure>
+<h4>Union : en parallèle (entrelacement)</h4>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" style="max-width:560px;width:100%">
+<text x="10" y="45" class="small">M₁</text><text x="10" y="95" class="small">M₂</text>
+<g>
+<rect x="50" y="28" width="40" height="26" class="acc"/><rect x="130" y="28" width="40" height="26" class="acc"/><rect x="210" y="28" width="40" height="26" class="acc"/><rect x="290" y="28" width="40" height="26" class="acc"/><rect x="370" y="28" width="40" height="26" class="acc"/>
+<rect x="90" y="78" width="40" height="26" class="box2"/><rect x="170" y="78" width="40" height="26" class="box2"/><rect x="250" y="78" width="40" height="26" class="box2"/><rect x="330" y="78" width="40" height="26" class="ok"/>
+</g>
+<text x="70" y="46" text-anchor="middle" class="small">1</text><text x="150" y="46" text-anchor="middle" class="small">2</text><text x="230" y="46" text-anchor="middle" class="small">3</text><text x="310" y="46" text-anchor="middle" class="small">4</text><text x="390" y="46" text-anchor="middle" class="small">5</text>
+<text x="110" y="96" text-anchor="middle" class="small">1</text><text x="190" y="96" text-anchor="middle" class="small">2</text><text x="270" y="96" text-anchor="middle" class="small">3</text><text x="350" y="96" text-anchor="middle" class="small">q<tspan baseline-shift="sub" font-size="10">y</tspan> !</text>
+<text x="425" y="46" class="small">… M₁ boucle peut-être</text>
+<text x="380" y="96" class="small t-ok">M₂ accepte : on s’arrête</text>
+<text x="50" y="128" class="small">temps →</text>
+</svg><figcaption>On alterne un pas de M₁ et un pas de M₂ ; dès que l’une atteint q<sub>y</sub>, on accepte.</figcaption></figure>
+<div class="card warn"><div class="lab">Le piège de l’union</div>« D’abord M₁ puis M₂ » est <b>faux</b> pour l’union : si w ∈ L₂ mais w ∉ L₁ et que M₁ boucle sur w, on ne lance jamais M₂ et on rate un mot de l’union. Il faut l’<b>entrelacement</b> : si w ∈ L₁, M₁ accepte en t pas, donc notre machine accepte en au plus 2t pas, même si M₂ boucle.</div>
+<div class="card thm"><div class="lab">Théorème : R = RE ∩ co-RE</div>L est décidable <b>⟺</b> L et son complémentaire L̄ sont tous les deux RE.<br>
+(⇒) R ⊆ RE, et R est clos par complémentaire.<br>
+(⇐) On lance <b>en parallèle</b> le détective de L et celui de L̄. Pour tout w, exactement un des deux finit par accepter (w ∈ L ou w ∈ L̄) : on répond selon lequel. La machine s’arrête toujours. « Deux détectives font un juge. »</div>
+
+<h3>5.3 Les deux grands « impossibles » (20 min)</h3>
+<h4>L<sub>diag</sub> : la diagonale appliquée aux machines</h4>
+<p>On numérote les mots w₀, w₁, … (ordre militaire) et les machines M₀, M₁, … (ce sont des mots). On pose</p>
+<div class="big m">L<sub>diag</sub> = { w<sub>n</sub> | M<sub>n</sub> n’accepte pas w<sub>n</sub> }</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" style="max-width:640px;width:100%">
+<text x="130" y="24" text-anchor="middle" class="small">w₀</text><text x="190" y="24" text-anchor="middle" class="small">w₁</text><text x="250" y="24" text-anchor="middle" class="small">w₂</text><text x="310" y="24" text-anchor="middle" class="small">w₃</text>
+<text x="70" y="54" class="small">M₀</text><text x="70" y="94" class="small">M₁</text><text x="70" y="134" class="small">M₂</text><text x="70" y="174" class="small">M₃</text>
+<rect x="105" y="34" width="50" height="32" class="acc"/><rect x="165" y="74" width="50" height="32" class="acc"/><rect x="225" y="114" width="50" height="32" class="acc"/><rect x="285" y="154" width="50" height="32" class="acc"/>
+<text x="130" y="55" text-anchor="middle">oui</text><text x="190" y="55" text-anchor="middle">non</text><text x="250" y="55" text-anchor="middle">oui</text><text x="310" y="55" text-anchor="middle">non</text>
+<text x="130" y="95" text-anchor="middle">non</text><text x="190" y="95" text-anchor="middle">non</text><text x="250" y="95" text-anchor="middle">oui</text><text x="310" y="95" text-anchor="middle">oui</text>
+<text x="130" y="135" text-anchor="middle">oui</text><text x="190" y="135" text-anchor="middle">oui</text><text x="250" y="135" text-anchor="middle">oui</text><text x="310" y="135" text-anchor="middle">non</text>
+<text x="130" y="175" text-anchor="middle">non</text><text x="190" y="175" text-anchor="middle">oui</text><text x="250" y="175" text-anchor="middle">non</text><text x="310" y="175" text-anchor="middle">oui</text>
+<text x="360" y="60" class="small">diagonale : M₀ accepte w₀ ? oui</text>
+<text x="360" y="80" class="small">M₁ accepte w₁ ? non → w₁ ∈ L<tspan baseline-shift="sub" font-size="10">diag</tspan></text>
+<text x="360" y="100" class="small">M₂ accepte w₂ ? oui</text>
+<text x="360" y="120" class="small">M₃ accepte w₃ ? oui</text>
+<text x="360" y="150" class="small">L<tspan baseline-shift="sub" font-size="10">diag</tspan> prend le contraire</text>
+<text x="360" y="168" class="small">de la diagonale</text>
+</svg><figcaption>Le tableau « Mᵢ accepte-t-elle wⱼ ? » : L<sub>diag</sub> prend le contraire de la diagonale, donc diffère du langage de chaque machine.</figcaption></figure>
+<div class="card thm"><div class="lab">Proposition 1.2</div>
+(a) <b>L<sub>diag</sub> n’est pas RE.</b> Si une machine M<sub>n₀</sub> le reconnaissait : w<sub>n₀</sub> ∈ L<sub>diag</sub> ⟺ M<sub>n₀</sub> n’accepte pas w<sub>n₀</sub> (définition) ⟺ w<sub>n₀</sub> ∉ L<sub>diag</sub> (M<sub>n₀</sub> reconnaît L<sub>diag</sub>). Contradiction.<br>
+(b) <b>Son complémentaire L̄<sub>diag</sub> est RE mais pas décidable.</b> RE : sur w<sub>n</sub>, on retrouve M<sub>n</sub> et on la simule sur w<sub>n</sub>. Pas décidable : sinon L<sub>diag</sub> (son complémentaire) serait décidable, donc RE.</div>
+<h4>La machine universelle</h4>
+<p>Une machine se décrit par un mot ⟨M⟩. La machine universelle U prend ⟨M⟩ et une donnée d, et simule M sur d : <span class="m">U(⟨M⟩, d) = M(d)</span>. C’est un interpréteur : « un programme qui exécute des programmes ».</p>
+<h4>Le problème de l’arrêt <span class="badge">à savoir redémontrer</span></h4>
+<p><b>Question :</b> existe-t-il une machine S qui, sur (⟨M⟩, w), <b>décide</b> si M s’arrête sur w ?</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 175" style="max-width:620px;width:100%" class="dg">
+<defs><marker id="gm11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M82.0,70.0 L139.0,70.0" class="ln" marker-end="url(#gm11)"/>
+<path d="M301.0,57.0 L384.0,43.8" class="ln" marker-end="url(#gm11)"/>
+<path d="M301.0,83.0 L384.0,96.2" class="ln" marker-end="url(#gm11)"/>
+<text x="60" y="75" text-anchor="middle" class="nlab">⟨M⟩</text>
+<rect x="142" y="53" width="156" height="34" rx="8" class="acc"/><text x="220" y="75" text-anchor="middle" class="nlab">S(⟨M⟩,⟨M⟩) ?</text>
+<rect x="387" y="13" width="166" height="34" rx="8" class="ko"/><text x="470" y="35" text-anchor="middle" class="nlab">oui → BOUCLER</text>
+<rect x="387" y="93" width="166" height="34" rx="8" class="ok"/><text x="470" y="115" text-anchor="middle" class="nlab">non → ACCEPTER</text>
+<rect x="130" y="5" width="440" height="140" rx="12" class="dashbox"/><text x="560" y="166" text-anchor="end" class="small">la machine contrariante D</text>
+</svg><figcaption>Si S existait, on fabriquerait la machine contrariante D, qui fait l’inverse de ce que S prédit pour elle.</figcaption></figure>
+<div class="card thm"><div class="lab">Théorème (Turing, 1936) : l’arrêt est indécidable</div>
+Supposons que S existe. Construisons D : sur l’entrée w, D calcule S(w, w) ; si S répond « oui, s’arrête », D <b>boucle</b> ; sinon D <b>accepte</b>. Lançons D sur ⟨D⟩ :<br>
+• D s’arrête sur ⟨D⟩ ⟺ S(⟨D⟩,⟨D⟩) répond « non » (définition de D) ;<br>
+• S(⟨D⟩,⟨D⟩) répond « non » ⟺ D ne s’arrête pas sur ⟨D⟩ (définition de S).<br>
+Donc D s’arrête ⟺ D ne s’arrête pas. Contradiction : S n’existe pas. ∎<br>
+<b>Bilan</b> : ARRÊT ∈ RE (on simule avec U, on accepte si ça s’arrête) mais ARRÊT ∉ R. Donc son complémentaire n’est <b>pas</b> RE (sinon R = RE ∩ co-RE le rendrait décidable).</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" style="max-width:600px;width:100%">
+<rect x="10" y="10" width="580" height="250" rx="14" class="box"/>
+<rect x="30" y="40" width="360" height="200" rx="12" class="box2"/>
+<rect x="50" y="80" width="180" height="140" rx="10" class="acc"/>
+<text x="580" y="34" text-anchor="end" style="font-weight:bold">tous les langages</text>
+<text x="380" y="62" text-anchor="end" style="font-weight:bold">RE (reconnaissables)</text>
+<text x="140" y="104" text-anchor="middle" style="font-weight:bold">R (décidables)</text>
+<text x="140" y="135" text-anchor="middle" class="small">aⁿb²ⁿ, aⁿbⁿcⁿ</text>
+<text x="140" y="155" text-anchor="middle" class="small">nombres premiers</text>
+<text x="140" y="175" text-anchor="middle" class="small">tout langage fini</text>
+<text x="310" y="135" text-anchor="middle" class="small">problème de l’arrêt</text>
+<text x="310" y="155" text-anchor="middle" class="small">complémentaire de L<tspan baseline-shift="sub" font-size="10">diag</tspan></text>
+<text x="310" y="175" text-anchor="middle" class="small">correspondance de Post</text>
+<text x="490" y="135" text-anchor="middle" class="small">L<tspan baseline-shift="sub" font-size="10">diag</tspan></text>
+<text x="490" y="155" text-anchor="middle" class="small">non-arrêt</text>
+<text x="490" y="175" text-anchor="middle" class="small">(complémentaire de l’arrêt)</text>
+</svg><figcaption>La carte des langages : chaque zone a son exemple à citer.</figcaption></figure>
+
+<h3>5.4 Réductions et théorème de Rice (5 min)</h3>
+<div class="card def"><div class="lab">Réduction (calculabilité)</div>Pour montrer qu’un problème Y est <b>indécidable</b> : on montre que <b>si on savait décider Y, on saurait décider l’arrêt</b>. Concrètement, on transforme toute question « M s’arrête-t-elle sur w ? » en une question sur Y qui a la même réponse.<br>
+<b>Exemple :</b> l’arrêt <i>sur bande blanche</i>. De (M, w), on fabrique M<sub>w</sub> qui écrit w puis lance M. M<sub>w</sub> s’arrête sur bande blanche ⟺ M s’arrête sur w. Donc l’arrêt sur bande blanche est indécidable (on s’en sert pour le castor affairé, séance 6).</div>
+<div class="card thm"><div class="lab">Théorème de Rice</div>Toute propriété <b>non triviale</b> du <b>langage reconnu</b> par une machine est indécidable. (Non triviale = vraie pour certaines machines, fausse pour d’autres.)<br>Exemples indécidables : « L(M) est vide », « L(M) contient ab », « L(M) est fini ».<br><b>Attention</b> : ça ne concerne pas le <i>texte</i> de la machine : « M a 5 états » est décidable (on compte).</div>
+
+<div class="quiz"><h3>✏️ Auto-test séance 5 (5 min, + l’annale en séance 9)</h3>
+<ol>
+<li><span class="src">Annale 2025, Q4</span> L₁, L₂ ∈ RE. Montre que L₁ ∩ L₂ ∈ RE.
+<details><summary>Corrigé</summary>Soient M₁, M₂ qui reconnaissent L₁, L₂. M : copie w sur une 2ᵉ bande, simule M₁ sur w ; si M₁ atteint q<sub>y</sub>, simule M₂ sur la copie ; accepte si M₂ atteint q<sub>y</sub>. Si w ∈ L₁ ∩ L₂ : les deux acceptent en temps fini, M accepte. Si w ∉ L₁ (ou ∉ L₂) : M₁ (ou M₂) rejette ou boucle, M n’atteint jamais q<sub>y</sub>. Donc M reconnaît L₁ ∩ L₂ (et plusieurs bandes se simulent avec une).</details></li>
+<li>{⟨M⟩ | L(M) = ∅} est-il décidable ? Et {⟨M⟩ | M a au plus 5 états} ?
+<details><summary>Corrigé</summary>Le premier : non (Rice, propriété non triviale du langage reconnu). Le second : oui, c’est une propriété du texte de la machine, on compte les états.</details></li>
+<li>Si L ∈ RE et L̄ ∈ RE, que peut-on dire ?
+<details><summary>Corrigé</summary>L ∈ R (R = RE ∩ co-RE, par lancement en parallèle des deux machines).</details></li>
+<li>Où se trouvent ARRÊT, son complémentaire, L<sub>diag</sub>, aⁿb²ⁿ ?
+<details><summary>Corrigé</summary>aⁿb²ⁿ ∈ R ; ARRÊT ∈ RE∖R ; complémentaire de l’arrêt ∉ RE ; L<sub>diag</sub> ∉ RE (et son complémentaire ∈ RE∖R).</details></li>
+</ol></div>
+<h2 class="sess" id="s6">6. Fonctions calculables, castor affairé, Post <span class="time">35 min · 4:30 → 5:05 · ★★</span></h2>
+<div class="obj"><b>Objectifs.</b> (1) Fonction partielle et fonction calculable. (2) Le lien graphe ↔ décidable/reconnaissable et les énumérateurs (TD4). (3) Dérouler les deux exercices « exotiques » des annales : le <b>castor affairé</b> (2025) et le <b>problème de correspondance de Post</b> (2026).</div>
+
+<h3>6.1 Fonctions partielles et calculables (8 min)</h3>
+<div class="grid2">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180" style="max-width:420px;width:100%">
+<defs><marker id="ah-calc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker></defs>
+<ellipse cx="90" cy="90" rx="45" ry="75" class="box"/><ellipse cx="290" cy="90" rx="45" ry="75" class="box2"/>
+<text x="90" y="40" text-anchor="middle">0</text><text x="90" y="75" text-anchor="middle">1</text><text x="90" y="110" text-anchor="middle">2</text><text x="90" y="145" text-anchor="middle">3</text>
+<text x="290" y="58" text-anchor="middle">0</text><text x="290" y="93" text-anchor="middle">1</text><text x="290" y="128" text-anchor="middle">2</text>
+<path d="M102,71 L278,55" class="ln" marker-end="url(#ah-calc1)"/><path d="M102,106 L278,90" class="ln" marker-end="url(#ah-calc1)"/><path d="M102,141 L278,125" class="ln" marker-end="url(#ah-calc1)"/>
+<text x="130" y="40" class="small t-ko">f(0)↑ : pas d’image</text>
+<text x="210" y="172" text-anchor="middle" class="small">f(n) = n − 1 sur ℕ</text>
+</svg><figcaption>n ↦ n − 1 sur ℕ : pas d’image pour 0.</figcaption></figure>
+<div class="card def"><div class="lab">Définitions (cours, « Fonctions calculables »)</div>
+Une fonction <b>partielle</b> n’est pas forcément définie partout. f <b>diverge</b> en x : <span class="m">f(x)↑</span> ; f <b>converge</b> : <span class="m">f(x)↓</span>, ou f(x) = y.<br>
+À une machine M on associe la fonction f<sub>M</sub> : le résultat sur la bande quand M s’arrête, <b>indéfinie quand M boucle</b>.<br>
+f est <b>calculable</b> s’il existe M avec f = f<sub>M</sub> : M donne f(x) quand f(x)↓ et <b>diverge exactement là où f diverge</b>.</div>
+</div>
+<table><tr><th>TD4</th><th>Résultat</th><th>Idée</th></tr>
+<tr><td>f <b>totale</b></td><td>calculable ⟺ son graphe {(x, f(x))} est <b>décidable</b></td><td>(⇐) on teste y = 0, 1, 2, … jusqu’à ce que (x, y) soit dans le graphe : ça s’arrête car f(x) existe</td></tr>
+<tr><td>f <b>partielle</b></td><td>calculable ⟺ son graphe est <b>reconnaissable</b></td><td>(⇐) <b>recherche entrelacée</b> : à l’étape t, on fait t pas du test sur chaque candidat 0..t (on ne reste jamais bloqué sur un candidat qui boucle)</td></tr>
+<tr><td>énumérateurs</td><td>L ∈ RE ⟺ il existe une machine qui <b>énumère</b> L ; L infini : L ∈ R ⟺ on peut l’énumérer <b>dans l’ordre</b> (militaire)</td><td>dans l’ordre : pour décider w, on énumère jusqu’à dépasser w</td></tr>
+</table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" style="max-width:620px;width:100%">
+<text x="20" y="30" class="small">candidat i</text>
+<text x="120" y="30" text-anchor="middle" class="small">t = 1</text><text x="220" y="30" text-anchor="middle" class="small">t = 2</text><text x="320" y="30" text-anchor="middle" class="small">t = 3</text><text x="420" y="30" text-anchor="middle" class="small">t = 4</text>
+<text x="40" y="60" class="small">0</text><text x="40" y="90" class="small">1</text><text x="40" y="120" class="small">2</text><text x="40" y="150" class="small">3</text><text x="40" y="180" class="small">4</text>
+<rect x="100" y="46" width="40" height="20" class="box2"/><rect x="100" y="76" width="40" height="20" class="box2"/>
+<rect x="200" y="46" width="40" height="20" class="box2"/><rect x="200" y="76" width="40" height="20" class="box2"/><rect x="200" y="106" width="40" height="20" class="box2"/>
+<rect x="300" y="46" width="40" height="20" class="box2"/><rect x="300" y="76" width="40" height="20" class="box2"/><rect x="300" y="106" width="40" height="20" class="box2"/><rect x="300" y="136" width="40" height="20" class="box2"/>
+<rect x="400" y="46" width="40" height="20" class="box2"/><rect x="400" y="76" width="40" height="20" class="box2"/><rect x="400" y="106" width="40" height="20" class="ok"/>
+<text x="120" y="61" text-anchor="middle" class="small">1 pas</text><text x="220" y="61" text-anchor="middle" class="small">2 pas</text><text x="320" y="61" text-anchor="middle" class="small">3 pas</text><text x="420" y="61" text-anchor="middle" class="small">4 pas</text>
+<text x="460" y="121" class="small t-ok">accepté : renvoyer 2</text>
+<text x="300" y="180" class="small">aucun appel ne peut bloquer la recherche</text>
+</svg><figcaption>Recherche entrelacée : le même réflexe que l’union en parallèle de la séance 5.</figcaption></figure>
+
+<h3>6.2 Le castor affairé (12 min) <span class="badge">2025</span></h3>
+<p><b>Cadre :</b> alphabet {1}, on démarre sur une <b>bande blanche</b> en q₀, arrêt en atteignant q<sub>f</sub>. T(M) = nombre de transitions avant l’arrêt (0 si M ne s’arrête jamais). 𝓜<sub>n</sub> = machines à n états non finaux : il y en a un nombre <b>fini</b>. On pose <span class="m">β(n) = max { T(M) | M ∈ 𝓜<sub>n</sub> }</span> : « le plus long travail d’une machine à n états qui finit par s’arrêter ».</p>
+<div class="grid2">
+<div><p><b>La machine B₂ :</b></p>
+<table class="tm"><tr><th></th><th>□</th><th>1</th></tr>
+<tr><th>q₀</th><td>(q₁, □, L)</td><td>(q<sub>f</sub>, 1, L)</td></tr>
+<tr><th>q₁</th><td>(q₀, 1, R)</td><td>(q₁, 1, L)</td></tr></table></div>
+<div><table class="tm"><tr><th>pas</th><th>état</th><th>bande (−2..0)</th></tr>
+<tr><td>0</td><td>q₀</td><td>□ □ [□]</td></tr><tr><td>1</td><td>q₁</td><td>□ [□] □</td></tr>
+<tr><td>2</td><td>q₀</td><td>□ 1 [□]</td></tr><tr><td>3</td><td>q₁</td><td>□ [1] □</td></tr>
+<tr><td>4</td><td>q₁</td><td>[□] 1 □</td></tr><tr><td>5</td><td>q₀</td><td>1 [1] □</td></tr>
+<tr><td>6</td><td>q<sub>f</sub></td><td>1 1 □ : arrêt</td></tr></table></div>
+</div>
+<p>Bande finale <code>11</code>, <b>T(B₂) = 6</b>. Donc <b>β(2) ≥ 6</b> : β(2) est un maximum sur 𝓜₂ et B₂ ∈ 𝓜₂ (pour minorer un max, un exemple suffit).</p>
+<div class="card thm"><div class="lab">Q10-Q11 : β n’est pas calculable</div>
+<b>Si on connaissait β(n)</b>, on déciderait l’arrêt (sur bande blanche) des machines de 𝓜<sub>n</sub> : on simule M pendant au plus β(n) pas ; si elle atteint q<sub>f</sub>, « elle s’arrête », sinon « elle ne s’arrêtera jamais ». C’est juste, car si M s’arrêtait ce serait après T(M) ≤ β(n) pas. β(n) sert de <b>chronomètre</b>.<br>
+<b>Donc</b> si β était calculable, on calculerait β(n) pour n’importe quelle M puis on déciderait son arrêt sur bande blanche, qui est indécidable (séance 5.4). Contradiction : <b>β n’est pas calculable</b>. ∎ (β(2) = 6, β(3) = 21, β(4) = 107, β(5) = 47 176 870 : β croît plus vite que toute fonction calculable.)</div>
+
+<h3>6.3 Le problème de correspondance de Post (PCP) (12 min) <span class="badge">2026</span></h3>
+<p>Des <b>dominos</b> portent un mot en haut (uᵢ) et un en bas (vᵢ). On les aligne (réutilisation permise) : existe-t-il une suite qui utilise chaque domino au moins une fois et telle que <b>haut = bas</b> ?</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 120" style="max-width:470px;width:100%"><rect x="30" y="20" width="120" height="34" class="acc"/><text x="90.0" y="42" text-anchor="middle" class="mono">10111</text><rect x="150" y="20" width="24" height="34" class="acc"/><text x="162.0" y="42" text-anchor="middle" class="mono">1</text><rect x="174" y="20" width="24" height="34" class="acc"/><text x="186.0" y="42" text-anchor="middle" class="mono">1</text><rect x="198" y="20" width="48" height="34" class="acc"/><text x="222.0" y="42" text-anchor="middle" class="mono">10</text><rect x="30" y="54" width="48" height="34" class="box2"/><text x="54.0" y="76" text-anchor="middle" class="mono">10</text><rect x="78" y="54" width="72" height="34" class="box2"/><text x="114.0" y="76" text-anchor="middle" class="mono">111</text><rect x="150" y="54" width="72" height="34" class="box2"/><text x="186.0" y="76" text-anchor="middle" class="mono">111</text><rect x="222" y="54" width="24" height="34" class="box2"/><text x="234.0" y="76" text-anchor="middle" class="mono">0</text><text x="54.0" y="106" text-anchor="middle" class="small">d₂</text><text x="114.0" y="106" text-anchor="middle" class="small">d₁</text><text x="186.0" y="106" text-anchor="middle" class="small">d₁</text><text x="234.0" y="106" text-anchor="middle" class="small">d₃</text><text x="266" y="42" class="small">U = 101111110</text><text x="266" y="76" class="small">V = 101111110</text></svg><figcaption>Dominos [1/111], [10111/10], [10/0] : la suite (2, 1, 1, 3) donne 101111110 en haut et en bas.</figcaption></figure>
+<p><b>Méthode pour chercher</b> : construire domino par domino en surveillant le <b>retard</b> ; la ligne courte doit toujours être un préfixe de la longue. Ici : d₃ impossible en premier (1 vs 0) ; d₂ (bas en retard de <code>111</code>) ; d₁, d₁ ; d₃ : égalité.</p>
+<div class="grid2">
+<div class="card ex"><div class="lab">Q4 : prouver que c’est « non »</div>Dominos [12/21], [23/32], [1/1] : chaque domino a haut et bas de <b>même longueur</b>, donc chaque domino occupe les <b>mêmes positions</b> en haut et en bas. Au premier domino ≠ d₃, la lettre du haut (1 ou 2) diffère de celle du bas (2 ou 3). Donc jamais égal.</div>
+<div class="card thm"><div class="lab">Q5 : PCP ∉ NP</div>Tout problème de NP est <b>décidable</b> (on essaie tous les témoins de taille ≤ p(|x|), en nombre fini). Or PCP est <b>indécidable</b> (Post, 1946 : les dominos peuvent simuler une machine de Turing). Donc PCP ∉ NP. (Une solution se vérifie vite, mais rien ne borne sa <b>taille</b>.)</div>
+</div>
+<p><b>Q6-Q8 : SPCP</b> (tous les dominos ont |uᵢ| = |vᵢ|) : la réponse est oui <b>⟺</b> uᵢ = vᵢ pour tout i (même argument « mêmes positions » que Q4 ; réciproque : la suite 1, 2, …, n). Donc SPCP est décidable, et même dans <b>P</b> (comparer les mots lettre à lettre : linéaire). <b>Morale</b> : un problème indécidable peut avoir un cas particulier très facile.</p>
+
+<div class="quiz"><h3>✏️ Auto-test séance 6 (3 min)</h3>
+<ol>
+<li>Pour minorer β(2), pourquoi un seul exemple suffit-il ?
+<details><summary>Corrigé</summary>β(2) est le <b>maximum</b> des T(M) sur 𝓜₂ : il est ≥ T(M) pour chaque M ∈ 𝓜₂, en particulier ≥ T(B₂) = 6.</details></li>
+<li>Pourquoi « f totale calculable » ⟹ « graphe décidable » ?
+<details><summary>Corrigé</summary>Sur (x, y), on calcule f(x) (ça s’arrête car f est totale) et on compare à y : on répond toujours.</details></li>
+<li>Trouve une solution au PCP avec les dominos [a/ab], [b/ε]… attention au piège.
+<details><summary>Corrigé</summary>d₁d₂ : haut <code>ab</code>, bas <code>ab</code> ✓ (chaque domino utilisé une fois). Le « piège » : ε est permis en bas, ça ne pose aucun problème.</details></li>
+</ol></div>
+<h2 class="sess" id="s7">7. Complexité : Landau, P et NP <span class="time">55 min · 5:05 → 6:00 · ★★★</span></h2>
+<div class="obj"><b>Objectifs.</b> (1) Manipuler O, Ω, Θ (exhiber les constantes). (2) Mesurer la <b>taille</b> d’une donnée en bits, et éviter le piège valeur/taille. (3) Définir <b>P</b> et <b>NP</b> (témoin + vérification) et prouver « X ∈ NP ». (4) Situer co-NP et la question P = NP. <span class="badge">2023 + 2026</span></div>
+
+<h3>7.1 Les notations de Landau (12 min)</h3>
+<p>On veut comparer des algorithmes <b>indépendamment de la machine</b> (une machine 2× plus rapide divise tout par 2) et pour les <b>grandes</b> entrées. On garde donc l’<b>ordre de grandeur</b> : on ignore les constantes et les termes négligeables.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" style="max-width:460px;width:100%">
+<path d="M50,220 L430,220" class="ln"/><path d="M50,220 L50,20" class="ln"/>
+<text x="430" y="240" text-anchor="end" class="small">taille n →</text>
+<text x="56" y="28" class="small">temps</text>
+<path d="M50,220 C80,200 120,190 430,175" class="ln-ok"/>
+<path d="M50,220 L430,120" class="ln-acc"/>
+<path d="M50,220 C200,215 330,150 400,30" class="ln" style="stroke:var(--dg-warn);stroke-width:2"/>
+<path d="M50,219 C200,218 250,200 285,25" class="ln-ko"/>
+<text x="435" y="178" class="small t-ok">log n</text>
+<text x="435" y="122" class="small t-acc">n</text>
+<text x="404" y="34" class="small" style="fill:var(--dg-warn)">n²</text>
+<text x="290" y="30" class="small t-ko">2ⁿ</text>
+</svg><figcaption>Pour n grand, l’exponentielle écrase tout. À 10⁹ opérations/s : n² avec n = 10⁶ ≈ 17 min ; 2ⁿ avec n = 100 ≈ 4·10¹³ ans.</figcaption></figure>
+<table><tr><th>Notation (f, g ≥ 0)</th><th>Définition (cours §2)</th><th>Lecture</th></tr>
+<tr><td><b>f ∈ O(g)</b></td><td>∃ α &gt; 0, ∃ n₀, ∀ n ≥ n₀ : f(n) ≤ α·g(n)</td><td>f ne croît <b>pas plus vite</b> que g</td></tr>
+<tr><td>f ∈ Ω(g)</td><td>∃ α &gt; 0 : α·g(n) ≤ f(n) pour n assez grand</td><td>au moins aussi vite</td></tr>
+<tr><td>f ∈ Θ(g)</td><td>α·g(n) ≤ f(n) ≤ β·g(n) pour n assez grand</td><td><b>même ordre</b> (O et Ω)</td></tr>
+<tr><td>f ∈ o(g)</td><td>∀ ε &gt; 0 : f(n) ≤ ε·g(n) pour n assez grand</td><td>négligeable</td></tr>
+<tr><td>f ∼ g</td><td>f(n)/g(n) → 1</td><td>équivalentes</td></tr></table>
+<div class="card ex"><div class="lab">Exemple type : 3n² + 5n + 7 ∈ O(n²)</div>« Il existe α et n₀ » : on doit les <b>exhiber</b>. Pour n ≥ 1 : n ≤ n² et 1 ≤ n², donc 3n² + 5n + 7 ≤ 3n² + 5n² + 7n² = 15n². Avec α = 15 et n₀ = 1, c’est prouvé. ∎ Règle : dans un polynôme, seul le terme de plus haut degré compte.</div>
+<p><b>Familles</b> : logarithmique Θ(log n), polynomial Θ(nᵏ), exponentiel Θ(exp(nᵏ)).</p>
+
+<h3>7.2 La taille d’une donnée (12 min) <span class="badge">2023 Q4-Q7, Q16-Q17</span></h3>
+<p>La complexité se mesure en fonction de la <b>taille</b> de l’entrée = la <b>longueur du mot</b> sur la bande. Le <b>temps</b> = le nombre de transitions.</p>
+<figure><svg viewBox="0 0 640 140" width="640" class="dg">
+<rect x="20" y="20" width="260" height="100" rx="12" class="warn"/><text x="150" y="50" text-anchor="middle" style="font-weight:700">VALEUR</text>
+<text x="150" y="82" text-anchor="middle" class="mono" style="font-size:20px">n = 1 000 000</text><text x="150" y="108" text-anchor="middle" class="small">un million</text>
+<rect x="340" y="20" width="280" height="100" rx="12" class="acc"/><text x="480" y="50" text-anchor="middle" style="font-weight:700">TAILLE (ce qui compte)</text>
+<text x="480" y="82" text-anchor="middle" class="mono" style="font-size:15px">11110100001001000000</text><text x="480" y="108" text-anchor="middle" class="small">20 bits ≈ log₂ n</text>
+<path d="M285,70 L333,70" class="ln-acc" marker-end="url(#mkv)"/><defs><marker id="mkv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+</svg><figcaption>Un entier n s’écrit sur ≈ log₂ n bits : sa taille est exponentiellement plus petite que sa valeur.</figcaption></figure>
+<table><tr><th>Donnée</th><th>Taille</th></tr>
+<tr><td>un entier ≤ n</td><td>O(log n) bits</td></tr>
+<tr><td>liste de n sommets numérotés 1..n</td><td>n × O(log n) = <b>O(n log n)</b></td></tr>
+<tr><td>liste des arêtes (au plus n(n−1)/2)</td><td>O(n²) × 2 × O(log n) = <b>O(n² log n)</b></td></tr>
+<tr><td>un graphe (sommets + arêtes)</td><td><b>O(n² log n)</b> (le terme dominant)</td></tr>
+<tr><td>un sous-ensemble de k sommets</td><td>O(k log n)</td></tr>
+<tr><td>une instance 3-SAT à k clauses</td><td>k × 3 × (O(log k) + 1 bit) = <b>O(k log k)</b></td></tr></table>
+<div class="card tip"><div class="lab">Règle d’or</div>taille = (nombre d’entiers à écrire) × O(log de la plus grande valeur).</div>
+<div class="card warn"><div class="lab">Le piège « pseudo-polynomial »</div>Tester si n est premier en essayant les diviseurs 2..n−1 coûte ≈ n divisions : ça a l’air linéaire… mais n est la <b>valeur</b>. En fonction de la taille t = log₂ n, on a n = 2ᵗ : c’est <b>exponentiel</b>.</div>
+
+<h3>7.3 La classe P (6 min)</h3>
+<div class="card def"><div class="lab">Définition</div><b>P</b> = les problèmes de décision (langages) qu’une machine de Turing <b>décide en temps polynomial</b> : il existe k tel que sur toute entrée de taille n, elle s’arrête en O(nᵏ) transitions.</div>
+<p><b>Pourquoi « polynomial » ?</b> C’est <b>robuste</b> : tous les modèles raisonnables se simulent avec un surcoût polynomial (ex. plusieurs bandes → une bande en c·t²), donc P ne dépend pas du modèle. Et en pratique, polynomial ≈ faisable.<br>
+<b>Dans P</b> (en la taille des nombres) : addition (linéaire), multiplication et division (quadratiques), exponentiation (cubique), tri (n log n), comparer, divisibilité, pgcd = 1, <b>primalité</b> (non trivial, AKS 2002), 2-SAT (séance 8).<br>
+<b>Probablement pas dans P</b> : <b>factoriser</b> (trouver un diviseur non trivial). Non prouvé : c’est ce qui protège RSA.</p>
+
+<h3>7.4 La classe NP : vérifier vite (15 min)</h3>
+<p><b>Idée</b> : trouver une solution peut être dur, mais <b>vérifier</b> une solution proposée est facile. Trouver un diviseur de 391 demande de chercher ; vérifier que 17 le divise (391 = 17 × 23), une division suffit.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 170" style="max-width:620px;width:100%" class="dg">
+<defs><marker id="gm13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M136.0,51.5 L219.0,65.9" class="ln" marker-end="url(#gm13)"/>
+<path d="M136.0,108.5 L219.0,94.1" class="ln" marker-end="url(#gm13)"/>
+<path d="M381.0,64.6 L429.0,55.4" class="ln" marker-end="url(#gm13)"/>
+<path d="M381.0,95.4 L419.0,102.7" class="ln" marker-end="url(#gm13)"/>
+<rect x="7" y="23" width="126" height="34" rx="8" class="box2"/><text x="70" y="45" text-anchor="middle" class="nlab">instance x</text>
+<rect x="7" y="103" width="126" height="34" rx="8" class="warn"/><text x="70" y="125" text-anchor="middle" class="nlab">témoin w</text>
+<rect x="222" y="63" width="156" height="34" rx="8" class="acc"/><text x="300" y="85" text-anchor="middle" class="nlab">vérificateur M</text>
+<rect x="432" y="23" width="156" height="34" rx="8" class="ok"/><text x="510" y="45" text-anchor="middle" class="nlab">1 : x ∈ L prouvé</text>
+<rect x="422" y="103" width="176" height="34" rx="8" class="box"/><text x="510" y="125" text-anchor="middle" class="nlab">0 : ce w ne marche pas</text>
+<text x="70" y="160" text-anchor="middle" class="small">taille ≤ p(|x|)</text><text x="300" y="125" text-anchor="middle" class="small">temps ≤ q(|x|)</text>
+</svg><figcaption>Le vérificateur reçoit l’instance x et un témoin (certificat) w.</figcaption></figure>
+<div class="card def"><div class="lab">Définition 2.4</div>L est dans <b>NP</b> s’il existe une machine M et des polynômes p, q tels que :<br>
+• pour tout x ∈ L, il existe un <b>témoin</b> w de taille ≤ p(|x|) avec M(x, w) = 1 ;<br>
+• pour tout x ∉ L, M(x, w) = 0 pour <b>tout</b> w (aucun faux témoin ne passe) ;<br>
+• M(x, w) calcule en temps ≤ q(|x|).</div>
+<div class="card warn"><div class="lab">NP ne veut PAS dire « non polynomial »</div>NP = <b>N</b>on-déterministe <b>P</b>olynomial. Tout problème de P est dans NP (témoin vide) : <b>P ⊆ NP</b>.</div>
+<div class="card tip"><div class="lab">Squelette « X ∈ NP » (4 points à écrire)</div>① le <b>témoin</b> (la clique, l’affectation, le diviseur…) ; ② sa <b>taille</b> est polynomiale ; ③ un <b>algorithme de vérification</b> polynomial (le décrire + son coût) ; ④ si la réponse est non, <b>aucun</b> objet ne passe.</div>
+<div class="card ex"><div class="lab">Exemple 2.6 : les nombres composés sont dans NP</div>① témoin : un diviseur d avec 1 &lt; d &lt; n ; ② taille O(log n), au plus celle de l’entrée ; ③ vérification : une division euclidienne, quadratique en log n ; ④ si n est premier, aucun d ne divise. Autres exemples : <b>SAT</b> (témoin : une affectation), <b>SUBSET-SUM</b> (le sous-ensemble), <b>CLIQUE</b> (les k sommets).</div>
+<h4>Le lien avec le non-déterminisme</h4>
+<p>Une machine non déterministe « devine » le témoin (un bit par choix) puis vérifie. D’où le théorème 2.8 : <span class="m">NP = ⋃<sub>c</sub> NTIME(n<sup>c</sup>)</span>. Mais la simuler de façon déterministe coûte <span class="m">c<sup>t(n)</sup></span> (on essaie toutes les suites de choix, théorème 2.9) : exponentiel. Personne ne sait faire mieux en général.</p>
+<div class="grid2">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" style="max-width:520px;width:100%">
+<ellipse cx="200" cy="115" rx="160" ry="95" class="box2"/>
+<ellipse cx="320" cy="115" rx="160" ry="95" class="box" style="fill-opacity:0.6"/>
+<ellipse cx="260" cy="115" rx="65" ry="50" class="acc"/>
+<text x="110" y="70" text-anchor="middle" style="font-weight:bold">NP</text>
+<text x="410" y="70" text-anchor="middle" style="font-weight:bold">co-NP</text>
+<text x="260" y="112" text-anchor="middle" style="font-weight:bold">P</text>
+<text x="260" y="132" text-anchor="middle" class="small">tri, pgcd, primalité</text>
+<text x="110" y="120" text-anchor="middle" class="small">SAT, CLIQUE</text>
+<text x="110" y="138" text-anchor="middle" class="small">composés</text>
+<text x="410" y="120" text-anchor="middle" class="small">non-SAT</text>
+<text x="410" y="138" text-anchor="middle" class="small">(insatisfaisable)</text>
+</svg><figcaption>Si P ≠ NP (ce que tout le monde croit).</figcaption></figure>
+<div><p><b>co-NP</b> : les problèmes dont le complémentaire est dans NP (ex. « cette formule est-elle <i>insatisfaisable</i> ? »). On a <b>P ⊆ NP ∩ co-NP</b>.</p>
+<p><b>P = NP ?</b> Question <b>ouverte</b> (un des problèmes du millénaire). Si P = NP, tout ce qui se vérifie vite se trouverait vite… et RSA tomberait.</p>
+<p><b>Tout problème de NP est décidable</b> (on essaie tous les témoins de taille ≤ p(|x|)) : c’est l’argument qui sort PCP de NP.</p></div>
+</div>
+
+<div class="quiz"><h3>✏️ Auto-test séance 7 : l’annale 2023, partie 1 (10 min)</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" style="max-width:500px;width:100%"><path d="M170,30 L256,71" class="ln"/><path d="M256,71 L277,164" class="ln"/><path d="M84,71 L170,30" class="ln"/><path d="M277,164 L218,239" class="ln-acc"/><path d="M218,239 L122,239" class="ln-acc"/><path d="M122,239 L63,164" class="ln-acc"/><path d="M63,164 L84,71" class="ln-acc"/><path d="M84,71 L277,164" class="ln-acc"/><path d="M84,71 L218,239" class="ln-acc"/><path d="M84,71 L122,239" class="ln-acc"/><path d="M63,164 L277,164" class="ln-acc"/><path d="M63,164 L218,239" class="ln-acc"/><path d="M122,239 L277,164" class="ln-acc"/><circle cx="170" cy="30" r="16" class="box"/><text x="170" y="35" text-anchor="middle">1</text><circle cx="256" cy="71" r="16" class="box"/><text x="256" y="76" text-anchor="middle">2</text><circle cx="277" cy="164" r="16" class="acc"/><text x="277" y="169" text-anchor="middle">3</text><circle cx="218" cy="239" r="16" class="acc"/><text x="218" y="244" text-anchor="middle">4</text><circle cx="122" cy="239" r="16" class="acc"/><text x="122" y="244" text-anchor="middle">5</text><circle cx="63" cy="164" r="16" class="acc"/><text x="63" y="169" text-anchor="middle">6</text><circle cx="84" cy="71" r="16" class="acc"/><text x="84" y="76" text-anchor="middle">7</text><text x="320" y="110" class="small">degrés : 1 et 2 → 2</text><text x="320" y="130" class="small">4, 5, 6 → 4 ; 3 et 7 → 5</text><text x="320" y="160" class="small t-acc">{3, 4, 5, 6, 7} : 5-clique</text></svg><figcaption>Le graphe de l’annale 2023 (arêtes : le contour 1-2-3-4-5-6-7-1 et les diagonales 7-3, 7-4, 7-5, 6-3, 6-4, 5-3).</figcaption></figure>
+<ol>
+<li><span class="src">Q3</span> Y a-t-il des 4-cliques ? des 5-cliques (combien) ? des 6-cliques ?
+<details><summary>Corrigé</summary>Degrés : 1 et 2 → 2 ; 4, 5, 6 → 4 ; 3 et 7 → 5. Dans une k-clique, chaque sommet a un degré ≥ k − 1 : 1 et 2 sont exclus de toute clique de taille ≥ 4. Les 10 paires de {3,4,5,6,7} sont des arêtes : <b>une seule 5-clique</b>. Ses C(5,4) = <b>5</b> sous-ensembles de taille 4 sont les 4-cliques. <b>Aucune 6-clique</b> (il faudrait 6 sommets de degré ≥ 5).</details></li>
+<li><span class="src">Q4-Q7</span> Tailles : liste des sommets, liste des arêtes, graphe, sous-ensemble de k sommets.
+<details><summary>Corrigé</summary>O(n log n) ; O(n² log n) ; O(n² log n) ; O(k log n).</details></li>
+<li><span class="src">Q8-Q9</span> Algorithme qui décide si K (k sommets) est une clique, et son coût.
+<details><summary>Corrigé</summary>Pour chaque paire {vᵢ, vⱼ} de K (i &lt; j), chercher l’arête dans la liste E ; si une manque, NON ; sinon OUI. Coût : O(k²) paires × O(n²) arêtes × O(log n) par comparaison = O(k² n² log n) ⊆ O(n⁴ log n) : polynomial.</details></li>
+<li><span class="src">Q10</span> Le problème K (« G a-t-il une k-clique ? ») est-il dans NP ?
+<details><summary>Corrigé</summary>Oui : ① témoin = la clique K ; ② taille O(k log n), polynomiale ; ③ vérification par l’algorithme de Q8 en O(k² n² log n) ; ④ si G n’a pas de k-clique, aucun K ne passe. Donc K ∈ NP.</details></li>
+<li>3n³ + n log n ∈ O(n³) ? Donne α et n₀.
+<details><summary>Corrigé</summary>Pour n ≥ 1, log n ≤ n donc n log n ≤ n² ≤ n³ : 3n³ + n log n ≤ 4n³. α = 4, n₀ = 1.</details></li>
+</ol></div>
+<h2 class="sess" id="s8">8. Réductions &amp; NP-complétude <span class="time">60 min · 6:00 → 7:00 · ★★★</span></h2>
+<div class="obj"><b>Objectifs.</b> (1) Définir la réduction polynomiale ≤<sub>p</sub> et l’utiliser <b>dans le bon sens</b>. (2) NP-difficile / NP-complet, théorème de Cook. (3) Pourquoi 2-SAT est facile et 3-SAT difficile. (4) Dérouler <b>en entier</b> la preuve « CLIQUE est NP-complet » (annale 2023, Q11 à Q20).</div>
+
+<h3>8.1 La réduction polynomiale (10 min)</h3>
+<div class="card def"><div class="lab">Définition 2.10</div>L₁ <b>≤<sub>p</sub></b> L₂ s’il existe f <b>calculable en temps polynomial</b> telle que pour tout mot x :
+<div class="big m">x ∈ L₁ ⟺ f(x) ∈ L₂</div></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" style="max-width:600px;width:100%" class="dg">
+<defs><marker id="gm12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M153.0,60.0 L197.0,60.0" class="ln" marker-end="url(#gm12)"/>
+<path d="M343.0,60.0 L379.0,60.0" class="ln" marker-end="url(#gm12)"/>
+<text x="361" y="54" text-anchor="middle" class="small elab ">temps polynomial</text>
+<path d="M470.0,80.0 L470.0,130.0" class="ln" marker-end="url(#gm12)"/>
+<path d="M397.0,150.0 L263.0,150.0" class="ln" marker-end="url(#gm12)"/>
+<text x="330" y="142" text-anchor="middle" class="small elab ">oui / non</text>
+<rect x="-10" y="43" width="160" height="34" rx="8" class="box2"/><text x="70" y="65" text-anchor="middle" class="nlab">x  (question de L₁)</text>
+<rect x="200" y="43" width="140" height="34" rx="8" class="acc"/><text x="270" y="65" text-anchor="middle" class="nlab">traducteur f</text>
+<rect x="382" y="43" width="176" height="34" rx="8" class="box2"/><text x="470" y="65" text-anchor="middle" class="nlab">f(x)  (question de L₂)</text>
+<rect x="400" y="133" width="140" height="34" rx="8" class="ok"/><text x="470" y="155" text-anchor="middle" class="nlab">algo pour L₂</text>
+<rect x="80" y="133" width="180" height="34" rx="8" class="box2"/><text x="170" y="155" text-anchor="middle" class="nlab">même réponse pour x</text>
+</svg><figcaption>f est un traducteur rapide qui transforme toute question de L₁ en une question de L₂ <b>ayant la même réponse</b>.</figcaption></figure>
+<p>Donc <b>L₁ est au plus aussi dur que L₂</b> : un algorithme rapide pour L₂ en donne un pour L₁ (traduire puis résoudre). Ça reste polynomial : si f coûte O(nᵃ), f(x) a une taille O(nᵃ), et un algo en O(mᵇ) pour L₂ donne O(nᵃ + n<sup>ab</sup>).</p>
+<div class="card def"><div class="lab">NP-difficile, NP-complet</div><b>NP-difficile</b> : <b>tout</b> L′ de NP vérifie L′ ≤<sub>p</sub> L. <b>NP-complet</b> : NP-difficile <b>et</b> dans NP (« les plus durs de NP »).<br>Conséquence : si <b>un seul</b> NP-complet était dans P, on aurait <b>P = NP</b>.</div>
+
+<h3>8.2 SAT, Cook et 2-SAT (15 min)</h3>
+<p><b>SAT</b> : des variables booléennes x₁…xₙ ; un <b>littéral</b> = xᵢ ou x̄ᵢ ; une <b>clause</b> = un « ou » de littéraux, vraie si au moins un littéral est vrai ; une instance = une liste de clauses à satisfaire <b>toutes en même temps</b>. <b>n-SAT</b> : n littéraux par clause.<br>
+Exemple : (x₁ ∨ x₂) ∧ (x̄₁ ∨ x₂) ∧ (x̄₂ ∨ x₃) est satisfaisable (x₂ = x₃ = 1) ; (x₁) ∧ (x̄₁) ne l’est pas.</p>
+<div class="card thm"><div class="lab">Théorème de Cook (2.11) : SAT est NP-complet (3-SAT aussi)</div>
+<b>Idée</b> : on décrit tout le calcul d’une machine non déterministe M (en T étapes polynomiales) par des variables booléennes : <span class="m">P<sub>s,t,i</sub></span> « la case s contient aᵢ à l’étape t », <span class="m">Q<sub>t,k</sub></span> « M est dans l’état q<sub>k</sub> à l’étape t », <span class="m">R<sub>s,t</sub></span> « la tête est en s à l’étape t » (−T ≤ s ≤ T). Des clauses imposent : une seule position de tête, un symbole par case, un état par étape ; les conditions initiales ; l’acceptation (« à une étape, l’état est final ») ; et chaque transition devient « Q ∧ R ∧ P ⇒ Q′ ∧ R′ ∧ P′ » (a ∧ b ⇒ c s’écrit ā ∨ b̄ ∨ c). Taille polynomiale, et la formule est satisfaisable ⟺ M accepte x.</div>
+<div class="grid2">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 250" style="max-width:330px;width:100%" class="dg">
+<defs><marker id="gm14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm14a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M94.0,50.0 L226.0,50.0" class="ln" marker-end="url(#gm14)"/>
+<path d="M226.0,200.0 L94.0,200.0" class="ln" marker-end="url(#gm14)"/>
+<path d="M88.4,184.6 L231.6,65.4" class="ln" marker-end="url(#gm14)"/>
+<path d="M231.6,184.6 L88.4,65.4" class="ln" marker-end="url(#gm14)"/>
+<path d="M227.1,57.1 Q160.0,78.0 92.9,57.1" class="ln" marker-end="url(#gm14)"/>
+<path d="M92.9,192.9 Q160.0,172.0 227.1,192.9" class="ln-acc" marker-end="url(#gm14a)"/>
+<circle cx="70" cy="50" r="24" class="box"/><text x="70" y="55" text-anchor="middle" class="nlab">x̄₁</text>
+<circle cx="250" cy="50" r="24" class="box"/><text x="250" y="55" text-anchor="middle" class="nlab">x₂</text>
+<circle cx="70" cy="200" r="24" class="acc"/><text x="70" y="205" text-anchor="middle" class="nlab">x₁</text>
+<circle cx="250" cy="200" r="24" class="box"/><text x="250" y="205" text-anchor="middle" class="nlab">x̄₂</text>
+</svg><figcaption>Graphe des implications de (x₁∨x₂) ∧ (x̄₁∨x₂) ∧ (x̄₂∨x̄₁) :<br>x₁∨x₂ donne x̄₁→x₂ et x̄₂→x₁ ; x̄₁∨x₂ donne x₁→x₂ et x̄₂→x̄₁ ; x̄₂∨x̄₁ donne x₂→x̄₁ et x₁→x̄₂ (en bleu).</figcaption></figure>
+<div><p><b>2-SAT ∈ P.</b> Une clause a ∨ b = deux implications : <b>ā ⇒ b</b> et <b>b̄ ⇒ a</b>. On fait le graphe : un sommet par littéral, une flèche par implication.</p>
+<div class="card thm"><div class="lab">Critère (2.2-2.3)</div>Insatisfaisable ⟺ il existe x avec un chemin <b>x ⇝ x̄ et</b> un chemin <b>x̄ ⇝ x</b>. Chercher des chemins est polynomial ⇒ 2-SAT ∈ P.</div>
+<p style="font-size:14px">Ici : x₁ → x̄₂ → x̄₁ force x₁ = 0, mais pas de chemin x̄₁ ⇝ x₁ : satisfaisable (x₁ = 0, x₂ = 1). Avec 3 littéraux, une clause ne se traduit plus en implications simples : 3-SAT est NP-complet.</p></div>
+</div>
+
+<h3>8.3 La méthode pour prouver « X est NP-complet » (5 min)</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" style="max-width:560px;width:100%" class="dg">
+<defs><marker id="gm15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-line"/></marker><marker id="gm15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-acc"/></marker></defs>
+<path d="M149.0,40.0 L169.0,40.0" class="ln" marker-end="url(#gm15)"/>
+<path d="M331.0,40.0 L351.0,40.0" class="ln" marker-end="url(#gm15)"/>
+<path d="M440.0,60.0 L440.0,100.0" class="ln" marker-end="url(#gm15)"/>
+<path d="M351.0,120.0 L331.0,120.0" class="ln" marker-end="url(#gm15)"/>
+<path d="M169.0,120.0 L149.0,120.0" class="ln" marker-end="url(#gm15)"/>
+<rect x="14" y="23" width="132" height="34" rx="8" class="ok"/><text x="80" y="45" text-anchor="middle" class="nlab">① X ∈ NP</text>
+<rect x="172" y="23" width="156" height="34" rx="8" class="acc"/><text x="250" y="45" text-anchor="middle" class="nlab">② construire f(S)</text>
+<rect x="354" y="23" width="172" height="34" rx="8" class="box2"/><text x="440" y="45" text-anchor="middle" class="nlab">③ S oui ⇒ f(S) oui</text>
+<rect x="354" y="103" width="172" height="34" rx="8" class="box2"/><text x="440" y="125" text-anchor="middle" class="nlab">④ f(S) oui ⇒ S oui</text>
+<rect x="172" y="103" width="156" height="34" rx="8" class="warn"/><text x="250" y="125" text-anchor="middle" class="nlab">⑤ coût polynomial</text>
+<rect x="14" y="103" width="132" height="34" rx="8" class="ok"/><text x="80" y="125" text-anchor="middle" class="nlab">⑥ conclure</text>
+</svg><figcaption>Les 6 étapes. ③ et ④ ensemble = « oui ⟺ oui » : les deux sens sont obligatoires.</figcaption></figure>
+<div class="card warn"><div class="lab">LE piège : le sens de la réduction</div>On part <b>toujours du problème connu difficile vers le nouveau</b> : <span class="m">3-SAT ≤<sub>p</sub> X</span>. Montrer X ≤<sub>p</sub> 3-SAT dit seulement que X n’est pas plus dur que 3-SAT : ça ne prouve rien.</div>
+
+<h3>8.4 L’exemple complet : CLIQUE est NP-complet (25 min) <span class="badge">2023</span></h3>
+<p><b>(K)</b> : « G a-t-il une k-clique ? » (k sommets reliés deux à deux). <b>① K ∈ NP</b> : fait en séance 7 (Q10).</p>
+<p><b>② La construction.</b> À une instance S de 3-SAT à <b>k clauses</b>, on associe le graphe G<sub>S</sub> :</p>
+<ul><li><b>un sommet par littéral de chaque clause</b> (3k sommets ; un littéral présent dans 2 clauses donne 2 sommets) ;</li>
+<li><b>une arête entre deux sommets, SAUF</b> s’ils sont dans la <b>même clause</b>, ou <b>contradictoires</b> (xᵢ et x̄ᵢ).</li></ul>
+<p>Intuition : une arête = « ces deux littéraux <b>peuvent être vrais ensemble</b> ». Une k-clique = un littéral vrai par clause, sans contradiction = une affectation qui satisfait tout.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" style="max-width:560px;width:100%"><path d="M90,70 L470,210" class="ln" style="stroke-opacity:0.35"/><path d="M90,70 L280,300" class="ln" style="stroke-opacity:0.35"/><path d="M90,70 L360,300" class="ln" style="stroke-opacity:0.35"/><path d="M90,140 L470,70" class="ln" style="stroke-opacity:0.35"/><path d="M90,140 L470,140" class="ln" style="stroke-opacity:0.35"/><path d="M90,140 L470,210" class="ln" style="stroke-opacity:0.35"/><path d="M90,140 L200,300" class="ln" style="stroke-opacity:0.35"/><path d="M90,140 L360,300" class="ln" style="stroke-opacity:0.35"/><path d="M90,210 L470,70" class="ln" style="stroke-opacity:0.35"/><path d="M90,210 L470,140" class="ln" style="stroke-opacity:0.35"/><path d="M90,210 L200,300" class="ln" style="stroke-opacity:0.35"/><path d="M90,210 L280,300" class="ln" style="stroke-opacity:0.35"/><path d="M90,210 L360,300" class="ln" style="stroke-opacity:0.35"/><path d="M470,70 L280,300" class="ln" style="stroke-opacity:0.35"/><path d="M470,70 L360,300" class="ln" style="stroke-opacity:0.35"/><path d="M470,140 L360,300" class="ln" style="stroke-opacity:0.35"/><path d="M470,210 L200,300" class="ln" style="stroke-opacity:0.35"/><path d="M470,210 L280,300" class="ln" style="stroke-opacity:0.35"/><path d="M90,70 L470,140" class="ln-acc" style=""/><path d="M90,70 L200,300" class="ln-acc" style=""/><path d="M470,140 L200,300" class="ln-acc" style=""/><circle cx="90" cy="70" r="17" class="acc"/><text x="90" y="75" text-anchor="middle">x₁</text><circle cx="90" cy="140" r="17" class="box"/><text x="90" y="145" text-anchor="middle">x₂</text><circle cx="90" cy="210" r="17" class="box"/><text x="90" y="215" text-anchor="middle">x₃</text><circle cx="470" cy="70" r="17" class="box"/><text x="470" y="75" text-anchor="middle">x̄₁</text><circle cx="470" cy="140" r="17" class="acc"/><text x="470" y="145" text-anchor="middle">x₂</text><circle cx="470" cy="210" r="17" class="box"/><text x="470" y="215" text-anchor="middle">x̄₃</text><circle cx="200" cy="300" r="17" class="acc"/><text x="200" y="305" text-anchor="middle">x₁</text><circle cx="280" cy="300" r="17" class="box"/><text x="280" y="305" text-anchor="middle">x̄₂</text><circle cx="360" cy="300" r="17" class="box"/><text x="360" y="305" text-anchor="middle">x₃</text><text x="40" y="40" class="small">clause 1</text><text x="420" y="40" class="small">clause 2</text><text x="250" y="340" class="small">clause 3</text></svg><figcaption>S = (x₁∨x₂∨x₃) ∧ (x̄₁∨x₂∨x̄₃) ∧ (x₁∨x̄₂∨x₃), k = 3. En bleu, une 3-clique : x₁ (clause 1), x₂ (clause 2), x₁ (clause 3) → x₁ = 1, x₂ = 1.</figcaption></figure>
+<div class="card thm"><div class="lab">Lemme (Q13) : une k-clique a exactement un sommet par clause</div>Deux sommets d’une même clause ne sont jamais reliés : une clique a <b>au plus</b> un sommet par clause. Elle a k sommets pour k clauses : <b>principe des tiroirs</b>, exactement un par clause.</div>
+<div class="grid2">
+<div class="card ex"><div class="lab">④ Clique ⇒ satisfaisable (Q11, Q14)</div>Pour chaque sommet de la clique, on rend son littéral vrai (xᵢ ↦ xᵢ = 1 ; x̄ᵢ ↦ xᵢ = 0) ; les autres variables : n’importe quoi. <b>Bien défini</b> : la clique ne contient pas xᵢ et x̄ᵢ (non reliés). <b>Chaque clause est vraie</b> : par le lemme elle a un sommet dans la clique, dont le littéral est vrai.</div>
+<div class="card ex"><div class="lab">③ Satisfaisable ⇒ clique (Q15)</div>Fixons une affectation qui satisfait S. Dans chaque clause, on choisit un littéral <b>vrai</b> : k sommets. Deux d’entre eux sont dans des clauses différentes et ne sont pas contradictoires (deux littéraux vrais ne peuvent pas être x et x̄) : ils sont reliés. C’est une k-clique.</div>
+</div>
+<div class="card"><div class="lab">⑤ Coût (Q16-Q19)</div>
+• |S| = k clauses × 3 littéraux × (O(log k) + 1 bit) = <b>O(k log k)</b>.<br>
+• G<sub>S</sub> a n = 3k sommets, taille O(n² log n) = <b>O(k² log k)</b> ≤ O(|S|²) : polynomiale.<br>
+• Algorithme : numéroter les sommets 3(i−1)+j ; pour chaque paire (a, b) (O(k²) paires), ajouter l’arête sauf si même clause ou (même variable et négations différentes). Coût O(k² log k) : polynomial.<br>
+<b>⑥ Conclusion (Q20)</b> : S satisfaisable ⟺ G<sub>S</sub> a une k-clique, et S ↦ (G<sub>S</sub>, k) est polynomiale : 3-SAT ≤<sub>p</sub> K. Comme 3-SAT est NP-complet et K ∈ NP, <b>K est NP-complet</b>. ∎</div>
+
+<h3>8.5 Réductions express depuis CLIQUE (5 min)</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" style="max-width:520px;width:100%">
+<path d="M60,40 L140,40" class="ln-acc"/><path d="M60,40 L100,110" class="ln-acc"/><path d="M140,40 L100,110" class="ln-acc"/><path d="M100,110 L180,130" class="ln"/>
+<circle cx="60" cy="40" r="14" class="acc"/><circle cx="140" cy="40" r="14" class="acc"/><circle cx="100" cy="110" r="14" class="acc"/><circle cx="180" cy="130" r="14" class="box"/>
+<text x="60" y="45" text-anchor="middle">a</text><text x="140" y="45" text-anchor="middle">b</text><text x="100" y="115" text-anchor="middle">c</text><text x="180" y="135" text-anchor="middle">d</text>
+<text x="120" y="162" text-anchor="middle" class="small">G : {a, b, c} est une 3-clique</text>
+<path d="M330,40 L450,130" class="ln"/><path d="M410,40 L450,130" class="ln"/>
+<circle cx="330" cy="40" r="14" class="acc"/><circle cx="410" cy="40" r="14" class="acc"/><circle cx="370" cy="110" r="14" class="acc"/><circle cx="450" cy="130" r="14" class="box"/>
+<text x="330" y="45" text-anchor="middle">a</text><text x="410" y="45" text-anchor="middle">b</text><text x="370" y="115" text-anchor="middle">c</text><text x="450" y="135" text-anchor="middle">d</text>
+<text x="390" y="162" text-anchor="middle" class="small">Ḡ : {a, b, c} est indépendant</text>
+</svg><figcaption>Une clique de G = un ensemble indépendant du graphe complémentaire Ḡ.</figcaption></figure>
+<ul><li><b>Ensemble indépendant</b> (k sommets deux à deux <b>non</b> reliés) : G a une k-clique ⟺ Ḡ a un indépendant de taille k ; Ḡ se construit en O(n²).</li>
+<li><b>Couverture par sommets</b> (un ensemble C qui touche toutes les arêtes) : I indépendant ⟺ V∖I couverture. Donc indépendant de taille k ⟺ couverture de taille n − k.</li>
+<li>À savoir <b>citer</b> comme NP-complets : SAT, 3-SAT, CLIQUE, ENSEMBLE INDÉPENDANT, COUVERTURE PAR SOMMETS, SUBSET-SUM, chemin hamiltonien, 3-coloration, voyageur de commerce (version décision).</li></ul>
+
+<div class="quiz"><h3>✏️ Auto-test séance 8 (5 min, l’examen blanc prolonge)</h3>
+<ol>
+<li>Pour montrer que X est NP-difficile, on montre 3-SAT ≤<sub>p</sub> X ou X ≤<sub>p</sub> 3-SAT ?
+<details><summary>Corrigé</summary>3-SAT ≤<sub>p</sub> X (du connu difficile vers le nouveau).</details></li>
+<li>Dans l’exemple G<sub>S</sub> ci-dessus, les sommets x₁ (clause 1) et x₁ (clause 3) sont-ils reliés ? Et x₂ (clause 2) avec x̄₂ (clause 3) ?
+<details><summary>Corrigé</summary>x₁/x₁ : oui (clauses différentes, même littéral donc pas contradictoires). x₂/x̄₂ : non (contradictoires).</details></li>
+<li>(a ∨ b) ∧ (ā ∨ b) ∧ (a ∨ b̄) ∧ (ā ∨ b̄) est-elle satisfaisable ? Utilise le critère.
+<details><summary>Corrigé</summary>Implications : ā→b, b̄→a, a→b, b̄→ā, ā→b̄, b→a, a→b̄, b→ā. Chemin a → b → ā et ā → b → a : a ⇝ ā et ā ⇝ a. <b>Insatisfaisable</b> (normal : les 4 combinaisons de (a,b) sont chacune interdites par une clause).</details></li>
+<li>Pourquoi ne peut-on pas utiliser 2-SAT pour montrer que K est NP-complet ?
+<details><summary>Corrigé</summary>2-SAT est dans P : réduire 2-SAT à K montrerait seulement que K est au moins aussi dur qu’un problème facile. Il faut partir d’un problème NP-complet.</details></li>
+</ol></div>
+<h2 class="sess" id="s9">9. Examen blanc + fiche réflexes <span class="time">60 min · 7:00 → 8:00</span></h2>
+<div class="obj"><b>Consigne.</b> Sujet inédit, construit comme les vrais (mêmes types d’exercices, questions enchaînées). <b>45 minutes</b> sur papier, sans regarder le guide, puis <b>15 minutes</b> de correction avec les corrigés repliés. Barème indicatif sur 20.</div>
+
+<div class="card"><div class="lab">Exercice A · Machine de Turing (5 pts, ≈ 12 min)</div>
+Soit A = {a, b} et <span class="m">L = { a<sup>2n</sup> b<sup>n</sup> | n ∈ ℕ }</span>.<br>
+<b>Q1.</b> Écrire une machine de Turing à une bande qui reconnaît L (tableau complet + rôle de chaque état).<br>
+<b>Q2.</b> Donner la trace sur <code>aab</code> et sur <code>ab</code>.<br>
+<b>Q3.</b> L est-il décidable ? Justifier.</div>
+<details><summary>Corrigé A</summary>
+<b>Idée</b> : à chaque tour, effacer <b>deux a</b> au début et <b>un b</b> à la fin. a·a·v·b ∈ L ⟺ v ∈ L.
+<table class="tm"><tr><th></th><th>a</th><th>b</th><th>□</th><th>rôle</th></tr>
+<tr><th>q₀</th><td>(q₁,□,R)</td><td>(q<sub>n</sub>,b,N)</td><td>(q<sub>y</sub>,□,N)</td><td>effacer le 1er a (□ : mot vide, accepter)</td></tr>
+<tr><th>q₁</th><td>(q₂,□,R)</td><td>(q<sub>n</sub>,b,N)</td><td>(q<sub>n</sub>,□,N)</td><td>effacer le 2ᵉ a</td></tr>
+<tr><th>q₂</th><td>(q₂,a,R)</td><td>(q₂,b,R)</td><td>(q₃,□,L)</td><td>aller au bout</td></tr>
+<tr><th>q₃</th><td>(q<sub>n</sub>,a,N)</td><td>(q₄,□,L)</td><td>(q<sub>n</sub>,□,N)</td><td>effacer le dernier b</td></tr>
+<tr><th>q₄</th><td>(q₄,a,L)</td><td>(q₄,b,L)</td><td>(q₀,□,R)</td><td>revenir au début</td></tr></table>
+<b>Q2</b> : <code>aab</code> : q₀ efface a → q₁ efface a → q₂ passe le b → lit □ → q₃ recule, efface b → q₄ lit □ → q₀ (R) lit □ → <b>q<sub>y</sub></b>. <code>ab</code> : q₀ efface a → q₁ lit b → <b>q<sub>n</sub></b>.<br>
+<b>Q3</b> : oui. Invariant : à chaque passage en q₀, « mot restant ∈ L ⟺ mot initial ∈ L ». Variant : chaque tour efface 3 lettres (ou s’arrête en q<sub>n</sub>) et ne fait qu’un aller-retour sur une portion finie ; au plus |w|/3 + 1 tours. La machine s’arrête toujours, en q<sub>y</sub> ssi w ∈ L : L est décidable.<br>
+<i>Testable dans le simulateur de la séance 3 (machine « a²ⁿbⁿ »).</i></details>
+
+<div class="card"><div class="lab">Exercice B · Machine à registres (5 pts, ≈ 12 min)</div>
+<b>Q4.</b> Dessiner une machine à registres qui prend n dans R₀ et calcule <span class="m">n²</span> dans R₁ (R₂ : registre temporaire). <i>Indication : n² − (n−1)² = 2n − 1.</i><br>
+<b>Q5.</b> Donner une trace pour n = 3 et prouver la correction par un invariant.</div>
+<details><summary>Corrigé B</summary>
+Même squelette que n(n+1)/2 (séance 4.4), mais la copie ajoute R₀ <b>deux fois</b> à R₁ : B : R₀⁻ (0 → fin) ; R₁⁺ ; C : R₀⁻ (0 → E) ; R₁⁺ ; R₁⁺ ; R₂⁺ ; retour en C ; E : R₂⁻ (0 → B) ; R₀⁺ ; retour en E.<br>
+Un tour avec R₀ = v ajoute 1 + 2(v − 1) = 2v − 1 à R₁, et R₀ devient v − 1.<br>
+<b>Trace</b> (R₀, R₁) en B : (3, 0) → (2, 5) → (1, 8) → (0, 9) ✓.<br>
+<b>Invariant en B</b> : R₂ = 0 et R₁ + R₀² = n². Init : 0 + n² ✓. Hérédité : s + (2v − 1) + (v − 1)² = s + v² ✓. Sortie : R₀ = 0 ⇒ R₁ = n². Terminaison : R₀ diminue de 1 par tour, boucles internes finies.<br>
+<i>Testable dans le simulateur de la séance 4 (machine « n² »).</i></details>
+
+<div class="card"><div class="lab">Exercice C · Décidabilité (5 pts, ≈ 10 min)</div>
+<b>Q6.</b> Montrer que si L est décidable, alors son complémentaire L̄ l’est aussi. Est-ce vrai pour RE ?<br>
+<b>Q7.</b> L₁, L₂ ∈ RE. Montrer que L₁ ∪ L₂ ∈ RE. Pourquoi ne peut-on pas lancer M₁ puis M₂ ?<br>
+<b>Q8.</b> H₀ = {⟨M⟩ | M s’arrête quand on la lance sur une bande blanche}. H₀ est-il RE ? décidable ?<br>
+<b>Q9.</b> Montrer, sans exhiber de langage, qu’il existe des langages qui ne sont pas RE.</div>
+<details><summary>Corrigé C</summary>
+<b>Q6</b> : M décide L (s’arrête toujours). On échange q<sub>y</sub> et q<sub>n</sub> : la nouvelle machine s’arrête toujours, en q<sub>y</sub> ssi w ∉ L. Faux pour RE : les mots sur lesquels M boucle restent non acceptés (sinon tout RE serait décidable, or ARRÊT ∈ RE∖R).<br>
+<b>Q7</b> : entrelacement des pas de M₁ et M₂ sur deux copies de w ; on accepte dès que l’une atteint q<sub>y</sub>. Si w ∈ L₁, M₁ accepte en t pas, on accepte en ≤ 2t pas même si M₂ boucle. Si w ∉ L₁ ∪ L₂, aucune n’accepte. En série : si M₁ boucle sur un w ∈ L₂∖L₁, on ne lance jamais M₂.<br>
+<b>Q8</b> : RE : on simule M sur bande blanche (machine universelle) et on accepte si elle s’arrête. Pas décidable : de (M, w) on construit M<sub>w</sub> qui écrit w puis lance M ; M<sub>w</sub> ∈ H₀ ⟺ M s’arrête sur w. Décider H₀ déciderait l’arrêt : impossible.<br>
+<b>Q9</b> : les machines sont dénombrables (mots finis), donc les langages RE aussi (surjection M ↦ L(M)). Les langages forment 𝒫(A*), non dénombrable (Cantor). Il reste donc des langages (et même une infinité non dénombrable) qui ne sont pas RE.</details>
+
+<div class="card"><div class="lab">Exercice D · NP-complétude (5 pts, ≈ 11 min)</div>
+Le problème IND : « le graphe G = (V, E) à n sommets possède-t-il un ensemble de k sommets deux à deux <b>non</b> reliés ? ».<br>
+<b>Q10.</b> Montrer que IND ∈ NP.<br>
+<b>Q11.</b> Au graphe G on associe son complémentaire Ḡ (mêmes sommets ; {u, v} est une arête de Ḡ ssi ce n’en est pas une de G). Donner un algorithme qui construit Ḡ et son coût.<br>
+<b>Q12.</b> Montrer : G a une k-clique ⟺ Ḡ a un ensemble indépendant de taille k.<br>
+<b>Q13.</b> En déduire que IND est NP-complet. Dans quel sens est la réduction ?</div>
+<details><summary>Corrigé D</summary>
+<b>Q10</b> : témoin = les k sommets, taille O(k log n) ; vérification : pour chaque paire (O(k²)), vérifier qu’elle n’est <b>pas</b> dans E (O(n²) arêtes × O(log n)) : O(k² n² log n), polynomial ; si aucun indépendant de taille k n’existe, aucun ensemble ne passe.<br>
+<b>Q11</b> : pour chaque paire {u, v} avec u &lt; v (n(n−1)/2 paires), parcourir E ; si {u, v} ∉ E, l’ajouter à Ē. Coût O(n² · n² log n) = O(n⁴ log n) : polynomial ; taille de Ḡ : O(n² log n).<br>
+<b>Q12</b> : (⇒) K clique de G : toute paire de K est une arête de G, donc pas de Ḡ : K est indépendant dans Ḡ. (⇐) même raisonnement dans l’autre sens (le complémentaire de Ḡ est G).<br>
+<b>Q13</b> : (G, k) ↦ (Ḡ, k) est polynomiale et préserve la réponse : <b>CLIQUE ≤<sub>p</sub> IND</b> (du connu difficile vers le nouveau). CLIQUE est NP-complet (annale 2023) et IND ∈ NP : IND est NP-complet.</details>
+
+<h2 class="plain" id="fiche">📌 Fiche réflexes (à relire la veille et le matin)</h2>
+<table>
+<tr><th style="width:32%">On te demande…</th><th>Réflexe</th></tr>
+<tr><td>Écrire une machine de Turing</td><td>① une phrase d’idée ; ② tableau états × symboles, <b>colonne □ comprise</b> ; ③ le sens de chaque état ; ④ une trace sur un mot accepté, un rejeté, et ε</td></tr>
+<tr><td>« L est-il décidable ? »</td><td>donner une machine qui <b>s’arrête toujours</b> : invariant (correction) + <b>variant</b> (arrêt). « Reconnaît » ne suffit pas</td></tr>
+<tr><td>aⁿbᵏⁿ, a²ⁿbⁿ…</td><td>épluchage : effacer au début, effacer au bout, revenir, recommencer</td></tr>
+<tr><td>Langage « de lecture » (facteurs, parité)</td><td>un état par information à retenir ; la tête ne fait qu’avancer ; arrêt en |w| + 1 pas</td></tr>
+<tr><td>Machine à registres</td><td>registres auxiliaires à 0 ; boucle = R⁻ en tête ; convention R₀ entrée, R₁ résultat, R₂ temporaire ; copier = vider X dans Y <b>et</b> R₂, puis R₂ dans X ; ×k = k sommets Y⁺ ; trace n = 3 + invariant en haut de la boucle principale</td></tr>
+<tr><td>Clôture de RE</td><td>∩ : <b>en série</b> ; ∪ : <b>en parallèle</b> (pas alternés) ; complémentaire : <b>non</b> (oui pour R) ; R = RE ∩ co-RE</td></tr>
+<tr><td>Dénombrable ?</td><td>injection vers ℕ / surjection depuis ℕ ; machines et programmes = mots finis ; 𝒫(ℕ), ℝ, langages : <b>diagonale</b></td></tr>
+<tr><td>« Y est indécidable », « f n’est pas calculable »</td><td>par l’absurde : <b>sinon on déciderait l’arrêt</b> (réduction depuis l’arrêt, ou l’arrêt sur bande blanche)</td></tr>
+<tr><td>Propriété du langage reconnu</td><td>Rice : indécidable si non triviale (mais une propriété du texte de la machine peut être décidable)</td></tr>
+<tr><td>Tailles en O(·)</td><td>(nombre d’entiers) × O(log valeur max) ; graphe O(n² log n) ; 3-SAT O(k log k) ; valeur ≠ taille</td></tr>
+<tr><td>X ∈ NP ?</td><td>témoin + taille polynomiale + vérification polynomiale + aucun faux témoin. Si X est indécidable : X ∉ NP</td></tr>
+<tr><td>X NP-complet ?</td><td>X ∈ NP, puis <b>3-SAT (ou CLIQUE) ≤<sub>p</sub> X</b> : construction, ⇒, ⇐, coût polynomial, conclusion</td></tr>
+<tr><td>« En déduire… »</td><td>cite la question précédente : la réponse fait souvent deux lignes</td></tr>
+</table>
+<div class="grid2">
+<div class="card warn"><div class="lab">Les 8 pièges qui coûtent des points</div>
+1. Oublier la colonne □ ou le mot vide.<br>
+2. Dire « décidable » sans prouver l’arrêt.<br>
+3. Écrire « si M boucle, alors… ».<br>
+4. Faire l’union de deux RE « en série ».<br>
+5. Réduire dans le mauvais sens (X ≤<sub>p</sub> 3-SAT).<br>
+6. Ne prouver qu’un sens de « oui ⟺ oui ».<br>
+7. Confondre valeur et taille d’un entier.<br>
+8. Croire que NP = « non polynomial ».</div>
+<div class="card ex"><div class="lab">Les exemples à citer par cœur</div>
+<b>R</b> : aⁿb²ⁿ, nombre pair de 01, premiers, tout langage fini.<br>
+<b>RE∖R</b> : ARRÊT, complémentaire de L<sub>diag</sub>, PCP.<br>
+<b>non RE</b> : L<sub>diag</sub>, complémentaire de l’arrêt.<br>
+<b>Non calculable</b> : castor affairé β.<br>
+<b>P</b> : tri, pgcd, primalité, 2-SAT, SPCP.<br>
+<b>NP-complets</b> : SAT, 3-SAT, CLIQUE, IND, couverture, SUBSET-SUM.<br>
+<b>Dénombrables</b> : ℕ, ℤ, ℚ, ℕ², A*, machines. <b>Non</b> : ℝ, 𝒫(ℕ), langages.</div>
+</div>
+<p class="sub" style="margin-top:30px;font-size:13px">Sources : <code>Notion/coursCalc.pdf</code> (F. Arnault), <code>Notion/CM.md</code>, <code>Annales/Complexite_decembre_2023.pdf</code>, <code>lessons/*.md</code> (cours, TD1-4, annales 2023/2025/2026 commentées), <code>fiche.md</code>. Les trois annales sont ta meilleure source d’entraînement en plus de ce guide.</p>
+</main></div>
+<script>
+// ---------- progression
+(function(){
+ const boxes=[...document.querySelectorAll('#toc input')];
+ const KEY='cc8h-progress';
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ function upd(){let n=0;boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.parentElement.classList.toggle('done',b.checked);if(b.checked)n++});
+  document.getElementById('pb').style.width=(100*n/boxes.length)+'%';document.getElementById('ptxt').textContent=n+' / '+boxes.length+' étapes';}
+ boxes.forEach(b=>b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};upd()}));
+ upd();
+})();
+// ---------- simulateur MT
+(function(){
+ const B='□';
+ function T(rows){const m={};for(const r of rows){const [q,s,q2,s2,d]=r;m[q+'|'+s]=[q2,s2,d];}return m;}
+ const M={
+  'aⁿb²ⁿ (examens 2025-2026)':{w:'aabbbb',t:T([['q0','a','q1',B,'R'],['q0','b','qn','b','N'],['q0',B,'qy',B,'N'],['q1','a','q1','a','R'],['q1','b','q1','b','R'],['q1',B,'q2',B,'L'],['q2','a','qn','a','N'],['q2','b','q3',B,'L'],['q2',B,'qn',B,'N'],['q3','a','qn','a','N'],['q3','b','q4',B,'L'],['q3',B,'qn',B,'N'],['q4','a','q4','a','L'],['q4','b','q4','b','L'],['q4',B,'q0',B,'R']])},
+  'aⁿbⁿ (TD2 ex. 5)':{w:'aabb',t:T([['q0','a','q1',B,'R'],['q0','b','qn','b','N'],['q0',B,'qy',B,'N'],['q1','a','q1','a','R'],['q1','b','q1','b','R'],['q1',B,'q2',B,'L'],['q2','a','qn','a','N'],['q2','b','q3',B,'L'],['q2',B,'qn',B,'N'],['q3','a','q3','a','L'],['q3','b','q3','b','L'],['q3',B,'q0',B,'R']])},
+  'a²ⁿbⁿ (examen blanc)':{w:'aaaabb',t:T([['q0','a','q1',B,'R'],['q0','b','qn','b','N'],['q0',B,'qy',B,'N'],['q1','a','q2',B,'R'],['q1','b','qn','b','N'],['q1',B,'qn',B,'N'],['q2','a','q2','a','R'],['q2','b','q2','b','R'],['q2',B,'q3',B,'L'],['q3','a','qn','a','N'],['q3','b','q4',B,'L'],['q3',B,'qn',B,'N'],['q4','a','q4','a','L'],['q4','b','q4','b','L'],['q4',B,'q0',B,'R']])},
+  'nombre pair de 01 (examen 2023)':{w:'01101',t:T([['q0','0','q1','0','R'],['q0','1','q0','1','R'],['q0',B,'qy',B,'N'],['q1','0','q1','0','R'],['q1','1','q2','1','R'],['q1',B,'qy',B,'N'],['q2','0','q3','0','R'],['q2','1','q2','1','R'],['q2',B,'qn',B,'N'],['q3','0','q3','0','R'],['q3','1','q0','1','R'],['q3',B,'qn',B,'N']])},
+  'incrémenteur (cours 0.15)':{w:'1011',t:T([['q0','0','q0','0','R'],['q0','1','q0','1','R'],['q0',B,'q1',B,'L'],['q1','0','q2','1','L'],['q1','1','q1','0','L'],['q1',B,'q2','1','L']])},
+  'parité des 1 (cours 1.1)':{w:'1011',t:T([['q0','0','q0','0','R'],['q0','1','q1','1','R'],['q0',B,'qy',B,'R'],['q1','0','q1','0','R'],['q1','1','q0','1','R'],['q1',B,'qn',B,'R']])},
+  'castor B₂ (examen 2025, mot vide)':{w:'',t:T([['q0',B,'q1',B,'L'],['q0','1','qf','1','L'],['q1',B,'q0','1','R'],['q1','1','q1','1','L']])},
+ };
+ const sel=document.getElementById('tmSel'),inp=document.getElementById('tmIn'),tapeEl=document.getElementById('tmTape'),stat=document.getElementById('tmStat'),last=document.getElementById('tmLast');
+ if(!sel)return;
+ Object.keys(M).forEach(k=>{const o=document.createElement('option');o.textContent=k;sel.appendChild(o)});
+ let tape,head,q,steps,halted,mach;
+ function sub(s){return s.replace(/^q(\d+)$/,(m,d)=>'q'+String.fromCharCode(...[...d].map(c=>0x2080+ +c))).replace('qy','q_y').replace('qn','q_n').replace('qf','q_f')}
+ function load(){mach=M[sel.value];tape={};[...inp.value.trim()].forEach((c,i)=>tape[i]=c);head=0;q='q0';steps=0;halted=false;last.textContent='';render();}
+ sel.addEventListener('change',()=>{inp.value=M[sel.value].w;load()});
+ function rd(){return tape[head]===undefined?B:tape[head]}
+ function step(){if(halted)return;const tr=mach.t[q+'|'+rd()];if(!tr){halted=true;render();return;}
+  const [q2,s2,d]=tr;last.textContent='dernière transition : ('+sub(q)+', '+rd()+') → ('+sub(q2)+', '+s2+', '+d+')';
+  tape[head]=s2;head+=d==='R'?1:d==='L'?-1:0;q=q2;steps++;if(!mach.t[q+'|'+rd()])halted=true;render();}
+ function render(){const keys=Object.keys(tape).map(Number);let lo=Math.min(head,...keys,0)-2,hi=Math.max(head,...keys,0)+3;
+  tapeEl.innerHTML='';for(let i=lo;i<=hi;i++){const c=document.createElement('div');const v=tape[i]===undefined?B:tape[i];c.className='cell'+(i===head?' head':'')+(v===B?' blank':'');c.textContent=v;tapeEl.appendChild(c);}
+  let s='état : <b>'+sub(q)+'</b> · pas : '+steps;
+  if(halted){s+=' · <b class="'+(q==='qy'?'y':q==='qn'?'n':'')+'">'+(q==='qy'?'ARRÊT : accepté ✓':q==='qn'?'ARRÊT : rejeté ✗':'ARRÊT (pas de transition)')+'</b>';}
+  stat.innerHTML=s;}
+ document.getElementById('tmLoad').onclick=load;document.getElementById('tmStep').onclick=step;
+ document.getElementById('tmRun').onclick=()=>{let n=0;while(!halted&&n<3000){step();n++}if(!halted)stat.innerHTML+=' · (arrêté après 3000 pas : boucle ?)';};
+ inp.value=M[sel.value].w;load();
+})();
+// ---------- simulateur registres
+(function(){
+ const sel=document.getElementById('rgSel');if(!sel)return;
+ // instruction: [label, op('+'|'-'), reg, next, zero]
+ const M={
+  'n(n+1)/2 (examen 2025)':{regs:['R0','R1','R2'],init:'R0',out:'R1',p:[['début','go','', 'B'],['B','-','R0','s1','fin'],['s1','+','R1','C'],['C','-','R0','s2','E'],['s2','+','R1','t1'],['t1','+','R2','C'],['E','-','R2','n1','B'],['n1','+','R0','E']]},
+  '2ⁿ (examen 2026)':{regs:['R0','R1','R2'],init:'R0',out:'R1',p:[['début','go','','P'],['P','+','R1','B'],['B','-','R0','D','fin'],['D','-','R1','t1','E'],['t1','+','R2','t2'],['t2','+','R2','D'],['E','-','R2','r1','B'],['r1','+','R1','E']]},
+  'n² (examen blanc)':{regs:['R0','R1','R2'],init:'R0',out:'R1',p:[['début','go','','B'],['B','-','R0','s1','fin'],['s1','+','R1','C'],['C','-','R0','s2','E'],['s2','+','R1','s3'],['s3','+','R1','t1'],['t1','+','R2','C'],['E','-','R2','n1','B'],['n1','+','R0','E']]},
+  'quotient / reste par 2 (TD3 ex. 4)':{regs:['R1','R2','R3'],init:'R1',out:'R2',p:[['début','go','','a'],['a','-','R1','b','fin'],['b','-','R1','c','d'],['c','+','R2','a'],['d','+','R3','fin']]},
+ };
+ Object.keys(M).forEach(k=>{const o=document.createElement('option');o.textContent=k;sel.appendChild(o)});
+ const inp=document.getElementById('rgIn'),regsEl=document.getElementById('rgRegs'),stat=document.getElementById('rgStat'),prog=document.getElementById('rgProg');
+ let m,R,pc,steps,done,maxv;
+ function txt(ins){const [l,op,r,nx,z]=ins;if(op==='go')return 'début → '+nx;const sup=op==='+'?'⁺':'⁻';return l+' : '+r+sup+' → '+nx+(op==='-'?'  | 0 → '+z:'');}
+ function load(){m=M[sel.value];const n=Math.max(0,Math.min(12,parseInt(inp.value)||0));inp.value=n;R={};m.regs.forEach(r=>R[r]=0);R[m.init]=n;pc='début';steps=0;done=false;maxv=Math.max(4,n);render();}
+ function find(l){return m.p.find(i=>i[0]===l)}
+ function step(){if(done)return;const ins=find(pc);if(!ins){done=true;render();return;}const [l,op,r,nx,z]=ins;
+  if(op==='go')pc=nx;else if(op==='+'){R[r]++;pc=nx;}else{if(R[r]>0){R[r]--;pc=nx;}else pc=z;}
+  steps++;if(pc==='fin')done=true;Object.values(R).forEach(v=>{if(v>maxv)maxv=v});render();}
+ function render(){regsEl.innerHTML=m.regs.map(r=>'<div class="reg"><b>'+r+'</b> = '+R[r]+'<div class="bar" style="width:'+(R[r]/maxv*120)+'px"></div></div>').join('');
+  prog.innerHTML=m.p.map(i=>'<div class="'+(i[0]===pc?'cur':'')+'">'+txt(i)+'</div>').join('')+'<div class="'+(pc==='fin'?'cur':'')+'">fin</div>';
+  stat.innerHTML='sommet : <b>'+pc+'</b> · pas : '+steps+(done?' · <b class="y">FIN : '+m.out+' = '+R[m.out]+'</b>':'');}
+ sel.addEventListener('change',load);document.getElementById('rgLoad').onclick=load;document.getElementById('rgStep').onclick=step;
+ document.getElementById('rgRun').onclick=()=>{let n=0;while(!done&&n<20000){step();n++}};
+ load();
+})();
+</script>
+</body></html>

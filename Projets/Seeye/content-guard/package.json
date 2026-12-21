@@ -1,0 +1,28 @@
+{
+  "name": "seeye-content-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts",
+    "test": "vitest run",
+    "fixtures": "node scripts/fixtures.mjs",
+    "demo": "node scripts/demo.mjs",
+    "demo:real": "node scripts/demo.mjs --real",
+    "test:e2e": "node tests/integration/browser.mjs",
+    "test:e2e:real": "node tests/integration/browser-real.mjs",
+    "demo:bounded": "node scripts/demo.mjs --bounded",
+    "demo:bounded:real": "node scripts/demo.mjs --bounded --real",
+    "test:bounded": "node tests/integration/bounded.mjs",
+    "test:bounded:real": "node tests/integration/bounded.mjs --real",
+    "test:bounded:stale": "node tests/integration/bounded-stale.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.5",
+    "@types/node": "26.6.5",
+    "playwright": "1.56.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "vitest": "5.0.4"
+  }
+}

@@ -1,0 +1,646 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Identité visuelle : un cahier à petits carreaux.
+ * Clair  = papier légèrement verdâtre, encre bleu-noir, stylo bleu, marge rouge.
+ * Sombre = tableau noir ardoise, craie blanche, bleu pastel.
+ * Titres en Bricolage Grotesque, texte en Atkinson Hyperlegible (pensée pour la lisibilité),
+ * code en JetBrains Mono.
+ */
+@layer base {
+  :root {
+    --background: 80 14% 96.5%;
+    --foreground: 215 30% 14%;
+    --paper: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 30% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 30% 14%;
+    --primary: 228 70% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 80 10% 91%;
+    --secondary-foreground: 215 30% 18%;
+    --muted: 80 10% 92%;
+    --muted-foreground: 215 12% 40%;
+    --accent: 228 65% 95%;
+    --accent-foreground: 228 70% 32%;
+    --destructive: 0 66% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 33%;
+    --success-foreground: 0 0% 100%;
+    --warning: 34 90% 42%;
+    --warning-foreground: 0 0% 100%;
+    --border: 80 9% 85%;
+    --input: 80 9% 80%;
+    --ring: 228 70% 47%;
+    --radius: 0.375rem;
+    /* quadrillage 5 mm du cahier */
+    --grid-line: 215 40% 50% / 0.07;
+    --margin-line: 0 70% 55% / 0.45;
+    color-scheme: light;
+    /* schémas (voir scripts/render-diagrams.mjs) */
+    --dg-node: hsl(0 0% 100%);
+    --dg-node2: hsl(228 60% 96%);
+    --dg-node3: hsl(80 12% 94%);
+    --dg-cluster: hsl(80 14% 97%);
+    --dg-bg: hsl(0 0% 100%);
+    --dg-note: hsl(48 90% 92%);
+    --dg-stroke: hsl(215 30% 30%);
+    --dg-text: hsl(215 30% 14%);
+    --dg-line: hsl(215 25% 35%);
+    --dg-muted: hsl(215 12% 62%);
+    --dg-acc: hsl(228 70% 47%);
+    --dg-acc-fill: hsl(228 70% 95%);
+    --dg-ok: hsl(152 55% 33%);
+    --dg-ok-fill: hsl(152 55% 94%);
+    --dg-ko: hsl(0 66% 48%);
+    --dg-ko-fill: hsl(0 80% 96%);
+    --dg-warn: hsl(34 90% 40%);
+    --dg-warn-fill: hsl(40 95% 93%);
+  }
+
+  .dark {
+    --background: 200 18% 8.5%;
+    --foreground: 60 12% 91%;
+    --paper: 200 16% 11%;
+    --card: 200 16% 11.5%;
+    --card-foreground: 60 12% 91%;
+    --popover: 200 16% 12%;
+    --popover-foreground: 60 12% 91%;
+    --primary: 226 92% 74%;
+    --primary-foreground: 225 50% 12%;
+    --secondary: 200 12% 16%;
+    --secondary-foreground: 60 12% 91%;
+    --muted: 200 12% 15%;
+    --muted-foreground: 200 8% 64%;
+    --accent: 226 30% 19%;
+    --accent-foreground: 226 92% 84%;
+    --destructive: 0 72% 64%;
+    --destructive-foreground: 0 0% 8%;
+    --success: 150 48% 55%;
+    --success-foreground: 150 50% 8%;
+    --warning: 38 92% 62%;
+    --warning-foreground: 38 60% 10%;
+    --border: 200 12% 19%;
+    --input: 200 12% 24%;
+    --ring: 226 92% 74%;
+    --grid-line: 60 20% 90% / 0.045;
+    --margin-line: 0 70% 65% / 0.35;
+    color-scheme: dark;
+    --dg-node: hsl(200 16% 14%);
+    --dg-node2: hsl(226 30% 20%);
+    --dg-node3: hsl(200 12% 18%);
+    --dg-cluster: hsl(200 14% 12%);
+    --dg-bg: hsl(200 16% 11.5%);
+    --dg-note: hsl(45 35% 20%);
+    --dg-stroke: hsl(60 10% 70%);
+    --dg-text: hsl(60 12% 91%);
+    --dg-line: hsl(60 8% 72%);
+    --dg-muted: hsl(200 8% 48%);
+    --dg-acc: hsl(226 92% 74%);
+    --dg-acc-fill: hsl(226 40% 22%);
+    --dg-ok: hsl(150 48% 58%);
+    --dg-ok-fill: hsl(150 30% 17%);
+    --dg-ko: hsl(0 72% 68%);
+    --dg-ko-fill: hsl(0 35% 19%);
+    --dg-warn: hsl(38 92% 64%);
+    --dg-warn-fill: hsl(38 40% 18%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Papier quadrillé avec la marge rouge à gauche : réservé aux leçons et aux cartes */
+  .paper-grid {
+    background-color: hsl(var(--paper));
+    background-image:
+      linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .paper-margin {
+    position: relative;
+  }
+  .paper-margin::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 28px;
+    width: 1.5px;
+    background: hsl(var(--margin-line));
+    pointer-events: none;
+  }
+  @media (max-width: 640px) {
+    .paper-margin::before {
+      left: 10px;
+    }
+  }
+
+  .label-caps {
+    @apply text-[11px] font-bold uppercase text-muted-foreground;
+    letter-spacing: 0.08em;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Pastille de couleur de la matière (intercalaire) */
+  .subject-tab {
+    background: var(--subject);
+  }
+  .subject-ink {
+    color: var(--subject);
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* Contenu Markdown des leçons, questions et explications                     */
+/* ------------------------------------------------------------------------- */
+.md {
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+.md > * + * {
+  margin-top: 0.85em;
+}
+.md h2 {
+  @apply text-2xl font-semibold;
+  margin-top: 2.2em;
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid hsl(var(--foreground) / 0.12);
+  scroll-margin-top: 80px;
+}
+.md h3 {
+  @apply text-lg font-semibold;
+  margin-top: 1.7em;
+  scroll-margin-top: 80px;
+}
+.md h4 {
+  @apply text-base font-semibold;
+  margin-top: 1.4em;
+}
+.md h2:first-child,
+.md h3:first-child {
+  margin-top: 0;
+}
+.md a {
+  @apply text-primary underline underline-offset-2;
+}
+.md strong {
+  font-weight: 700;
+}
+.md ul,
+.md ol {
+  padding-left: 1.4em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li {
+  margin-top: 0.3em;
+}
+.md li > ul,
+.md li > ol {
+  margin-top: 0.3em;
+}
+.md hr {
+  border: 0;
+  border-top: 1px dashed hsl(var(--border));
+  margin: 2em 0;
+}
+.md :not(pre) > code {
+  @apply font-mono;
+  font-size: 0.88em;
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  background: hsl(var(--muted));
+  color: hsl(var(--accent-foreground));
+}
+.md pre {
+  @apply font-mono;
+  font-size: 0.86em;
+  line-height: 1.55;
+  padding: 0.9em 1.1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  background: hsl(215 30% 13%);
+  color: hsl(60 15% 90%);
+  border: 1px solid hsl(var(--border));
+}
+.dark .md pre {
+  background: hsl(200 20% 6%);
+}
+.md pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.md table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.93em;
+  max-width: 100%;
+}
+.md th,
+.md td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.4em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+.md th {
+  background: hsl(var(--muted));
+  font-weight: 700;
+}
+.md blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding: 0.2em 0 0.2em 1em;
+  color: hsl(var(--muted-foreground));
+}
+.md .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3em 0;
+}
+.md img {
+  max-width: 100%;
+}
+
+/* Schémas */
+.md figure.diagram {
+  margin: 1.4em 0;
+  padding: 1em;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: var(--dg-bg);
+  overflow-x: auto;
+  text-align: center;
+}
+.md figure.diagram svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  color: var(--dg-text);
+}
+.md figure.diagram figcaption {
+  margin-top: 0.7em;
+  font-size: 0.88em;
+  color: hsl(var(--muted-foreground));
+}
+/* Dessins faits à la main (blocs ```svg) : classes utilitaires */
+.md figure.diagram svg:not([aria-roledescription]) .box { fill: var(--dg-node); stroke: var(--dg-stroke); stroke-width: 1.5; }
+.md figure.diagram svg:not([aria-roledescription]) .box2 { fill: var(--dg-node2); stroke: var(--dg-stroke); stroke-width: 1.5; }
+.md figure.diagram svg:not([aria-roledescription]) .acc { fill: var(--dg-acc-fill); stroke: var(--dg-acc); stroke-width: 1.5; }
+.md figure.diagram svg:not([aria-roledescription]) .ok { fill: var(--dg-ok-fill); stroke: var(--dg-ok); stroke-width: 1.5; }
+.md figure.diagram svg:not([aria-roledescription]) .ko { fill: var(--dg-ko-fill); stroke: var(--dg-ko); stroke-width: 1.5; }
+.md figure.diagram svg:not([aria-roledescription]) .warn { fill: var(--dg-warn-fill); stroke: var(--dg-warn); stroke-width: 1.5; }
+.md figure.diagram svg:not([aria-roledescription]) .ln { fill: none; stroke: var(--dg-line); stroke-width: 1.5; }
+.md figure.diagram svg:not([aria-roledescription]) .ln-acc { fill: none; stroke: var(--dg-acc); stroke-width: 2; }
+.md figure.diagram svg:not([aria-roledescription]) .ln-ko { fill: none; stroke: var(--dg-ko); stroke-width: 2; }
+.md figure.diagram svg:not([aria-roledescription]) .ln-ok { fill: none; stroke: var(--dg-ok); stroke-width: 2; }
+.md figure.diagram svg:not([aria-roledescription]) .dash { stroke-dasharray: 5 4; }
+.md figure.diagram svg:not([aria-roledescription]) text { fill: var(--dg-text); font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 14px; }
+.md figure.diagram svg:not([aria-roledescription]) text.mono { font-family: 'JetBrains Mono Variable', monospace; font-size: 13px; }
+.md figure.diagram svg:not([aria-roledescription]) text.small { font-size: 12px; fill: hsl(var(--muted-foreground)); }
+.md figure.diagram svg:not([aria-roledescription]) text.t-acc { fill: var(--dg-acc); }
+.md figure.diagram svg:not([aria-roledescription]) text.t-ko { fill: var(--dg-ko); }
+.md figure.diagram svg:not([aria-roledescription]) text.t-ok { fill: var(--dg-ok); }
+.md figure.diagram svg:not([aria-roledescription]) .fill-line { fill: var(--dg-line); }
+.md figure.diagram svg:not([aria-roledescription]) .fill-acc { fill: var(--dg-acc); }
+.md figure.diagram svg:not([aria-roledescription]) .fill-ko { fill: var(--dg-ko); }
+.md figure.diagram svg:not([aria-roledescription]) .fill-ok { fill: var(--dg-ok); }
+
+/* Encadrés pédagogiques : > [!def] Titre ... */
+.md .callout {
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-main);
+  background: var(--c-bg);
+  color: hsl(var(--foreground));
+  border-radius: 0 6px 6px 0;
+  padding: 0.75em 1em;
+}
+.md .callout > * + * {
+  margin-top: 0.6em;
+}
+.md .callout-title {
+  @apply label-caps;
+  color: var(--c-main);
+  display: block;
+}
+.md .callout-def { --c-main: hsl(var(--primary)); --c-bg: hsl(var(--primary) / 0.06); --c-border: hsl(var(--primary) / 0.2); }
+.md .callout-thm { --c-main: hsl(265 45% 50%); --c-bg: hsl(265 45% 50% / 0.06); --c-border: hsl(265 45% 50% / 0.2); }
+.dark .md .callout-thm { --c-main: hsl(265 70% 75%); }
+.md .callout-ex { --c-main: hsl(var(--success)); --c-bg: hsl(var(--success) / 0.06); --c-border: hsl(var(--success) / 0.2); }
+.md .callout-warn { --c-main: hsl(var(--destructive)); --c-bg: hsl(var(--destructive) / 0.06); --c-border: hsl(var(--destructive) / 0.2); }
+.md .callout-tip { --c-main: hsl(var(--warning)); --c-bg: hsl(var(--warning) / 0.07); --c-border: hsl(var(--warning) / 0.22); }
+.md .callout-enonce { --c-main: hsl(200 70% 40%); --c-bg: hsl(200 70% 45% / 0.07); --c-border: hsl(200 70% 45% / 0.25); }
+.dark .md .callout-enonce { --c-main: hsl(200 80% 70%); }
+.md .callout-exam { --c-main: hsl(var(--foreground)); --c-bg: hsl(var(--foreground) / 0.04); --c-border: hsl(var(--foreground) / 0.18); }
+
+/* Coloration syntaxique (highlight.js), lisible dans les deux thèmes car les blocs sont toujours sombres */
+.hljs-comment, .hljs-quote { color: hsl(200 10% 58%); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-meta .hljs-keyword { color: hsl(330 75% 75%); }
+.hljs-string, .hljs-attr, .hljs-template-tag { color: hsl(95 45% 68%); }
+.hljs-number, .hljs-literal, .hljs-symbol { color: hsl(30 90% 70%); }
+.hljs-title, .hljs-title.function_, .hljs-section { color: hsl(205 85% 75%); }
+.hljs-type, .hljs-class .hljs-title, .hljs-title.class_ { color: hsl(48 90% 70%); }
+.hljs-meta, .hljs-variable, .hljs-params { color: hsl(60 15% 85%); }
+.hljs-addition { color: hsl(120 45% 65%); }
+.hljs-deletion { color: hsl(0 70% 70%); }
+
+/* Retournement des flashcards */
+.flip-scene {
+  perspective: 1400px;
+}
+.flip-card {
+  /* les deux faces partagent la même cellule : la carte prend la hauteur de la plus grande */
+  display: grid;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Schémas Mermaid : texte légèrement plus petit que la taille mesurée au rendu,
+   pour qu'aucune étiquette ne dépasse de sa boîte */
+.md figure.diagram svg[aria-roledescription] text,
+.md figure.diagram svg[aria-roledescription] tspan {
+  font-size: 14px !important;
+}
+
+/* ---------- Code à trous et cellules exécutables ---------- */
+.trou {
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  overflow: hidden;
+  background: hsl(var(--card));
+}
+.trou-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.md .trou pre.trou-code,
+.trou pre.trou-code {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.86em;
+  line-height: 1.9;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  background: hsl(215 30% 13%);
+  color: hsl(60 15% 90%);
+  @apply font-mono;
+}
+.trou-input {
+  @apply font-mono;
+  font-size: inherit;
+  color: hsl(60 15% 95%);
+  background: hsl(215 25% 22%);
+  border: 0;
+  border-bottom: 2px dashed hsl(45 90% 65%);
+  border-radius: 3px 3px 0 0;
+  padding: 0 0.25em;
+  min-width: 4ch;
+  outline: none;
+}
+.trou-input:focus { background: hsl(215 25% 28%); border-bottom-style: solid; }
+.trou-input.trou-ok { border-bottom: 2px solid hsl(142 60% 55%); background: hsl(142 40% 18%); }
+.trou-input.trou-ko { border-bottom: 2px solid hsl(0 75% 65%); background: hsl(0 40% 20%); }
+.trou-editor {
+  @apply font-mono;
+  display: block;
+  width: 100%;
+  font-size: 0.86em;
+  line-height: 1.55;
+  padding: 0.8em 1em;
+  background: hsl(215 30% 13%);
+  color: hsl(60 15% 92%);
+  border: 0;
+  resize: vertical;
+  outline: none;
+  tab-size: 4;
+  white-space: pre;
+  overflow-x: auto;
+}
+.trou-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.trou-status {
+  margin: 0;
+  padding: 0 0.8rem 0.6rem;
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+}
+.trou-output {
+  margin: 0 0.6rem 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid;
+}
+.trou-output pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none !important;
+  color: inherit !important;
+  white-space: pre-wrap;
+  font-size: 0.82rem;
+  @apply font-mono;
+}
+.trou-output-ok { border-color: hsl(142 50% 45% / 0.5); background: hsl(142 50% 45% / 0.08); color: hsl(var(--foreground)); }
+.trou-output-ko { border-color: hsl(0 70% 55% / 0.5); background: hsl(0 70% 55% / 0.08); color: hsl(var(--foreground)); }
+
+/* ---------- Fiche de synthèse ---------- */
+.fiche-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 3px solid var(--subject);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.fiche-columns > h2,
+.fiche-section > h2 {
+  font-family: var(--font-display, inherit);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 1.25rem 0 0.5rem;
+  color: var(--subject);
+}
+.fiche-section > h3 {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 1rem 0 0.35rem;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--subject);
+}
+.fiche-md table { font-size: 0.85em; }
+.fiche-md p { margin: 0.35em 0; }
+.fiche-md h3 { font-size: 1.1rem; font-weight: 700; margin-top: 1.1em; }
+
+@media (min-width: 1100px) {
+  .fiche-columns { column-count: 2; column-gap: 2rem; }
+  .fiche-section > h3, .fiche-md table, .fiche-md pre { break-inside: avoid; }
+}
+
+@media print {
+  @page { size: A4; margin: 10mm 9mm; }
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .app-main { margin: 0 !important; padding: 0 !important; }
+  .app-main > div { max-width: none !important; }
+  .fiche { font-size: 8pt; line-height: 1.28; }
+  .fiche .md { font-size: inherit !important; line-height: inherit !important; }
+  .fiche h1 { font-size: 13pt !important; }
+  .fiche-header { margin-bottom: 4pt; padding-bottom: 3pt; }
+  .fiche-columns { column-count: 2; column-gap: 6mm; column-rule: 0.4pt solid #bbb; }
+  .fiche-columns > h2, .fiche-section > h2 { font-size: 10pt; margin: 6pt 0 3pt; break-after: avoid; }
+  .fiche-section > h3 { font-size: 9pt; margin: 5pt 0 2pt; break-after: avoid; }
+  .fiche-md table, .fiche-md pre, .fiche-md .katex-display, .fiche-md figure { break-inside: avoid; }
+  .fiche-md table { font-size: 7.6pt; }
+  .fiche-md th, .fiche-md td { padding: 1pt 3pt !important; }
+  .fiche-md h3 { font-size: 9.5pt !important; margin: 6pt 0 2pt !important; break-after: avoid; }
+  .fiche-md pre { white-space: pre-wrap; overflow: visible; word-break: break-word; font-size: 7.2pt; padding: 3pt 5pt; background: #f4f4f4 !important; color: #000 !important; border: 0.4pt solid #ccc; }
+  .fiche-md pre .hljs-comment { color: #666 !important; }
+  .fiche-md ul, .fiche-md ol { margin: 2pt 0; padding-left: 12pt; }
+  .fiche-md li { margin: 0 !important; }
+  .fiche-md .katex-display { margin: 2pt 0 !important; }
+  .fiche-md figure.diagram svg { max-height: 45mm; width: auto; }
+}
+/* Pas de ligatures dans le code à compléter : « <= » doit rester « <= » */
+.trou-code, .trou-editor, .trou-input, .trou-output pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* ---------- Sélection : barre d'outils, panneau d'explication, notes ---------- */
+.selection-bar {
+  position: absolute;
+  z-index: 40;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.selection-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.selection-bar button:hover { background: hsl(var(--background) / 0.15); }
+.explain-panel {
+  position: fixed;
+  z-index: 45;
+  right: 1rem;
+  bottom: 1rem;
+  top: 1rem;
+  width: min(30rem, calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  background: hsl(var(--card));
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+}
+@media (max-width: 640px) {
+  .explain-panel { top: auto; left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; height: 75vh; }
+}
+::highlight(note-perso) {
+  background-color: hsl(48 100% 60% / 0.45);
+}
+
+/* ---------- Glossaire : termes soulignés et infobulles ---------- */
+.gloss {
+  position: relative;
+  text-decoration: underline dotted hsl(var(--muted-foreground));
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.gloss:focus-visible { outline: 2px solid hsl(var(--ring)); }
+.gloss-pop {
+  position: absolute;
+  z-index: 35;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  width: min(20rem, 80vw);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--popover, var(--card)));
+  color: hsl(var(--foreground));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+  white-space: normal;
+  cursor: auto;
+}
+.gloss-term { display: block; font-weight: 700; margin-bottom: 0.2rem; }
+.gloss-more { display: block; margin-top: 0.35rem; font-size: 0.78rem; font-weight: 600; color: hsl(var(--primary)); }
+@media print { .gloss { text-decoration: none; } .gloss-pop { display: none; } }

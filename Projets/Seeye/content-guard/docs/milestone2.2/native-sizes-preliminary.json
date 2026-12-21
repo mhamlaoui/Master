@@ -1,0 +1,1678 @@
+{
+  "note": "Same licensed benign artwork at 3 resolutions; performance only. 1 cold then 10 warm per size; three sequential workers.",
+  "summary": {
+    "perfsmall": {
+      "decode_ms": {
+        "n": 10,
+        "median": 0.5783000087831169,
+        "p95_nearest_rank": 1.0497999901417645,
+        "min": 0.5266000225674361,
+        "max": 1.0497999901417645
+      },
+      "preprocess_ms": {
+        "n": 10,
+        "median": 3.0724499956704676,
+        "p95_nearest_rank": 4.473400011193007,
+        "min": 2.764899982139468,
+        "max": 4.473400011193007
+      },
+      "inference_ms": {
+        "n": 10,
+        "median": 48.80865001177881,
+        "p95_nearest_rank": 61.41750002279878,
+        "min": 46.083000022917986,
+        "max": 61.41750002279878
+      },
+      "worker_total_ms": {
+        "n": 10,
+        "median": 53.02789999404922,
+        "p95_nearest_rank": 65.37380002555437,
+        "min": 49.66369998874143,
+        "max": 65.37380002555437
+      },
+      "worker_cpu_ms": {
+        "n": 10,
+        "median": 46.875,
+        "p95_nearest_rank": 46.875,
+        "min": 46.875,
+        "max": 46.875
+      },
+      "native_roundtrip_ms": {
+        "n": 10,
+        "median": 55.582450004294515,
+        "p95_nearest_rank": 67.38799999584444,
+        "min": 51.44150002161041,
+        "max": 67.38799999584444
+      },
+      "peak_working_set_bytes": 116473856
+    },
+    "perfmedium": {
+      "decode_ms": {
+        "n": 10,
+        "median": 3.0764999974053353,
+        "p95_nearest_rank": 3.470800002105534,
+        "min": 2.900799998315051,
+        "max": 3.470800002105534
+      },
+      "preprocess_ms": {
+        "n": 10,
+        "median": 5.255849988316186,
+        "p95_nearest_rank": 6.873699981952086,
+        "min": 4.880199994659051,
+        "max": 6.873699981952086
+      },
+      "inference_ms": {
+        "n": 10,
+        "median": 48.96450000524055,
+        "p95_nearest_rank": 53.875000012340024,
+        "min": 44.35609999927692,
+        "max": 53.875000012340024
+      },
+      "worker_total_ms": {
+        "n": 10,
+        "median": 57.59320000652224,
+        "p95_nearest_rank": 63.12529998831451,
+        "min": 53.03700000513345,
+        "max": 63.12529998831451
+      },
+      "worker_cpu_ms": {
+        "n": 10,
+        "median": 62.5,
+        "p95_nearest_rank": 62.5,
+        "min": 46.875,
+        "max": 62.5
+      },
+      "native_roundtrip_ms": {
+        "n": 10,
+        "median": 67.03409999317955,
+        "p95_nearest_rank": 72.20269998651929,
+        "min": 63.05239998619072,
+        "max": 72.20269998651929
+      },
+      "peak_working_set_bytes": 116604928
+    },
+    "perflarge": {
+      "decode_ms": {
+        "n": 10,
+        "median": 4.576999999699183,
+        "p95_nearest_rank": 6.38430000981316,
+        "min": 4.406100022606552,
+        "max": 6.38430000981316
+      },
+      "preprocess_ms": {
+        "n": 10,
+        "median": 5.171599987079389,
+        "p95_nearest_rank": 6.799399998271838,
+        "min": 4.69519998296164,
+        "max": 6.799399998271838
+      },
+      "inference_ms": {
+        "n": 10,
+        "median": 51.26310000196099,
+        "p95_nearest_rank": 62.52209999365732,
+        "min": 44.36680002254434,
+        "max": 62.52209999365732
+      },
+      "worker_total_ms": {
+        "n": 10,
+        "median": 62.042949997703545,
+        "p95_nearest_rank": 72.61669999570586,
+        "min": 54.67599999974482,
+        "max": 72.61669999570586
+      },
+      "worker_cpu_ms": {
+        "n": 10,
+        "median": 62.5,
+        "p95_nearest_rank": 78.125,
+        "min": 62.5,
+        "max": 78.125
+      },
+      "native_roundtrip_ms": {
+        "n": 10,
+        "median": 75.97189999069087,
+        "p95_nearest_rank": 87.60139998048544,
+        "min": 68.37110000196844,
+        "max": 87.60139998048544
+      },
+      "peak_working_set_bytes": 116154368
+    }
+  },
+  "rows": [
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 0,
+      "result": {
+        "accuracy_validated": false,
+        "cold": true,
+        "epoch": 7,
+        "generation": 1,
+        "id": "1",
+        "metrics": {
+          "cpu_ms": 1093.75,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 1363.5548,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 59.3223,
+          "checksum_ms": 42.28989998227917,
+          "decode_ms": 0.971800007391721,
+          "decoder_init_ms": 226.00779999629592,
+          "import_ms": 701.6590000130236,
+          "inference_ms": 52.3541999864392,
+          "isolation_setup_ms": 6.1859,
+          "job_assign_resume_ms": 0.12999999999999998,
+          "lock_wait_ms": 0.08,
+          "model_load_ms": 156.33480000542477,
+          "numpy_import_ms": 317.13090001721866,
+          "ort_import_ms": 281.5517999988515,
+          "os_process_create_ms": 28.3285,
+          "phase_decoder_plugins_at_ms": 1043.0591,
+          "phase_model_checksum_at_ms": 844.4762000000001,
+          "phase_model_load_at_ms": 886.7406,
+          "phase_numpy_import_at_ms": 142.8083,
+          "phase_onnxruntime_import_at_ms": 459.9205,
+          "phase_pillow_import_at_ms": 741.3975,
+          "pillow_import_ms": 102.97629999695346,
+          "preprocess_ms": 3.990400000475347,
+          "process_create_ms": 34.957,
+          "python_ready_ms": 1126.292300003115,
+          "readiness_wait_ms": 1269.0706,
+          "worker_cpu_ms": 1093.75,
+          "worker_total_ms": 57.690000016009435
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 1386.9991999818012
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 1,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 2,
+        "id": "2",
+        "metrics": {
+          "cpu_ms": 1140.625,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 54.0901,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 53.824600000000004,
+          "decode_ms": 0.5896000075154006,
+          "import_ms": 0.0,
+          "inference_ms": 48.27090000617318,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 3.2393999863415956,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 52.27799998829141
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 55.30790000921115
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 2,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 3,
+        "id": "3",
+        "metrics": {
+          "cpu_ms": 1187.5,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 50.649899999999995,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 50.5023,
+          "decode_ms": 0.5278000026009977,
+          "import_ms": 0.0,
+          "inference_ms": 46.21970001608133,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 2.8108999831601977,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 49.6765999996569
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 51.44150002161041
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 3,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 4,
+        "id": "4",
+        "metrics": {
+          "cpu_ms": 1234.375,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 58.038399999999996,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 57.8411,
+          "decode_ms": 0.5670000100508332,
+          "import_ms": 0.0,
+          "inference_ms": 53.31950000254437,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 3.05800000205636,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 57.06089999875985
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 58.77219999092631
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 4,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 5,
+        "id": "5",
+        "metrics": {
+          "cpu_ms": 1281.25,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 66.5886,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 66.3735,
+          "decode_ms": 0.7556999917142093,
+          "import_ms": 0.0,
+          "inference_ms": 61.41750002279878,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 3.086899989284575,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 65.37380002555437
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 67.38799999584444
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 5,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 6,
+        "id": "6",
+        "metrics": {
+          "cpu_ms": 1328.125,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 51.147400000000005,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 50.9902,
+          "decode_ms": 0.5585000035353005,
+          "import_ms": 0.0,
+          "inference_ms": 46.109700022498146,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 2.764899982139468,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 49.66369998874143
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 52.00679998961277
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 6,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 7,
+        "id": "7",
+        "metrics": {
+          "cpu_ms": 1375.0,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 50.882200000000005,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 50.740300000000005,
+          "decode_ms": 0.5527999892365187,
+          "import_ms": 0.0,
+          "inference_ms": 46.083000022917986,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 2.812499995343387,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 49.76610001176596
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 51.662599988048896
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 7,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 8,
+        "id": "8",
+        "metrics": {
+          "cpu_ms": 1421.875,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 59.949000000000005,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 59.8012,
+          "decode_ms": 0.5266000225674361,
+          "import_ms": 0.0,
+          "inference_ms": 54.09530000179075,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 4.034099983982742,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 58.8137999875471
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 60.832700022729114
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 8,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 9,
+        "id": "9",
+        "metrics": {
+          "cpu_ms": 1468.75,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 55.1591,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 54.9346,
+          "decode_ms": 0.7455000013578683,
+          "import_ms": 0.0,
+          "inference_ms": 49.34640001738444,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 3.572699992218986,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 53.77779999980703
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 55.85699999937788
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 9,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 10,
+        "id": "10",
+        "metrics": {
+          "cpu_ms": 1515.625,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 52.9892,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 52.8853,
+          "decode_ms": 1.0497999901417645,
+          "import_ms": 0.0,
+          "inference_ms": 47.822299995459616,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 2.816000021994114,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 51.81299999821931
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 53.49019999266602
+      }
+    },
+    {
+      "input": "perfsmall",
+      "bytes": 4673,
+      "dimensions": [
+        128,
+        102
+      ],
+      "sample": 10,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 11,
+        "id": "11",
+        "metrics": {
+          "cpu_ms": 1562.5,
+          "exit_code": 259,
+          "peak_commit_bytes": 95379456,
+          "peak_working_set_bytes": 116473856,
+          "pid": 15480,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 0.0004345646011643112,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 58.8744,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 58.7669,
+          "decode_ms": 0.9738999942783266,
+          "import_ms": 0.0,
+          "inference_ms": 52.42379999253899,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 4.473400011193007,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 57.981699996162206
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 59.47189999278635
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 0,
+      "result": {
+        "accuracy_validated": false,
+        "cold": true,
+        "epoch": 7,
+        "generation": 1,
+        "id": "1",
+        "metrics": {
+          "cpu_ms": 1015.625,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 1289.7845000000002,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 66.4191,
+          "checksum_ms": 36.91439999965951,
+          "decode_ms": 3.4160000213887542,
+          "decoder_init_ms": 198.25290000881068,
+          "import_ms": 684.4565000210423,
+          "inference_ms": 50.54670001845807,
+          "isolation_setup_ms": 4.0147,
+          "job_assign_resume_ms": 0.28200000000000003,
+          "lock_wait_ms": 0.0857,
+          "model_load_ms": 129.82069997815415,
+          "numpy_import_ms": 311.49950000690296,
+          "ort_import_ms": 284.1894000011962,
+          "os_process_create_ms": 33.4732,
+          "phase_decoder_plugins_at_ms": 986.4581000000001,
+          "phase_model_checksum_at_ms": 819.7405,
+          "phase_model_load_at_ms": 856.5113,
+          "phase_numpy_import_at_ms": 135.2021,
+          "phase_onnxruntime_import_at_ms": 446.684,
+          "phase_pillow_import_at_ms": 730.8181999999999,
+          "pillow_import_ms": 88.76760001294315,
+          "preprocess_ms": 5.042399978265166,
+          "process_create_ms": 38.398,
+          "python_ready_ms": 1049.4453000137582,
+          "readiness_wait_ms": 1184.6385,
+          "worker_cpu_ms": 1015.625,
+          "worker_total_ms": 59.47020000894554
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 1313.0819000070915
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 1,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 2,
+        "id": "2",
+        "metrics": {
+          "cpu_ms": 1078.125,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 68.6634,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 68.5392,
+          "decode_ms": 3.470800002105534,
+          "import_ms": 0.0,
+          "inference_ms": 50.41070000152104,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.540399986784905,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 60.49480001092888
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 70.40249998681247
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 2,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 3,
+        "id": "3",
+        "metrics": {
+          "cpu_ms": 1140.625,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 66.8134,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 66.6715,
+          "decode_ms": 3.034800000023097,
+          "import_ms": 0.0,
+          "inference_ms": 51.21909998706542,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.468900024425238,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 60.08770002517849
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 68.74650000827387
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 3,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 4,
+        "id": "4",
+        "metrics": {
+          "cpu_ms": 1187.5,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 60.1649,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 60.0441,
+          "decode_ms": 3.05949998437427,
+          "import_ms": 0.0,
+          "inference_ms": 44.35609999927692,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.239499994786456,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 53.03700000513345
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 63.05239998619072
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 4,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 5,
+        "id": "5",
+        "metrics": {
+          "cpu_ms": 1250.0,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 70.267,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 70.14489999999999,
+          "decode_ms": 2.9506999999284744,
+          "import_ms": 0.0,
+          "inference_ms": 53.875000012340024,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.890600004931912,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 63.12529998831451
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 72.20269998651929
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 5,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 6,
+        "id": "6",
+        "metrics": {
+          "cpu_ms": 1296.875,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 61.0254,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 60.9047,
+          "decode_ms": 3.3836999791674316,
+          "import_ms": 0.0,
+          "inference_ms": 44.44850000436418,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 4.9011000082828104,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 53.107399988221005
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 63.259399990784004
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 6,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 7,
+        "id": "7",
+        "metrics": {
+          "cpu_ms": 1343.75,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 64.4001,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 64.1752,
+          "decode_ms": 3.0935000104364008,
+          "import_ms": 0.0,
+          "inference_ms": 48.45289999502711,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.204999994020909,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 57.116499985568225
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 66.44530000630766
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 7,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 8,
+        "id": "8",
+        "metrics": {
+          "cpu_ms": 1406.25,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 65.459,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 65.2982,
+          "decode_ms": 3.108300006715581,
+          "import_ms": 0.0,
+          "inference_ms": 48.64439999801107,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 4.880199994659051,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 57.30220000259578
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 67.38480000058189
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 8,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 9,
+        "id": "9",
+        "metrics": {
+          "cpu_ms": 1453.125,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 66.928,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 66.80160000000001,
+          "decode_ms": 3.111500001978129,
+          "import_ms": 0.0,
+          "inference_ms": 50.970999989658594,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.172999983187765,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 46.875,
+          "worker_total_ms": 59.598299994831905
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 68.93040001159534
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 9,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 10,
+        "id": "10",
+        "metrics": {
+          "cpu_ms": 1515.625,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 64.4758,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 64.3489,
+          "decode_ms": 2.9728000226896256,
+          "import_ms": 0.0,
+          "inference_ms": 49.28460001247004,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.272199981845915,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 57.884200010448694
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 66.14730000728741
+      }
+    },
+    {
+      "input": "perfmedium",
+      "bytes": 77767,
+      "dimensions": [
+        512,
+        408
+      ],
+      "sample": 10,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 11,
+        "id": "11",
+        "metrics": {
+          "cpu_ms": 1578.125,
+          "exit_code": 259,
+          "peak_commit_bytes": 95100928,
+          "peak_working_set_bytes": 116604928,
+          "pid": 5972,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 2.4650254999869503e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 63.765600000000006,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 63.5497,
+          "decode_ms": 2.900799998315051,
+          "import_ms": 0.0,
+          "inference_ms": 46.28720000619069,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 6.873699981952086,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 56.41900000046007
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 66.68339998577721
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 0,
+      "result": {
+        "accuracy_validated": false,
+        "cold": true,
+        "epoch": 7,
+        "generation": 1,
+        "id": "1",
+        "metrics": {
+          "cpu_ms": 1062.5,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 1292.4845,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 81.6968,
+          "checksum_ms": 40.252999984659255,
+          "decode_ms": 4.963000013958663,
+          "decoder_init_ms": 173.44139999477193,
+          "import_ms": 686.3595999893732,
+          "inference_ms": 58.66820001392625,
+          "isolation_setup_ms": 3.6391,
+          "job_assign_resume_ms": 0.0935,
+          "lock_wait_ms": 0.11699999999999999,
+          "model_load_ms": 150.4563000053167,
+          "numpy_import_ms": 320.50899998284876,
+          "ort_import_ms": 283.54350000154227,
+          "os_process_create_ms": 34.3946,
+          "phase_decoder_plugins_at_ms": 998.512,
+          "phase_model_checksum_at_ms": 807.8119,
+          "phase_model_load_at_ms": 847.9911999999999,
+          "phase_numpy_import_at_ms": 121.5941,
+          "phase_onnxruntime_import_at_ms": 441.9927,
+          "phase_pillow_import_at_ms": 725.3977,
+          "pillow_import_ms": 82.3071000049822,
+          "preprocess_ms": 6.415099982405081,
+          "process_create_ms": 38.4185,
+          "python_ready_ms": 1050.5107999779284,
+          "readiness_wait_ms": 1172.0475,
+          "worker_cpu_ms": 1062.5,
+          "worker_total_ms": 70.68020000588149
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 1316.5488000086043
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 1,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 2,
+        "id": "2",
+        "metrics": {
+          "cpu_ms": 1125.0,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 71.62549999999999,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 71.4602,
+          "decode_ms": 4.4510000152513385,
+          "import_ms": 0.0,
+          "inference_ms": 51.6811000125017,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.827899993164465,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 62.47969999094494
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 76.07429998461157
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 2,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 3,
+        "id": "3",
+        "metrics": {
+          "cpu_ms": 1187.5,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 67.6414,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 67.5081,
+          "decode_ms": 4.500700015341863,
+          "import_ms": 0.0,
+          "inference_ms": 47.672799992142245,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 4.69519998296164,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 57.48139999923296
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 70.31260000076145
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 3,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 4,
+        "id": "4",
+        "metrics": {
+          "cpu_ms": 1250.0,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 73.3486,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 73.2047,
+          "decode_ms": 4.469600011361763,
+          "import_ms": 0.0,
+          "inference_ms": 51.54630000470206,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.105299991555512,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 61.60620000446215
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 75.86949999677017
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 4,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 5,
+        "id": "5",
+        "metrics": {
+          "cpu_ms": 1328.125,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 74.0603,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 73.9348,
+          "decode_ms": 6.38430000981316,
+          "import_ms": 0.0,
+          "inference_ms": 50.97989999921992,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.110699974466115,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 78.125,
+          "worker_total_ms": 64.04369999654591
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 76.31860001129098
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 5,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 6,
+        "id": "6",
+        "metrics": {
+          "cpu_ms": 1390.625,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 71.4383,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 71.27,
+          "decode_ms": 4.908300004899502,
+          "import_ms": 0.0,
+          "inference_ms": 47.24110002280213,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 6.749099993612617,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 59.66269999044016
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 74.39609998255037
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 6,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 7,
+        "id": "7",
+        "metrics": {
+          "cpu_ms": 1468.75,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 84.366,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 84.0399,
+          "decode_ms": 4.557900014333427,
+          "import_ms": 0.0,
+          "inference_ms": 62.52209999365732,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 4.98259998857975,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 78.125,
+          "worker_total_ms": 72.61669999570586
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 87.60139998048544
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 7,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 8,
+        "id": "8",
+        "metrics": {
+          "cpu_ms": 1531.25,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 74.07990000000001,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 73.9576,
+          "decode_ms": 4.603699984727427,
+          "import_ms": 0.0,
+          "inference_ms": 53.35140001261607,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 6.799399998271838,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 65.28789998264983
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 76.55040000099689
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 8,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 9,
+        "id": "9",
+        "metrics": {
+          "cpu_ms": 1593.75,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 65.31009999999999,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 65.156,
+          "decode_ms": 4.596099985064939,
+          "import_ms": 0.0,
+          "inference_ms": 44.36680002254434,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 5.232499999692664,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 54.67599999974482
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 68.37110000196844
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 9,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 10,
+        "id": "10",
+        "metrics": {
+          "cpu_ms": 1656.25,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 68.15559999999999,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 67.9825,
+          "decode_ms": 4.406100022606552,
+          "import_ms": 0.0,
+          "inference_ms": 49.63670001598075,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 4.85959998331964,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 59.45430000429042
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 70.99579999339767
+      }
+    },
+    {
+      "input": "perflarge",
+      "bytes": 125763,
+      "dimensions": [
+        599,
+        477
+      ],
+      "sample": 10,
+      "result": {
+        "accuracy_validated": false,
+        "cold": false,
+        "epoch": 7,
+        "generation": 11,
+        "id": "11",
+        "metrics": {
+          "cpu_ms": 1718.75,
+          "exit_code": 259,
+          "peak_commit_bytes": 94953472,
+          "peak_working_set_bytes": 116154368,
+          "pid": 6804,
+          "sandbox": "windows-appcontainer-job-v1"
+        },
+        "model": "opennsfw-864bb37b-pre1",
+        "model_version": "opennsfw-864bb37b-pre1",
+        "nsfw_score": 1.3312455848790704e-05,
+        "policy_version": "fixture-policy-1",
+        "reason": "model_content_signal",
+        "score_calibrated": false,
+        "status": "allow",
+        "timing_ms": 79.28490000000001,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 79.1105,
+          "decode_ms": 4.614399978891015,
+          "import_ms": 0.0,
+          "inference_ms": 57.65360000077635,
+          "model_load_ms": 0.0,
+          "preprocess_ms": 6.324400019366294,
+          "process_create_ms": 0.0,
+          "worker_cpu_ms": 62.5,
+          "worker_total_ms": 69.14139998843893
+        },
+        "version": 1,
+        "measured_native_roundtrip_ms": 81.90789999207482
+      }
+    }
+  ]
+}

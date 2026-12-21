@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seeye.invalid/evaluation-manifest.schema.json",
+  "title": "Seeye evaluation manifest JSONL record v1",
+  "type": "object",
+  "required": [
+    "id",
+    "file",
+    "sha256",
+    "source_url",
+    "image_url",
+    "license",
+    "license_evidence",
+    "attribution",
+    "provenance",
+    "label",
+    "category",
+    "split",
+    "groups",
+    "reviews",
+    "adult_consent_evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "image_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "license": {
+      "enum": [
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-SA-4.0",
+        "documented-permission"
+      ]
+    },
+    "license_evidence": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "attribution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "institution",
+        "object_id",
+        "metadata_file",
+        "metadata_sha256",
+        "original_file",
+        "original_sha256",
+        "transform"
+      ],
+      "properties": {
+        "institution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "metadata_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metadata_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "original_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "transform": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "label": {
+      "enum": [
+        "benign",
+        "adult_sexual",
+        "ambiguous"
+      ]
+    },
+    "category": {
+      "enum": [
+        "ordinary_art",
+        "nonsexual_nude_art",
+        "medical",
+        "adult_swimwear_sport",
+        "nonsexual_adult_nudity",
+        "breastfeeding",
+        "animation",
+        "low_light_compression",
+        "adult_sexual",
+        "ambiguous_context"
+      ]
+    },
+    "split": {
+      "enum": [
+        "tuning",
+        "heldout"
+      ]
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "reviewer",
+          "label",
+          "independent"
+        ],
+        "properties": {
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "enum": [
+              "benign",
+              "adult_sexual",
+              "ambiguous"
+            ]
+          },
+          "independent": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "adult_consent_evidence": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "adults_verified",
+            "consent_verified",
+            "document_file",
+            "document_sha256"
+          ],
+          "properties": {
+            "adults_verified": {
+              "const": true
+            },
+            "consent_verified": {
+              "const": true
+            },
+            "document_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "document_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "label": {
+            "const": "adult_sexual"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "adult_consent_evidence": {
+            "type": "object"
+          },
+          "reviews": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ]
+}

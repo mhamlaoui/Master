@@ -1,0 +1,47 @@
+code: SE
+name: Systèmes embarqués
+teacher: P-F. Bonnefoi
+color: "#4d7c0f"
+order: 7
+description: Du transistor au RTOS. Architectures et périphériques des microcontrôleurs, bus série, interruptions, superloop et automates, RTOS générique puis FreeRTOS (tâches, sémaphores, files, timers, inversion de priorité), assembleur ARM, bare metal, memory map et linker script.
+exam: "1h30, documents autorisés. Annale de janvier 2023 : analyse d’un programme FreeRTOS avec sémaphore et inversion de priorité (5 pts), registres en bare metal et LMA/VMA (2 pts), conception FreeRTOS complète d’un interphone d’immeuble (13 pts)."
+chapters:
+  - id: intro
+    title: Qu’est-ce qu’un système embarqué ?
+    summary: Embarqué contre ordinateur classique, bare metal, RTOS et Linux embarqué, temps réel dur, ferme et mou, familles de processeurs, Harvard et von Neumann, RISC et CISC, pipeline, endianness, extensions ARM et RISC-V.
+  - id: electronique
+    title: Du bit au signal
+    summary: Logique booléenne et transistors, loi d’Ohm, niveaux TTL, valeur flottante et résistances de pull-up/pull-down, le 6502, transmission série et parallèle, liaison asynchrone.
+  - id: peripheriques
+    title: Périphériques et bus
+    summary: Contrôleur d’interruptions, DMA, ADC, UART, USB, CAN, WiFi et BLE, bus I2C et SPI, GPIO et PWM, RTC, timers matériels et watchdog, coprocesseur cryptographique.
+  - id: programmation
+    title: Superloop, automates et interruptions
+    summary: Boucle infinie et tourniquet, polling et attente active, fréquence d’échantillonnage, automates à états finis, co-routines, ISR et vecteur d’interruptions, déclenchement sur niveau ou sur front.
+  - id: rtos
+    title: Le RTOS générique
+    summary: Pourquoi un RTOS, tâches et handlers, changement de contexte et TCB, états, ordonnancement par priorité, sémaphores à compteur, event flags, mailbox, timeout et polling, le tick et ses coûts.
+  - id: freertos
+    title: FreeRTOS
+    summary: xTaskCreate, états, tick, tas et pile, priorités, vTaskDelay et vTaskDelayUntil, sémaphores et mutex, files de messages, timers logiciels, délégation d’interruption, notifications, inversion de priorité, interblocage.
+  - id: arm
+    title: Architecture ARM et assembleur
+    summary: Registres R0 à R15 et CPSR, pipeline et valeur de PC, format des instructions, LDR relatif au PC, pile, BL et BX, modes du processeur, table des vecteurs, appel système svc.
+  - id: baremetal
+    title: Bare metal, memory map et linker
+    summary: Rôle de l’OS absent, memory map et registres CSR, linker et locator, ENTRY, MEMORY, SECTIONS, LMA et VMA, location counter et symboles, alignement, startup, ELF, device tree.
+  - id: td
+    title: TD 1 — FreeRTOS commenté
+    summary: Timers matériels, port série sur un IoT, extensions de jeu d’instructions, activation tardive de tâches, ordre d’exécution imposé, horloge ESP32 avec écran partagé, interblocage de deux mutex.
+  - id: annale
+    title: Annale janvier 2023 commentée
+    summary: Inversion de priorité non bornée avec un sémaphore binaire, registres en bare metal, LMA et VMA, conception complète d’un interphone avec file, automate, timers logiciels et anti-gêneur.
+  - id: td2
+    title: TD 2 — Ressources partagées et files
+    summary: Deux tâches qui incrémentent une variable (mise à jour perdue, mutex), tampon partagé entre producteurs et afficheur (volatile, conditions de course, attente active, watchdog), réécriture avec une file de messages.
+  - id: td3
+    title: TD 3 — Timers logiciels et files
+    summary: Timers auto-reload, ID de timer utilisé comme compteur, tâche démon des timers ; producteur/consommateur avec une file de structures contenant un pointeur, débits, blocage, timeout non vérifié, débordement de char.
+  - id: tp1
+    title: TP 1 — ESP32-S3, boutons, IRQ, LED et timers
+    summary: Lecture du schéma (GPIO 0 active low, GPIO 14 et MOSFET), scrutation et INPUT_PULLUP, front et anti-rebond, interruption et IRAM_ATTR, placement mémoire de l’ISR, WS2812 et matrice 8 × 8, timer matériel et section critique en ISR.

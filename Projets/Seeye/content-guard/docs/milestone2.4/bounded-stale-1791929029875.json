@@ -1,0 +1,13 @@
+{
+  "tag": "bounded-stale-1791929029875",
+  "checks": [
+    "late allow after pause rejected",
+    "obsolete source generation rejected",
+    "corrupt display bytes rejected",
+    "fresh bound bytes display",
+    "unavailable worker stays empty",
+    "regressive privacy epoch rejected"
+  ],
+  "passed": true,
+  "error": null
+}

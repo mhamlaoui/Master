@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>RSA – exercice type examen</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1d2330;line-height:1.5}h1{margin-bottom:2px}h2{border-bottom:3px solid #2f6fdf;padding-bottom:3px;margin-top:28px}.sub{color:#667}.box{border:2px solid #d5dbe6;border-radius:10px;padding:10px 14px;background:#fafbfe;margin:10px 0}.ok{border-color:#1f9d55;background:#ecf9f1}.warn{border-color:#d99a00;background:#fff8e6}table{border-collapse:collapse}td,th{border:1px solid #cfd6e3;padding:4px 10px;text-align:center}th{background:#e7edf8}ol li{margin:6px 0}svg text{font-family:system-ui,Segoe UI,Arial,sans-serif}</style></head><body>
+<h1>Exercice type examen — RSA</h1>
+<div class="sub">Style des examens 2024-25 / 2025-26 (Introduction à la cryptologie). Durée conseillée : 30 min. Calculatrice simple autorisée, tous les calculs doivent être détaillés.</div>
+
+<p>Bob publie la clef publique RSA <b>(n, e) = (2021, 17)</b>. On sait que n = pq, où p &lt; q sont deux nombres premiers <b>très proches</b> l'un de l'autre.</p>
+
+<ol>
+<li>Rappeler les propriétés essentielles que doivent satisfaire p, q et e pour que le protocole soit correct et sûr.</li>
+<li>
+ <b>a)</b> Calculer ⌈√2021⌉ puis montrer que 2021 s'écrit comme une différence de deux carrés.<br>
+ <b>b)</b> En déduire la factorisation de n. Comment s'appelle cette méthode, et pourquoi le choix de p et q proches est-il dangereux ?
+</li>
+<li>
+ <b>a)</b> Calculer φ(n) et en donner la décomposition en produit de puissances de nombres premiers.<br>
+ <b>b)</b> Le choix e = 17 est-il correct ? Bob aurait-il pu choisir e = 3 ? Quel est le plus petit exposant e &gt; 1 possible ?
+</li>
+<li>Déterminer la clef secrète d de Bob en détaillant l'algorithme d'Euclide étendu. Vérifier le résultat.</li>
+<li>Alice veut envoyer le message m = 100. Calculer le chiffré c par exponentiation rapide (on donnera les carrés successifs).</li>
+<li>Bob reçoit le chiffré c' = 1234.
+ <b>a)</b> Calculer d mod (p−1) et d mod (q−1).<br>
+ <b>b)</b> En utilisant le théorème des restes chinois, retrouver le message clair m'.
+</li>
+<li>Bob utilise maintenant sa clef pour signer. Charlie a intercepté les deux messages signés (2, s₂) et (3, s₃), avec s₂ = 849 et s₃ = 1146.
+ <b>a)</b> Rappeler comment Bob signe un message x et comment Alice vérifie la signature.<br>
+ <b>b)</b> Sans connaître d, comment Charlie peut-il produire une signature valide du message 6 ? Calculer cette signature.<br>
+ <b>c)</b> Quelle modification du protocole empêche cette attaque ?
+</li>
+</ol>
+</body></html>

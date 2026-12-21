@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seeye fixture laboratory</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 'Segoe UI',sans-serif;color:#23364a;margin:0;background:#f5f8fc}main{max-width:1040px;margin:auto;padding:40px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:24px}h1{font-size:38px;line-height:1.1;margin:0 0 16px;letter-spacing:-1px}h2{font-size:23px;margin:30px 0 10px}p{max-width:720px}.notice{background:#e1ebf8;color:#235ca5;padding:14px 18px;border-left:4px solid #235ca5}.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}figure{margin:0;background:white;padding:18px;border-radius:8px}img{display:block;width:100%;height:96px;object-fit:cover;border-radius:4px}figcaption{font-weight:600;margin:14px 0 4px}output{font-size:13px;display:block;min-height:44px;overflow-wrap:anywhere}button,a{font:inherit}button{background:#235ca5;border:0;border-radius:5px;color:white;padding:10px 16px;cursor:pointer;margin:6px 6px 6px 0}a{color:#235ca5}button:focus-visible,a:focus-visible{outline:3px solid #835800;outline-offset:3px}.note{font-size:14px;color:#53677c}footer{margin-top:35px;border-top:1px solid #ccd8e5;padding-top:18px}
+</style></head><body><main><header><div><h1>Seeye fixture laboratory</h1><p>Test the pipeline with harmless colors.</p></div><a href="/private">Open excluded page</a></header>
+<p class="notice"><strong>Simulation only.</strong> These colored rectangles are test inputs. Their results say nothing about actual image content.</p>
+<p id="run-help">Open the Seeye extension and choose <strong>Resume fixture inspection</strong>. After the five-second privacy grace period, blue is allowed, red stays concealed, yellow is uncertain, and violet times out.</p>
+<div class="samples">
+<figure><img id="allow" src="/images/allow.png" alt="Harmless blue sample"><figcaption>Allowed simulation</figcaption><output>Waiting for extension</output></figure>
+<figure><img id="restricted" src="/images/restricted.png" alt="Harmless red sample"><figcaption>Restricted simulation</figcaption><output>Waiting for extension</output></figure>
+<figure><img id="uncertain" src="/images/uncertain.png" alt="Harmless yellow sample"><figcaption>Uncertain simulation</figcaption><output>Waiting for extension</output></figure>
+<figure><img id="timeout" src="/images/timeout.png" alt="Harmless violet sample"><figcaption>Timeout simulation</figcaption><output>Waiting for extension</output></figure>
+</div>
+<h2>Try a change</h2><button id="add">Add a JPEG sample</button><button id="swap">Change blue to red</button><button id="grid">Add 24 samples</button>
+<p class="note">Pause during inspection to exercise cancellation. Reload or leave the page to cancel its jobs. The excluded page never submits images. Unknown, unavailable and overloaded results remain concealed while inspection is active.</p>
+<footer><strong>Coverage:</strong> local PNG/JPEG fixtures only. No screen capture, real classification, browsing history, guardian controls or system enforcement.</footer>
+<script src="/fixture.js"></script></main></body></html>

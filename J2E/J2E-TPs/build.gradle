@@ -1,0 +1,25 @@
+// Configuration commune a tous les modules (tp2, tp3)
+subprojects {
+    apply plugin: 'java'
+
+    group = 'fr.univ'
+    version = '1.0.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs << '-parameters'
+    }
+
+    tasks.withType(Test).configureEach {
+        systemProperty 'java.util.logging.manager', 'org.jboss.logmanager.LogManager'
+    }
+}

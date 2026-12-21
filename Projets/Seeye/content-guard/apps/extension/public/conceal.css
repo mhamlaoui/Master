@@ -1,0 +1,4 @@
+/* document_start default: no allow flash while the isolated content script starts. */
+html[data-seeye-fixture] img { visibility: hidden !important; }
+html[data-seeye-fixture] img[data-seeye-state="allow"],
+html[data-seeye-fixture] img[data-seeye-state="privacy-paused"] { visibility: visible !important; }

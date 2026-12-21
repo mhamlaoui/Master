@@ -1,0 +1,2 @@
+# Exercice 1 - premiere requete (a coller dans http://localhost:8080/q/graphql-ui)
+query { nowPlaying(first: 3) { title } }

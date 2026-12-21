@@ -1,0 +1,25 @@
+plugins {
+    id 'io.quarkus'
+}
+
+dependencies {
+    implementation enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}")
+    implementation 'io.quarkus:quarkus-arc'
+    // Exercice 1 : RESTEasy Reactive (pour exposer NOTRE service REST)
+    implementation 'io.quarkus:quarkus-rest'
+    implementation 'io.quarkus:quarkus-rest-jackson'
+    // Exercice 2 : petite bibliotheque cliente pour TMDB
+    implementation 'uk.co.conoregan:themoviedbapi:3.1.0'
+    // Exercice 4 : stockage local des reponses (DAO)
+    implementation 'io.quarkus:quarkus-hibernate-orm-panache'
+    implementation 'io.quarkus:quarkus-jdbc-h2'
+}
+
+// La cle TMDB est partagee avec le TP5 : on lit tp5/tmdb-key.env (TMDB_API_KEY=...)
+tasks.named('quarkusDev') {
+    def f = rootProject.file('tp5/tmdb-key.env')
+    if (f.exists()) {
+        environmentVariables = f.readLines().findAll { it.contains('=') && !it.trim().startsWith('#') }
+                .collectEntries { l -> def i = l.indexOf('='); [(l.substring(0, i).trim()): l.substring(i + 1).trim()] }
+    }
+}

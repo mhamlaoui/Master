@@ -1,0 +1,77 @@
+[
+  {
+    "mode": "access",
+    "elapsed_ms": 2180.6179,
+    "metrics": {
+      "cpu_ms": 93.75,
+      "exit_code": 0,
+      "peak_commit_bytes": 10276864,
+      "peak_working_set_bytes": 18341888,
+      "pid": 11920,
+      "sandbox": "windows-appcontainer-job-v1"
+    },
+    "stderr": "Failed to find real location of \\\\?\\C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\isolated-runtime\\python.exe\n",
+    "stdout": "{\"appcontainer\": true, \"runtime_read\": {\"allowed\": true}, \"outside_read\": {\"allowed\": false, \"error\": \"PermissionError\", \"winerror\": null}, \"outside_write\": {\"allowed\": false, \"error\": \"PermissionError\", \"winerror\": null}, \"runtime_write\": {\"allowed\": false, \"error\": \"PermissionError\", \"winerror\": null}, \"child\": {\"allowed\": false, \"error\": \"OSError\", \"winerror\": 367}, \"ipv4\": {\"allowed\": false, \"error\": \"TimeoutError\", \"winerror\": null}, \"public_ipv4\": {\"allowed\": false, \"error\": \"PermissionError\", \"winerror\": 10013}, \"ipv6\": {\"allowed\": false, \"error\": \"TimeoutError\", \"winerror\": null}}\r\n",
+    "wall_timeout": false
+  },
+  {
+    "mode": "memory",
+    "elapsed_ms": 167.4658,
+    "metrics": {
+      "cpu_ms": 156.25,
+      "exit_code": 0,
+      "peak_commit_bytes": 127848448,
+      "peak_working_set_bytes": 135311360,
+      "pid": 4064,
+      "sandbox": "windows-appcontainer-job-v1"
+    },
+    "stderr": "Failed to find real location of \\\\?\\C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\isolated-runtime\\python.exe\n",
+    "stdout": "{\"memory_denied\": true, \"allocated_mb\": 112}\r\n",
+    "wall_timeout": false
+  },
+  {
+    "mode": "sleep",
+    "elapsed_ms": 506.01430000000005,
+    "metrics": {
+      "cpu_ms": 62.5,
+      "exit_code": 1,
+      "peak_commit_bytes": 9895936,
+      "peak_working_set_bytes": 17547264,
+      "pid": 16508,
+      "sandbox": "windows-appcontainer-job-v1"
+    },
+    "stderr": "Failed to find real location of \\\\?\\C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\isolated-runtime\\python.exe\n",
+    "stdout": "",
+    "wall_timeout": true
+  },
+  {
+    "mode": "cpu",
+    "elapsed_ms": 3668.0460999999996,
+    "metrics": {
+      "cpu_ms": 3625.0,
+      "exit_code": 3221225540,
+      "peak_commit_bytes": 9859072,
+      "peak_working_set_bytes": 17547264,
+      "pid": 10172,
+      "sandbox": "windows-appcontainer-job-v1"
+    },
+    "stderr": "Failed to find real location of \\\\?\\C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\isolated-runtime\\python.exe\n",
+    "stdout": "",
+    "wall_timeout": false
+  },
+  {
+    "mode": "crash",
+    "elapsed_ms": 103.5663,
+    "metrics": {
+      "cpu_ms": 78.125,
+      "exit_code": 42,
+      "peak_commit_bytes": 10297344,
+      "peak_working_set_bytes": 18485248,
+      "pid": 5932,
+      "sandbox": "windows-appcontainer-job-v1"
+    },
+    "stderr": "Failed to find real location of \\\\?\\C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\isolated-runtime\\python.exe\n",
+    "stdout": "",
+    "wall_timeout": false
+  }
+]

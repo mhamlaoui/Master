@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="H2 server (TP2)" type="BatchConfigurationType" factoryName="Batch">
+    <module name="" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tp2/start-h2-server.bat" />
+    <option name="PARAMETERS" value="" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tp2" />
+    <method v="2" />
+  </configuration>
+</component>

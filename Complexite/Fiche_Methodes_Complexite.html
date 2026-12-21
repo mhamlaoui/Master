@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complexité : fiche pour l’examen (documents autorisés)</title>
+<meta name="claude:search" content="Fiche imprimable en français pour l’examen de calculabilité et complexité (documents autorisés) : méthodes de rédaction, dénombrabilité, machines de Turing types, machines à registres avec invariants, décidabilité R/RE, arrêt, Rice, castor affairé, PCP, Landau, P, NP, réductions, NP-complétude, corrigés des annales 2023, 2025, 2026.">
+<style>
+:root{--acc:#0e7490;--acc-l:#e3f3f7;--ok:#1f9d55;--ok-l:#eaf7ef;--ko:#c53b3b;--ko-l:#fdf0f0;--warn:#b07800;--warn-l:#fff7e2;--ink:#1a2030;--mut:#5b6577;--line:#cfd6e3;--vio:#6b4fbb;--vio-l:#f3effc}
+*{box-sizing:border-box}
+@page{size:A4;margin:7mm 7mm 7mm}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;color:var(--ink);font-size:8.1pt;line-height:1.2;background:#e9edf3}
+.page{max-width:205mm;margin:12px auto;background:#fff;padding:7mm 7mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.cols{column-count:2;column-gap:5mm;column-rule:1px solid #e2e7ef}
+@media screen and (max-width:760px){.cols{column-count:1}.page{padding:12px}}
+@media print{body{background:#fff}.page{margin:0;padding:0;box-shadow:none;max-width:none}.noprint{display:none}}
+h1{font-size:15pt;margin:0 0 1mm;color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--acc);margin-bottom:2mm;padding-bottom:1mm}
+.top .sub{font-size:8.5pt;color:var(--mut)}
+h2{font-size:10.5pt;margin:2.6mm 0 1.2mm;padding:1mm 2.2mm;background:var(--acc);color:#fff;border-radius:3px;break-after:avoid;column-span:none}
+h2 .n{display:inline-block;background:#fff;color:var(--acc);border-radius:50%;width:5mm;height:5mm;text-align:center;line-height:5mm;font-size:8.5pt;margin-right:1.5mm}
+h2 .src{float:right;font-weight:400;font-size:7.8pt;opacity:.9;margin-top:.6mm}
+h3{font-size:9.6pt;margin:2mm 0 .8mm;color:#0b5468;border-bottom:1px solid #c9dde4;break-after:avoid}
+p{margin:.8mm 0}
+ul,ol{margin:.6mm 0;padding-left:4.2mm}
+li{margin:.25mm 0}
+b{color:#0b2f3a}
+.box{border:1.2px solid var(--line);border-radius:4px;padding:1.2mm 2mm;margin:1.3mm 0;break-inside:avoid;background:#fbfcfe}
+.def{border-color:var(--acc);background:var(--acc-l)}
+.thm{border-color:var(--vio);background:var(--vio-l)}
+.ans{border-left:3px solid var(--ok);border-top:0;border-right:0;border-bottom:0;border-radius:0;background:var(--ok-l)}
+.warn{border-color:var(--ko);background:var(--ko-l)}
+.tip{border-color:var(--warn);background:var(--warn-l)}
+.lab{font-weight:700;font-size:7.6pt;text-transform:uppercase;letter-spacing:.03em;margin-right:1mm}
+.def .lab{color:var(--acc)}.thm .lab{color:var(--vio)}.ans .lab{color:var(--ok)}.warn .lab{color:var(--ko)}.tip .lab{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1mm 0;font-size:8pt}
+tr{break-inside:avoid} table.tm{break-inside:avoid} table.tm td{white-space:nowrap}
+td,th{border:1px solid #c8d0dd;padding:.5mm 1.2mm;text-align:left;vertical-align:top}
+th{background:#e6eef5}
+table.tm td,table.tm th{text-align:center;font-family:Consolas,"Cascadia Mono",monospace;font-size:8.1pt;padding:.4mm .8mm}
+table.tm td.r{font-family:inherit;text-align:left;color:var(--mut)}
+code,.mono{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.95em}
+pre{font-family:Consolas,"Cascadia Mono",monospace;font-size:7.9pt;line-height:1.28;background:#f3f6fa;border:1px solid var(--line);border-radius:4px;padding:1mm 2mm;margin:1mm 0;white-space:pre-wrap;break-inside:avoid}
+.q{font-weight:700;color:#0b5468}
+.y{color:var(--ok);font-weight:700}.n{color:var(--ko);font-weight:700}
+figure{margin:1mm 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto;max-height:46mm}
+.fig2 figure{flex:0 0 52%}.fig2 figure svg{max-height:75mm}
+figcaption{font-size:7.6pt;color:var(--mut)}
+.fig2{display:flex;gap:2mm;align-items:flex-start;break-inside:avoid}
+.fig2>*{flex:1}
+.k{display:inline-block;font-size:7pt;font-weight:700;color:#fff;background:var(--ko);border-radius:3px;padding:0 1.2mm;vertical-align:1px}
+.k.o{background:var(--warn)}
+.dom{display:inline-flex;flex-direction:column;border:1.5px solid #5b6577;border-radius:3px;margin:0 1px;vertical-align:middle;font-family:Consolas,monospace;text-align:center;font-size:8pt;line-height:1.1}
+.dom span{padding:0 3px}.dom span:first-child{border-bottom:1.5px solid #5b6577;background:var(--acc-l)}
+.pb{break-before:column}
+.noprint{max-width:205mm;margin:10px auto 0;font-size:13px;color:var(--mut);text-align:center}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px;fill:var(--ink)}
+svg .small{font-size:12.5px} svg .mono{font-family:Consolas,monospace} svg .nlab{font-size:14px;font-weight:600}
+svg .elab{paint-order:stroke;stroke:#fff;stroke-width:4px}
+svg .box{fill:#fff;stroke:#5b6577;stroke-width:1.5} svg .box2{fill:#eef2f7;stroke:#5b6577;stroke-width:1.5}
+svg .acc{fill:var(--acc-l);stroke:var(--acc);stroke-width:2} svg .ok{fill:var(--ok-l);stroke:var(--ok);stroke-width:2}
+svg .ko{fill:var(--ko-l);stroke:var(--ko);stroke-width:2} svg .warn{fill:var(--warn-l);stroke:var(--warn);stroke-width:2}
+svg .ln{stroke:#5b6577;stroke-width:1.6;fill:none} svg .ln-acc{stroke:var(--acc);stroke-width:2.6;fill:none}
+svg .ln-ok{stroke:var(--ok);stroke-width:2.4;fill:none} svg .ln-ko{stroke:var(--ko);stroke-width:2.4;fill:none}
+svg .dash{stroke-dasharray:5 4} svg .dashbox{fill:none;stroke:#8a94a6;stroke-width:1.5;stroke-dasharray:6 5}
+svg .fill-acc{fill:var(--acc)} svg .fill-line{fill:#5b6577}
+svg .t-acc{fill:var(--acc)} svg .t-ok{fill:var(--ok)} svg .t-ko{fill:var(--ko)}
+</style></head><body>
+<div class="noprint">Pour imprimer : Ctrl+P → A4, marges « Aucune » ou « Par défaut », cocher « Graphiques d’arrière-plan ».</div>
+<div class="page">
+<div class="top"><h1>Calculabilité &amp; Complexité · fiche d’examen</h1><span class="sub">méthodes : si on te demande… alors tu fais…</span></div>
+<div class="cols">
+<h2><span class="n">1</span>Raisonner : le but dit… → je fais…</h2>
+<div class="box tip">Toujours écrire <b>ON A</b> (hypothèses, avec les définitions dépliées) et <b>ON VEUT</b> (le but déplié). Conclure en citant la définition.</div>
+<table><tr><th>Le but dit…</th><th>Je fais…</th></tr>
+<tr><td>« il existe x »</td><td>je <b>construis</b> x, puis je <b>vérifie</b> qu’il convient</td></tr>
+<tr><td>« pour tout x »</td><td>« Soit x quelconque… »</td></tr>
+<tr><td>« n’est pas », « aucun », « impossible »</td><td><b>absurde</b></td></tr>
+<tr><td>« A ⟺ B »</td><td>deux sens, (⇒) puis (⇐)</td></tr>
+<tr><td>« E ≠ F »</td><td><b>un seul</b> élément témoin, dans l’un et pas dans l’autre</td></tr>
+<tr><td>« X est infini, non dénombrable »</td><td>diagonale</td></tr></table>
+<div class="box def"><span class="lab">Absurde</span> « Supposons par l’absurde que [négation du but]. Alors … Or [fait connu]. Contradiction. » ∎<br>
+<b>Nier une phrase</b> : ∀ devient ∃ et ∃ devient ∀ ; « si P alors Q » devient « P et non Q » ; « A et B » devient « non A ou non B ».</div>
+<div class="box def"><span class="lab">Diagonale</span> Supposons qu’on peut tout numéroter : x₀, x₁, x₂… Je construis y qui <b>diffère de xₙ à la position n</b> (yₙ = 1 − xₙ,ₙ, ou D = {n | n ∉ Aₙ}). Alors y ≠ xₖ pour tout k, et y n’est pas dans la liste. Contradiction.</div>
+<div class="box def"><span class="lab">Invariant + variant</span> ① On choisit le point B en haut de la boucle. ② Invariant I : une formule qui relie les registres au résultat voulu. ③ Initialisation : I est vrai au 1er passage. ④ Un tour : on suppose I vrai avec R₀ = v, on calcule le tour, et I est encore vrai. ⑤ Sortie : I et R₀ = 0 donnent le résultat. ⑥ Variant : un entier ≥ 0 qui diminue à chaque tour, donc la boucle s’arrête.</div>
+<div class="box def"><span class="lab">Réduction</span> Pour montrer que <b>Y est dur</b>, on transforme un problème connu (l’arrêt, 3-SAT) <b>vers</b> Y, jamais l’inverse. Il faut ① la construction f ② x oui ⟹ f(x) oui ③ f(x) oui ⟹ x oui ④ f calculable (en temps polynomial pour NP).</div>
+
+<h2><span class="n">2</span>Machines : un exemple par modèle, puis quoi changer</h2>
+
+<h3>① Lecture de gauche à droite · ex. « nombre pair de 01 »</h3>
+<table class="tm"><tr><th></th><th>0</th><th>1</th><th>□</th><th class="r">retient</th></tr>
+<tr><th>q₀</th><td>q₁ →</td><td>q₀ →</td><td>q<sub>y</sub></td><td class="r">pair</td></tr>
+<tr><th>q₁</th><td>q₁ →</td><td>q₂ →</td><td>q<sub>y</sub></td><td class="r">pair, dernier = 0</td></tr>
+<tr><th>q₂</th><td>q₃ →</td><td>q₂ →</td><td>q<sub>n</sub></td><td class="r">impair</td></tr>
+<tr><th>q₃</th><td>q₃ →</td><td>q₀ →</td><td>q<sub>n</sub></td><td class="r">impair, dernier = 0</td></tr></table>
+<p><b>Changer</b> : <i>nombre pair de a</i> → 2 états (q₀ pair : a → q₁, b → q₀ ; q₁ impair : a → q₀ ; □ : q₀ → q<sub>y</sub>, q₁ → q<sub>n</sub>). <i>a*b*</i> → q₀ « je lis des a » (a → q₀, b → q₁), q₁ « je lis des b » (b → q₁, <b>a → q<sub>n</sub></b>), □ → q<sub>y</sub>.</p>
+
+<h3>② Vérifier le format a<sup>p·n</sup> b<sup>k·n</sup> (machine à régler) · exam : aⁿb²ⁿ <span class="k">2025</span> <span class="k">2026</span></h3>
+<p>Idée : à chaque tour on coche <b>p</b> a (a → X) puis les <b>k</b> b qui leur correspondent (b → Y), dans l’ordre a… puis b…. Case vide = q<sub>n</sub> : un mot mal formé y tombe. « s →R » = garder la lettre, aller à droite. Pour régler la machine, on <b>recopie une ligne</b>.</p>
+<table class="tm"><tr><th></th><th>a</th><th>b</th><th>X</th><th>Y</th><th>□</th><th class="r">rôle</th></tr>
+<tr><th>q₀</th><td>a₂,X,R</td><td></td><td></td><td>f →R</td><td>q<sub>y</sub></td><td class="r">1er a</td></tr>
+<tr style="background:#fff7e2"><th>aᵢ</th><td>aᵢ₊₁,X,R</td><td></td><td></td><td></td><td></td><td class="r"><b>× (p−1)</b></td></tr>
+<tr><th>s</th><td>s →R</td><td>b₂,Y,R</td><td></td><td>s →R</td><td></td><td class="r">1er b</td></tr>
+<tr style="background:#fff7e2"><th>bⱼ</th><td></td><td>bⱼ₊₁,Y,R</td><td></td><td></td><td></td><td class="r"><b>× (k−1)</b></td></tr>
+<tr><th>r</th><td>r →L</td><td>r →L</td><td>q₀ →R</td><td>r →L</td><td></td><td class="r">retour</td></tr>
+<tr><th>f</th><td></td><td></td><td></td><td>f →R</td><td>q<sub>y</sub></td><td class="r">que des Y ?</td></tr></table>
+<p><b>Règle de branchement</b> : la dernière ligne a va en <b>s</b> (si p = 1 : q₀ : a → s,X,R). La dernière ligne b va en <b>r</b> avec L (si k = 1 : s : b → r,Y,L).</p>
+<table><tr><th>Langage</th><th>Réglage</th><th>Lignes</th></tr>
+<tr><td><b>aⁿb²ⁿ</b> (exam)</td><td>p = 1, k = 2</td><td>q₀ : a → s,X,R · s : b → b₂,Y,R · <b>b₂ : b → r,Y,L</b> · r · f</td></tr>
+<tr><td>aⁿbⁿ</td><td>p = 1, k = 1</td><td>q₀ : a → s,X,R · <b>s : b → r,Y,L</b> · r · f</td></tr>
+<tr><td>aⁿb³ⁿ</td><td>p = 1, k = 3</td><td>… b₂ : b → b₃,Y,R · <b>b₃ : b → r,Y,L</b></td></tr>
+<tr><td>a²ⁿbⁿ</td><td>p = 2, k = 1</td><td>q₀ : a → a₂,X,R · <b>a₂ : a → s,X,R</b> · s : b → r,Y,L</td></tr>
+</table>
+<p><b>3 lettres · aⁿbⁿcⁿ</b> : même patron, <span style="background:#fff7e2">+ 1 ligne <b>t</b> et 2 colonnes c, Z</span>. Seule la <b>dernière</b> lettre du tour tourne en L.</p>
+<table class="tm"><tr><th></th><th>a</th><th>b</th><th style="background:#fff7e2">c</th><th>X</th><th>Y</th><th style="background:#fff7e2">Z</th><th>□</th></tr>
+<tr><th>q₀</th><td>s,X,R</td><td></td><td></td><td></td><td>f →R</td><td></td><td>q<sub>y</sub></td></tr>
+<tr><th>s</th><td>s →R</td><td><b>t,Y,R</b></td><td></td><td></td><td>s →R</td><td></td><td></td></tr>
+<tr style="background:#fff7e2"><th>t</th><td></td><td>t →R</td><td><b>r,Z,L</b></td><td></td><td></td><td>t →R</td><td></td></tr>
+<tr><th>r</th><td>r →L</td><td>r →L</td><td></td><td>q₀ →R</td><td>r →L</td><td>r →L</td><td></td></tr>
+<tr><th>f</th><td></td><td></td><td></td><td></td><td>f →R</td><td>f →R</td><td>q<sub>y</sub></td></tr></table>
+<p><b>Changer</b> : <i>aⁿb²ⁿcⁿ</i> → s : b → b₂,Y,R puis b₂ : b → t,Y,R (b₂ va en t, <b>pas</b> en r). <i>aⁿbⁿcⁿdⁿ</i> → encore une ligne (t : c → u,Z,R ; u marque d, L).</p>
+<p>Trace aⁿb²ⁿ sur <code>abb</code> : q₀ X → s Y → b₂ Y → r → q₀ lit Y → f → □ q<sub>y</sub>. <code>abba</code> : f lit a → q<sub>n</sub>. <code>ab</code> : b₂ lit □ → q<sub>n</sub>. ε : q₀ lit □ → q<sub>y</sub>.<br>
+<b>Décidable</b> : chaque tour coche p + k lettres (ou s’arrête en q<sub>n</sub>), donc le nombre de tours est fini : la machine s’arrête toujours, en q<sub>y</sub> ⟺ w ∈ L.</p>
+<p><b>Palindrome</b> : même squelette, mais q₀ <b>efface</b> la 1re lettre x et va en q<sub>x</sub> (un état par lettre) ; au bout, la dernière doit être x (on l’efface), puis on revient.</p>
+<h3>③ Calcul en binaire · ex. +1</h3>
+<table class="tm"><tr><th></th><th>0</th><th>1</th><th>□</th><th class="r">rôle</th></tr>
+<tr><th>q₀</th><td>q₀ →R</td><td>q₀ →R</td><td>q₁,□,L</td><td class="r">va au bout</td></tr>
+<tr><th>q₁</th><td>q<sub>f</sub>,1,N</td><td>q₁,0,L</td><td>q<sub>f</sub>,1,N</td><td class="r">retenue</td></tr></table>
+<p><b>Changer q₁</b> : <i>×2</i> → q₀ sur □ écrit 0 (pas de q₁). <i>÷2</i> → q₁ efface le dernier bit (0/1 → q<sub>f</sub>,□,N). <i>n mod 2</i> → garder le dernier bit et effacer le reste en allant à gauche.</p>
+
+<h3>Registres (R₀ = n ou a, R₃ = b, R₁ = résultat, R₂ = temp)</h3>
+<p><b>Ex. 1 · 2n</b> (une boucle qui <b>transfère</b>)</p>
+<pre>A: R₀⁻ → R₁⁺ → R₁⁺ → A ; 0 → fin</pre><p><b>Invariant</b> : R₁ + 2R₀ = 2n</p>
+<p><b>Changer</b> : <i>3n</i> → trois R₁⁺. <i>a + b</i> → A: R₀⁻ → R₁⁺ → A, puis A′: R₃⁻ → R₁⁺ → A′. <i>a − b</i> → transférer R₀ dans R₁, puis A′: R₃⁻ → R₁⁻ → A′.</p>
+<p><b>Ex. 2 · a × b</b> (une boucle qui <b>copie</b> a, b fois)</p>
+<pre>B: R₃⁻ → C ; 0 → fin
+C: R₀⁻ → R₁⁺ → R₂⁺ → C ; 0 → E
+E: R₂⁻ → R₀⁺ → E ; 0 → B</pre><p><b>Invariant</b> : R₁ + R₃·a = ab</p>
+<p><b>Changer</b> : <i>n²</i> → d’abord copier R₀ dans R₃, puis la même machine. <i>n(n+1)/2</i> → boucle sur R₀ au lieu de R₃ : B: R₀⁻ → R₁⁺ → C (le corps copie le R₀ restant) ; inv. R₁ + R₀(R₀+1)/2 = n(n+1)/2.</p>
+<p><b>Ex. 3 · 2ⁿ</b> (une boucle qui <b>multiplie R₁</b>)</p>
+<pre>début: R₁⁺ → B
+B: R₀⁻ → D ; 0 → fin
+D: R₁⁻ → R₂⁺ → R₂⁺ → D ; 0 → E
+E: R₂⁻ → R₁⁺ → E ; 0 → B</pre><p><b>Invariant</b> : R₁·2^R₀ = 2ⁿ</p>
+<p><b>Changer</b> : <i>3ⁿ</i> → trois R₂⁺ dans D ; inv. R₁·3<sup>R₀</sup> = 3ⁿ.</p>
+<p><b>Ex. 4 · a mod b</b> (retirer b de a, tour après tour)</p>
+<pre>B: R₃⁻ → C ; 0 → E
+C: R₀⁻ → R₂⁺ → B ; 0 → F
+E: R₂⁻ → R₃⁺ → E ; 0 → R₄⁺ → B
+F: R₂⁻ → R₁⁺ → F ; 0 → fin</pre><p><b>Invariant</b> : a = R₄·b + R₂ + R₀</p>
+<p>R₁ = a mod b et R₄ = a div b (7 ÷ 3 : reste 1, quotient 2). <b>Changer</b> : <i>n/2, n mod 2</i> → b = 2 : A: R₀⁻ → A′ ; A′: R₀⁻ → R₁⁺ → A, et si A′ trouve 0, le reste est 1.</p>
+<div class="box tip"><span class="lab">Trouver l’invariant</span> ce qui est déjà dans R₁ + ce que les tours restants vont ajouter = le résultat. Variant : le registre de la boucle.</div>
+<h2><span class="n">3</span>Calculabilité : si on te demande… alors…</h2>
+<table><tr><th style="width:38%">Si on te demande…</th><th>Alors…</th></tr>
+<tr><td>X dénombrable ?</td><td>Oui : donner une <b>injection X → ℕ</b> (ou dans A*, ou dans ℕ×ℕ avec π(i,j) = (i+j)(i+j+1)/2 + j).<br>Non : <b>diagonale</b>, ou « X contient un non-dénombrable ».</td></tr>
+<tr><td>un ensemble de machines, de programmes, de langages RE</td><td>dénombrable : une machine est un mot fini ⟨M⟩</td></tr>
+<tr><td>𝒫(…), ℝ, les langages, les non-RE</td><td>non dénombrable (si A ∪ B l’est pas et A l’est, alors B ne l’est pas)</td></tr>
+<tr><td>L₁, L₂ ∈ RE ⇒ L₁ ∩ L₂ ?</td><td>M₁ <b>puis</b> M₂ : on accepte si les deux acceptent</td></tr>
+<tr><td>… ∪ ?</td><td>M₁ et M₂ <b>en parallèle</b>, un pas chacune (en série, M₁ peut boucler)</td></tr>
+<tr><td>L ∈ R ⇒ L̄ ∈ R ?</td><td>oui : échanger q<sub>y</sub> et q<sub>n</sub> (marche car la machine s’arrête toujours)</td></tr>
+<tr><td>L ∈ RE ⇒ L̄ ∈ RE ?</td><td>non : contre-exemple ARRÊT</td></tr>
+<tr><td>L et L̄ dans RE ⇒ ?</td><td>L ∈ R : les deux machines en alternance, l’une des deux finit par accepter</td></tr>
+<tr><td>Y indécidable ?</td><td><b>Si</b> Y porte sur le langage L(M) et n’est pas trivial → <b>Rice</b>.<br><b>Sinon</b> → réduire l’arrêt à Y : (M, w) ↦ instance de Y avec la même réponse. Exemple : M<sub>w</sub> écrit w puis lance M.</td></tr>
+<tr><td>L<sub>ACC</sub> = {(⟨M⟩, w) | M accepte w} <span class="k o">TD5</span></td><td>∈ RE (simuler M sur w). ∉ R : si D le décidait, C(⟨M⟩) = contraire de D(⟨M⟩, ⟨M⟩) ; C sur ⟨C⟩ se contredit.</td></tr>
+<tr><td>L<sub>HALT</sub> ∉ R</td><td>Si D décide HALT, on décide ACC : demander à D si M s’arrête sur w ; si non → rejeter ; si oui → simuler M et répondre comme elle.</td></tr>
+<tr><td>L<sub>∅</sub> = {⟨M⟩ | L(M) = ∅}</td><td>Indécidable : M<sub>w</sub> ignore son entrée x, accepte x seulement si x = w et M accepte w. Alors L(M<sub>w</sub>) = ∅ ⟺ M n’accepte pas w. <b>∉ RE</b> : son complémentaire est RE (chercher un mot accepté en entrelacé), donc si L<sub>∅</sub> était RE il serait décidable.</td></tr>
+<tr><td>L<sub>EQ</sub> = {(M₁, M₂) | L(M₁) = L(M₂)}</td><td>Réduire L<sub>∅</sub> : M ↦ (M, M<sub>rej</sub>) où M<sub>rej</sub> rejette tout. L<sub>EQ</sub> <b>∉ RE</b> (sinon L<sub>∅</sub> serait RE).</td></tr>
+<tr><td>exemples d’énumérateurs <span class="k o">TD4</span></td><td>ordonné : a* (décidable infini) ; énumérateur mais jamais ordonné : HALT ou ACC (RE, pas R) ; aucun : L<sub>diag</sub>, co-HALT (pas RE).</td></tr>
+<tr><td>Y décidable ?</td><td>donner un algorithme et montrer qu’il <b>s’arrête toujours</b> (simuler k pas, compter les états…)</td></tr>
+<tr><td>f calculable ?</td><td>f totale : calculable ⟺ graphe décidable (on teste f(n) = 0, 1, 2…). f partielle : calculable ⟺ graphe RE (<b>recherche entrelacée</b> : à l’étape t, on fait t pas sur les candidats 0..t).</td></tr>
+<tr><td>une fonction g « trop puissante » (castor β)</td><td>si g était calculable, on pourrait l’utiliser comme <b>chronomètre</b> (simuler g(n) pas) et décider l’arrêt. Contradiction.</td></tr>
+<tr><td>PCP : trouver une solution</td><td>Le 1er domino doit avoir uᵢ préfixe de vᵢ ou l’inverse. Noter ce qui dépasse, puis choisir le domino qui le comble.</td></tr>
+<tr><td>PCP : montrer qu’il n’y a pas de solution</td><td>Si |uᵢ| = |vᵢ| pour tout i, alors il faut uᵢ = vᵢ. Sinon, regarder la 1re lettre ou les longueurs.</td></tr></table>
+
+<h2><span class="n">4</span>Complexité : si on te demande… alors…</h2>
+<table><tr><th style="width:38%">Si on te demande…</th><th>Alors…</th></tr>
+<tr><td>f = O(g)</td><td><b>Donner α et n₀</b>, puis vérifier que f(n) ≤ α·g(n) pour n ≥ n₀. Exemple : n² + 10 ≤ 2n² ⟺ n² ≥ 10, donc n₀ = 4.</td></tr>
+<tr><td>f ≠ O(g)</td><td>Absurde : on suppose f ≤ αg, ce qui donne n ≤ α pour tout n, faux pour n grand.</td></tr>
+<tr><td>propriétés de O <span class="k o">TD6</span></td><td>f, g ≤ αh ⇒ f+g ≤ 2αh ; fg ≤ α²h² ; f ≤ αg et g ≤ βh ⇒ f ≤ αβh (transitivité).</td></tr>
+<tr><td>comportement asymptotique de f</td><td>Garder le terme dominant, enlever les constantes : 3n² + 5neⁿ = Θ(neⁿ) ; (17/4)n²log³n + 5n³log²n = Θ(n³log²n) ; 4√n + log n = Θ(√n) ; 17 = Θ(1) ; log(n³) + n = Θ(n). <b>Piège</b> : e<sup>n+√n</sup> ∉ O(eⁿ) (le facteur e<sup>√n</sup> n’est pas une constante).</td></tr>
+<tr><td>Σ f(i) pour f croissante</td><td>chaque terme ≤ f(n), donc Σ<sub>i=0..n</sub> f(i) ≤ (n+1)f(n) = O(n f(n)) ; Σ iᵐ = O(nᵐ⁺¹).</td></tr>
+<tr><td>la taille d’une entrée</td><td>(nombre d’entiers) × O(log de la plus grande valeur). Entier N → log N. Graphe → O(n² log n). k sommets → O(k log n).</td></tr>
+<tr><td>le coût d’un algorithme</td><td>(nombre de tours de boucle) × (coût d’un tour). Il est polynomial s’il est en O(taille<sup>k</sup>). <b>Piège</b> : O(N) en la valeur est exponentiel en la taille.</td></tr>
+<tr><td>X ∈ P</td><td>Un algorithme en pseudo-code qui <b>décide</b> X, avec son coût polynomial. Modèle du TD6 : une opération (+, ×, ÷, comparaison) sur m, n coûte poly(T(m)+T(n)) ; une boucle coûte la somme de ses tours. Exemples : produit de matrices n×n à entrées de k bits : n³ produits de k bits, polynomial ; G connexe : parcours depuis le sommet 1 sur la matrice, O(n²) cases, polynomial.</td></tr>
+<tr><td>« un algo qui écrit les |A|ⁿ mots de longueur n est-il polynomial ? »</td><td>Non : l’entrée n a pour taille log n, mais la sortie a |A|ⁿ·n lettres. C’est exponentiel en la taille, car écrire la sortie coûte déjà ça.</td></tr>
+<tr><td>X ∈ NP</td><td>① le témoin ② sa taille est polynomiale ③ on le vérifie en temps polynomial ④ si la réponse est non, aucun témoin ne passe.</td></tr>
+<tr><td>X NP-complet</td><td>① X ∈ NP ② construction depuis 3-SAT (ou CLIQUE) ③ ⇒ ④ ⇐ ⑤ coût polynomial ⑥ conclusion.</td></tr>
+<tr><td>un problème indécidable ∈ NP ?</td><td>non : NP ⊆ décidables (on essaie les témoins courts, en nombre fini)</td></tr>
+<tr><td>un NP-complet ∈ P ⇒ ?</td><td>P = NP</td></tr></table>
+<div class="box ans"><span class="lab">Le modèle 3-SAT → CLIQUE</span> Un sommet par littéral. Arête entre deux sommets <b>sauf</b> s’ils sont dans la même clause ou contradictoires. On cherche k = nombre de clauses.<br>
+(⇒) Un littéral vrai par clause donne une clique.<br>
+(⇐) La clique a un sommet par clause (tiroirs) et jamais x et x̄ ensemble, donc on rend ces littéraux vrais.<br>
+Réductions voisines : CLIQUE → INDÉPENDANT (graphe complémentaire) ; INDÉPENDANT → COUVERTURE (V∖I, k ↦ n−k).</div>
+<div class="box ans"><span class="lab">3-SAT → SYSPOL (TD7)</span> Dans 𝔽₂, + = XOR et × = ET. On a <b>a ∨ b = a + b + ab</b> et <b>x̄ = 1 + x</b>. Une clause l₁∨l₂∨l₃ est fausse ⟺ tous les lᵢ valent 0, donc clause vraie ⟺ <b>(1+l₁)(1+l₂)(1+l₃) = 0</b>. Exemple : {x₁, x̄₂, x₃} ↦ (1+x₁)·x₂·(1+x₃) = 0 ; {x̄₁, x̄₂, x₄} ↦ x₁x₂(1+x₄) = 0.<br>
+SYSPOL ∈ NP : le témoin est α ∈ 𝔽₂ⁿ (n bits) ; on évalue chaque Pᵢ(α), ce qui est polynomial.<br>
+NP-complet : un polynôme de degré 3 (≤ 8 monômes) par clause, construit en temps linéaire. S est satisfaisable ⟺ le système a une solution (la même affectation α).</div>
+<div class="box warn"><span class="lab">Points perdus</span> oublier □ ou ε · « reconnaît » au lieu de « s’arrête toujours » · une union RE faite en série · une réduction dans le mauvais sens · un seul sens d’un ⟺ · le coût compté en la valeur au lieu de la taille · un invariant sans terminaison.</div>
+</div></div></body></html>

@@ -1,0 +1,808 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{↑}{\ensuremath{\uparrow}}
+\newunicodechar{↓}{\ensuremath{\downarrow}}
+\newunicodechar{—}{---}
+\newunicodechar{–}{--}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{…}{\ldots{}}
+\usepackage[french]{babel}
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+\definecolor{primary}{RGB}{211,84,0}
+\definecolor{secondary}{RGB}{39,174,96}
+\definecolor{accent}{RGB}{231,76,60}
+\definecolor{warning}{RGB}{41,128,185}
+\definecolor{purple}{RGB}{142,68,173}
+\definecolor{dark}{RGB}{44,62,80}
+\definecolor{codebg}{RGB}{245,246,250}
+
+\newcommand{\sectionfmt}[1]{\colorbox{primary}{\parbox{\dimexpr\linewidth-2\fboxsep}{\strut\enspace#1\strut}}}
+\titleformat{\section}{\large\bfseries\color{white}}{}{0em}{\sectionfmt}
+\titleformat{\subsection}{\normalsize\bfseries\color{primary}}{}{0em}{$\triangleright$~}
+\titleformat{\subsubsection}{\small\bfseries\color{dark}}{}{0em}{\underline}
+\titlespacing{\section}{0pt}{10pt}{4pt}
+\titlespacing{\subsection}{0pt}{6pt}{2pt}
+\titlespacing{\subsubsection}{0pt}{4pt}{2pt}
+
+\tcbset{base/.style={breakable,enhanced,fonttitle=\bfseries\small,left=5pt,right=5pt,top=4pt,bottom=4pt,boxrule=1pt,arc=4pt}}
+\newtcolorbox{importantbox}[1][]{base,colback=accent!8,colframe=accent,title=#1}
+\newtcolorbox{tipbox}[1][]{base,colback=secondary!8,colframe=secondary,title=#1}
+\newtcolorbox{formulabox}[1][]{base,colback=primary!8,colframe=primary,title=#1}
+\newtcolorbox{mnemobox}[1][]{base,colback=warning!12,colframe=warning,title=#1}
+\newtcolorbox{defbox}[1][]{base,colback=purple!8,colframe=purple,title=#1}
+
+\lstdefinestyle{cstyle}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{dark},
+  keywordstyle=\color{primary}\bfseries,
+  commentstyle=\color{secondary}\itshape,
+  stringstyle=\color{accent},
+  breaklines=true, frame=single, framesep=3pt,
+  rulecolor=\color{primary!40},
+  xleftmargin=8pt, xrightmargin=8pt,
+  aboveskip=4pt, belowskip=4pt,
+  showstringspaces=false, language=C,
+  numbers=left, numberstyle=\tiny\color{dark!50}, numbersep=5pt
+}
+\lstset{style=cstyle}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.3}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{primary}\textbf{Systèmes Embarqués --- Master 1}}
+\fancyhead[R]{\small\color{dark}Université de Limoges}
+\fancyfoot[C]{\small\color{dark}\thepage}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height\headrulewidth\hfill}}
+
+\setlist{itemsep=2pt, topsep=3pt, parsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\columnsep}{12pt}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries\color{primary} Systèmes Embarqués}\\[5pt]
+{\large\color{dark} Fiche de Révision Complète --- Master 1 S1}\\[3pt]
+{\normalsize\color{dark!70} Annale analysée : \textbf{Janvier 2023}}\\[8pt]
+\color{primary}\rule{\linewidth}{2.5pt}
+\end{center}
+
+\begin{importantbox}[Répartition de l'annale]
+\begin{tabular}{C{1cm}C{2cm}L{12cm}}
+Q1 & 20 pts & FreeRTOS : analyse de code avec sémaphores, ordonnancement, vTaskDelay vs timestamp \\
+Q2 & 2 pts & Assembleur baremetal (sans OS) et linker : registres ISR, LMA vs VMA \\
+Q3 & 13 pts & Conception FreeRTOS d'un interphone : automate d'états, tâches, gestion boutons \\
+\end{tabular}
+\end{importantbox}
+
+\begin{defbox}[Glossaire des abréviations utilisées dans ce cours]
+\begin{multicols}{2}
+\begin{itemize}
+  \item \textbf{RTOS} : Real-Time Operating System (système d'exploitation temps réel). Noyau garantissant des délais de réponse déterministes et prévisibles.
+  \item \textbf{CPU} : Central Processing Unit (unité centrale de traitement). Le processeur qui exécute les instructions.
+  \item \textbf{SoC} : System-on-Chip (système sur puce). Tous les composants d'un ordinateur (CPU, RAM, WiFi, Bluetooth...) intégrés sur une seule puce silicium.
+  \item \textbf{MMU} : Memory Management Unit (unité de gestion de la mémoire). Circuit qui gère la mémoire virtuelle, la protection mémoire et la traduction d'adresses. Nécessaire pour Linux, absent sur les microcontrôleurs simples.
+  \item \textbf{DSP} : Digital Signal Processor (processeur de signal numérique). Processeur optimisé pour les opérations mathématiques répétitives sur des signaux (son, image, radio).
+  \item \textbf{RISC} : Reduced Instruction Set Computer (ordinateur à jeu d'instructions réduit). Architecture avec des instructions simples s'exécutant en 1 cycle (ARM, RISC-V, MIPS).
+  \item \textbf{CISC} : Complex Instruction Set Computer (ordinateur à jeu d'instructions complexe). Architecture avec des instructions complexes pouvant faire plusieurs opérations en une (x86).
+  \item \textbf{ISR} : Interrupt Service Routine (routine de service d'interruption). Fonction exécutée automatiquement par le processeur quand une interruption survient.
+  \item \textbf{TCB} : Task Control Block (bloc de contrôle de tâche). Structure de données maintenue par le RTOS pour chaque tâche : état, priorité, pointeur de pile, registres sauvegardés.
+  \item \textbf{UART} : Universal Asynchronous Receiver-Transmitter (émetteur-récepteur asynchrone universel). Circuit de communication série asynchrone.
+  \item \textbf{SPI} : Serial Peripheral Interface (interface périphérique série). Bus série synchrone, full-duplex, haute vitesse.
+  \item \textbf{I2C} : Inter-Integrated Circuit (circuit inter-intégré). Bus série synchrone développé par Philips/NXP, 2 fils seulement.
+  \item \textbf{CAN} : Controller Area Network (réseau de contrôleurs). Bus série pour automobiles et industrie, inventé par Bosch.
+  \item \textbf{GPIO} : General Purpose Input/Output (entrée/sortie à usage général). Broches configurables en entrée ou sortie numérique.
+  \item \textbf{PWM} : Pulse Width Modulation (modulation de largeur d'impulsion). Signal carré à fréquence fixe mais rapport cyclique variable pour contrôler des moteurs ou la luminosité de LEDs.
+  \item \textbf{ADC} : Analog-to-Digital Converter (convertisseur analogique-numérique). Transforme une tension continue en valeur numérique.
+  \item \textbf{DMA} : Direct Memory Access (accès direct à la mémoire). Mécanisme permettant à des périphériques de lire/écrire en mémoire sans passer par le CPU.
+  \item \textbf{RTC} : Real-Time Clock (horloge temps réel). Horloge à très faible consommation maintenue par une pile séparée pour garder l'heure même hors tension.
+  \item \textbf{LMA} : Load Memory Address (adresse mémoire de chargement). Adresse où une section est stockée physiquement au démarrage (en Flash/ROM).
+  \item \textbf{VMA} : Virtual Memory Address (adresse mémoire virtuelle/d'exécution). Adresse où une section doit se trouver lors de l'exécution (en RAM pour les données modifiables).
+  \item \textbf{FSM} : Finite State Machine (automate à états finis). Modèle de programmation basé sur des états et des transitions.
+  \item \textbf{FCFS} : First Come First Served (premier arrivé, premier servi). Politique d'ordonnancement basique.
+  \item \textbf{ACK} : Acknowledgement (acquittement). Signal de confirmation de réception correct.
+  \item \textbf{NACK} : Negative Acknowledgement (acquittement négatif). Signal indiquant une erreur ou un refus.
+  \item \textbf{SCL} : Serial Clock Line (ligne d'horloge série). Fil d'horloge du bus I2C.
+  \item \textbf{SDA} : Serial Data Line (ligne de données série). Fil de données du bus I2C.
+  \item \textbf{MOSI} : Master Out Slave In (maître vers esclave). Fil de données SPI dans le sens maître → esclave.
+  \item \textbf{MISO} : Master In Slave Out (esclave vers maître). Fil de données SPI dans le sens esclave → maître.
+  \item \textbf{SS} : Slave Select (sélection de l'esclave). Fil SPI activant un esclave particulier (actif à l'état bas).
+  \item \textbf{RAM} : Random Access Memory (mémoire vive). Mémoire volatile et modifiable (perdue à la mise hors tension).
+  \item \textbf{ROM/Flash} : Read-Only Memory / mémoire Flash. Mémoire non volatile (conserve les données sans alimentation). La Flash peut être réécrite par programmation.
+  \item \textbf{PC} : Program Counter (compteur de programme). Registre du CPU pointant sur l'adresse de l'instruction suivante à exécuter.
+\end{itemize}
+\end{multicols}
+\end{defbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Qu'est-ce qu'un Système Embarqué ?}
+
+\begin{defbox}[Définition]
+Un système embarqué est un système informatique \textbf{dédié à une tâche spécifique}, intégré dans un appareil plus grand (voiture, téléphone, machine à laver, capteur industriel...). Contrairement à un ordinateur personnel généraliste, ses ressources sont limitées (peu de RAM, faible puissance de calcul, faible consommation électrique) et ses contraintes sont strictes (temps réel, fiabilité, taille physique réduite).
+\end{defbox}
+
+\subsection{Les 3 types de processeurs embarqués}
+
+\begin{tabular}{L{3cm}L{5.5cm}L{5.5cm}}
+\toprule
+\textbf{Type} & \textbf{Caractéristiques} & \textbf{Exemples d'usage} \\
+\midrule
+\textbf{CPU (Central Processing Unit) applicatif} & 32/64 bits, DSP (Digital Signal Processor) intégré, peut faire tourner Linux (un OS complet), souvent multi-cœur & Smartphone, tablette, décodeur multimédia \\
+\textbf{Microcontrôleur} & CPU + RAM (mémoire vive) + Flash (mémoire non volatile) + périphériques intégrés sur une seule puce, pas de MMU (Memory Management Unit), très faible consommation & Capteur de température, Arduino, actionneur industriel \\
+\textbf{SoC (System-on-Chip)} & CPU + MMU + DSP + WiFi + Bluetooth + caméra + RAM intégrés sur une seule puce & ESP32, Raspberry Pi CM4, STM32MP1 \\
+\bottomrule
+\end{tabular}
+
+\subsection{Architectures de processeurs}
+
+\subsubsection{Von Neumann vs Harvard}
+
+\begin{tabular}{L{7cm}|L{7cm}}
+\textbf{Architecture Von Neumann} & \textbf{Architecture Harvard} \\
+\hline
+Un \textbf{seul bus} partagé pour les données ET les instructions. Les données et le code du programme circulent sur le même bus. & Deux \textbf{bus séparés} : un pour les données (accès à la RAM), un pour les instructions (accès à la Flash/ROM). \\
+\hline
+Plus simple, moins de fils. Problème de sécurité : le programme peut potentiellement se modifier lui-même (buffer overflow). & Plus rapide car on peut lire l'instruction suivante pendant l'exécution de l'instruction courante (meilleur pipeline). Utilisé dans les DSP et les microcontrôleurs modernes. \\
+\end{tabular}
+
+\subsubsection{RISC vs CISC}
+
+\begin{tabular}{L{7cm}|L{7cm}}
+\textbf{RISC (Reduced Instruction Set Computer)} & \textbf{CISC (Complex Instruction Set Computer)} \\
+\hline
+Instructions simples, de taille fixe (ex: 32 bits sur ARM). Chaque instruction s'exécute en 1 cycle d'horloge. Pipeline très efficace. & Instructions complexes, de taille variable. Une seule instruction peut réaliser : charger + calculer + stocker. \\
+\hline
+Il faut plus d'instructions pour réaliser une opération complexe, mais elles s'exécutent vite en pipeline. Exemples : ARM (dans tous les smartphones), RISC-V, MIPS. & Le code est plus dense (moins d'instructions pour la même tâche), mais chaque instruction peut prendre plusieurs cycles. Exemple dominant : x86 et x86-64 (PC Intel/AMD). \\
+\end{tabular}
+
+\subsubsection{Pipeline d'exécution}
+
+Le CPU (Central Processing Unit) décompose l'exécution d'une instruction en plusieurs étages successifs : Fetch (chercher l'instruction en mémoire) → Decode (décoder l'instruction) → Execute (exécuter) → Writeback (écrire le résultat). Le pipeline fait travailler plusieurs étages simultanément sur des instructions différentes (comme une chaîne de montage).
+
+\textbf{Aléa de données (hazard)} : si une instruction utilise le résultat de l'instruction précédente (qui n'est pas encore terminée), le pipeline doit s'arrêter (stall) en insérant des cycles d'attente (bulles).
+
+\subsubsection{Endianness (ordre des octets en mémoire)}
+
+\begin{tabular}{L{3cm}L{6cm}L{5cm}}
+\toprule
+\textbf{Mode} & \textbf{Description} & \textbf{Exemple pour 0x12345678} \\
+\midrule
+\textbf{Little-endian} & L'octet de poids \textbf{faible} (le moins significatif) est stocké à l'\textbf{adresse la plus basse}. C'est comme lire un nombre de droite à gauche. & @0: \texttt{78}, @1: \texttt{56}, @2: \texttt{34}, @3: \texttt{12} \\
+\textbf{Big-endian} & L'octet de poids \textbf{fort} (le plus significatif) est stocké à l'\textbf{adresse la plus basse}. Ordre naturel de lecture. & @0: \texttt{12}, @1: \texttt{34}, @2: \texttt{56}, @3: \texttt{78} \\
+\bottomrule
+\end{tabular}
+
+\textbf{Importance pratique :} quand deux systèmes d'endianness différent communiquent, il faut convertir les données. En réseau (protocoles IP), on utilise le ``Big-endian réseau'' et les fonctions \texttt{htonl()/ntohl()} (host-to-network long / network-to-host long) pour convertir.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Périphériques des Systèmes Embarqués}
+
+\subsection{Vue d'ensemble}
+
+\begin{tabular}{L{2.5cm}L{5.5cm}L{6cm}}
+\toprule
+\textbf{Périphérique} & \textbf{Rôle} & \textbf{Détail important} \\
+\midrule
+\textbf{Interrupt Controller} (contrôleur d'interruptions) & Reçoit les signaux d'interruption de tous les périphériques et les achemine au CPU selon leurs priorités & Arbitre les conflits entre interruptions simultanées \\
+\textbf{DMA} (Direct Memory Access) & Transfert de données entre mémoire et périphériques \textit{sans mobiliser le CPU}. Le CPU peut calculer pendant que le DMA transfère. & 3 modes : burst (transfert continu), cycle-stealing (vole des cycles au CPU), transparent (utilise les cycles inutilisés) \\
+\textbf{UART} (Universal Asynchronous Receiver-Transmitter) & Liaison série asynchrone. Pas besoin d'horloge commune entre émetteur et récepteur. & Format : \texttt{57600 N 8 1} = 57600 bauds, pas de parité, 8 bits de données, 1 bit de stop. 3 fils minimum : GND (masse) + TX (transmission) + RX (réception) croisés entre les deux équipements \\
+\textbf{I2C} (Inter-Integrated Circuit) & Bus série synchrone, 2 fils seulement. Permet de connecter jusqu'à 128 esclaves sur les mêmes 2 fils. & SCL (Serial Clock Line = horloge) + SDA (Serial Data Line = données). $\leq 400$ Kbps. ACK/NACK après chaque octet. \\
+\textbf{SPI} (Serial Peripheral Interface) & Bus série synchrone, 4 fils, full-duplex (émission et réception simultanées). Rapide. & SCLK (horloge) + MOSI (données maître→esclave) + MISO (données esclave→maître) + SS (sélection esclave). $> 10$ Mbps. \\
+\textbf{CAN} (Controller Area Network) & Bus série pour automobiles et automatismes industriels. Très robuste aux parasites électriques. & Inventé par Bosch. Protocole différentiel. Très fiable en milieu bruité. \\
+\textbf{ADC} (Analog-to-Digital Converter) & Convertit une tension analogique (ex: capteur de température) en valeur numérique & Résolution 10 à 12 bits. Ex: un ADC 10 bits divise la plage en $2^{10} = 1024$ valeurs. \\
+\textbf{GPIO} (General Purpose Input/Output) & Broches configurables en entrée ou sortie numérique. Lecture de boutons, allumage de LEDs. & PWM (Pulse Width Modulation) : signal carré à rapport cyclique variable pour contrôler la vitesse d'un moteur ou l'intensité d'une LED. \\
+\textbf{Watchdog} & Timer (compteur) connecté directement au signal de RESET du processeur & Doit être réinitialisé (``kické'') régulièrement. Si le programme se bloque, le watchdog atteint 0 et force un RESET matériel. \\
+\textbf{RTC} (Real-Time Clock) & Horloge temps réel très basse consommation & Maintenu par une pile séparée, continue à fonctionner quand le système principal est hors tension. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Le Watchdog en détail}
+
+\begin{defbox}[Fonctionnement du Watchdog]
+Le watchdog est un compteur matériel indépendant qui décompte depuis une valeur initiale vers zéro. Le logiciel doit périodiquement \textbf{réinitialiser} (``kicker'') ce compteur pour prouver qu'il fonctionne correctement.\\[4pt]
+Si le système se bloque (boucle infinie, plantage), le compteur arrive à zéro et déclenche un \textbf{RESET matériel} du processeur, qui repart du début.\\[4pt]
+Le watchdog est connecté directement au signal \textbf{RESET} du processeur (pas une simple interruption), donc même un code bugué ne peut pas l'ignorer.
+\end{defbox}
+
+\begin{mnemobox}[Analogie du chien de garde]
+``Le chien de garde (watchdog). Tant que vous lui donnez des croquettes régulièrement (kick = réinitialisation), il dort tranquillement. Si vous arrêtez de le nourrir (programme bloqué), il aboie (déclenche le RESET) et réveille tout le monde.''
+\end{mnemobox}
+
+\subsection{I2C vs SPI --- Comparaison détaillée}
+
+\begin{tabular}{L{3cm}L{5.5cm}L{5.5cm}}
+\toprule
+\textbf{Critère} & \textbf{I2C (Inter-Integrated Circuit)} & \textbf{SPI (Serial Peripheral Interface)} \\
+\midrule
+Nombre de fils & 2 : SCL (horloge) + SDA (données bidirectionnelles) & 4 : SCLK (horloge) + MOSI (M→esclave) + MISO (esclave→M) + SS (1 fil par esclave) \\
+Débit maximal & $\leq 400$ Kbps en mode Fast, $\leq 3{,}4$ Mbps en mode High-Speed & Plusieurs dizaines de Mbps \\
+Adressage des esclaves & Intégré dans le protocole (adresse de 7 bits dans chaque trame) → plusieurs esclaves sur les mêmes 2 fils & Par fil SS dédié (1 fil SS par esclave → plus de fils avec beaucoup d'esclaves) \\
+Acquittement & Oui : ACK (Acknowledgement) ou NACK (Negative Acknowledgement) après chaque octet & Non : pas de confirmation de réception \\
+Usage typique & Capteurs lents (température, pression, EEPROM), configuration de composants & Flux de données rapides (écran TFT, carte SD, mémoire Flash externe) \\
+\bottomrule
+\end{tabular}
+
+\begin{mnemobox}[Mnémo I2C vs SPI]
+\textbf{I2C} = ``Intelligent mais 2 fils'' (ACK, adressage intégré, moins de fils).\\
+\textbf{SPI} = ``Speed (rapide) mais Plus de fils''.
+\end{mnemobox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Interruptions et Timers}
+
+\subsection{Timer matériel --- Fonctionnement}
+
+\begin{defbox}[Qu'est-ce qu'un timer matériel ?]
+Un timer (compteur/temporisateur) est un circuit matériel \textbf{indépendant du CPU} qui s'incrémente à chaque cycle d'horloge. Il fonctionne en parallèle du programme principal, sans mobiliser le CPU.\\
+Un timer peut :
+\begin{enumerate}
+  \item \textbf{Diviser l'horloge} : le bit N du compteur change d'état à une fréquence $f_{clk}/2^{N+1}$
+  \item \textbf{Générer une interruption} quand il atteint une valeur cible (compare match) → déclenchement périodique précis
+  \item \textbf{Mesurer du temps} entre deux événements (mode capture d'entrée)
+  \item Générer du \textbf{PWM} (Pulse Width Modulation) pour contrôler moteurs et LEDs
+\end{enumerate}
+\end{defbox}
+
+\subsection{Polling vs Interruption --- Le choix fondamental}
+
+\begin{tabular}{L{7cm}|L{7cm}}
+\textbf{Polling (attente active, busy-wait)} & \textbf{Interruption} \\
+\hline
+\begin{lstlisting}[numbers=none,frame=none,backgroundcolor=\color{white},language=C]
+// Le CPU est monopolisé à 100%
+// dans cette boucle d'attente
+while (!capteur_pret()) {
+    // ne rien faire
+    // gaspillage d'énergie !
+}
+traiter();
+\end{lstlisting}
+&
+\begin{lstlisting}[numbers=none,frame=none,backgroundcolor=\color{white},language=C]
+// ISR = appelée automatiquement
+void ISR_capteur() {
+    bloquer_interruptions();
+    traiter(); // court !
+    debloquer_interruptions();
+}
+// CPU libre pour autre chose
+\end{lstlisting}
+\\
+\hline
+Simple à programmer. Latence garantie (réponse immédiate). & Économise l'énergie. CPU disponible pour d'autres tâches. \\
+Gaspille toute la puissance CPU. Inutilisable en production. & Latence dépend des interruptions masquées. ISR doit être courte. \\
+\end{tabular}
+
+\subsection{Mécanisme d'une interruption --- Les 4 étapes}
+
+\begin{formulabox}[Déroulement complet d'une interruption matérielle]
+\begin{enumerate}
+  \item \textbf{Survenue} : un signal extérieur (timer, GPIO, UART) déclenche l'interruption
+  \item \textbf{Sauvegarde du contexte} : le CPU sauvegarde automatiquement son état en cours (PC --- Program Counter, registres) sur la pile (stack)
+  \item \textbf{Exécution de l'ISR} (Interrupt Service Routine) : le CPU consulte la table des vecteurs d'interruptions (Interrupt Vector Table --- tableau en mémoire à adresse fixe, où chaque entrée correspond à un type d'interruption et pointe vers l'adresse de l'ISR)
+  \item \textbf{Restauration} : à la fin de l'ISR, le CPU restaure le contexte sauvegardé et reprend le programme là où il s'était arrêté
+\end{enumerate}
+\end{formulabox}
+
+\subsection{Level triggered vs Edge triggered --- Deux modes de déclenchement}
+
+\begin{tabular}{L{3cm}L{5.5cm}L{5.5cm}}
+\toprule
+\textbf{Mode} & \textbf{Level triggered (déclenché par niveau)} & \textbf{Edge triggered (déclenché par front)} \\
+\midrule
+Déclenchement & Tant que le signal est maintenu à un certain niveau (haut ou bas) & Uniquement sur la transition du signal : front montant ($\uparrow$) ou front descendant ($\downarrow$) \\
+Risque principal & Si l'ISR ne change pas le niveau du signal, l'interruption se re-déclenche immédiatement en boucle & Si le signal est très court et que les interruptions étaient désactivées, l'interruption peut être manquée \\
+Usage typique & Processeurs x86 avec contrôleur PIC & Microcontrôleurs ARM (STM32, ESP32...) \\
+\bottomrule
+\end{tabular}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Programmation sans OS}
+
+\subsection{La Superloop (boucle infinie)}
+
+La structure la plus simple pour un système embarqué sans système d'exploitation (OS) :
+
+\begin{lstlisting}
+int main() {
+    // Initialisation une seule fois au démarrage
+    initialiser_hardware();
+    initialiser_peripheriques();
+    configurer_interruptions();
+
+    for(;;) {  // boucle infinie (jamais de condition de sortie)
+        // 1. Acquisition : lire les capteurs, les boutons, les ports série
+        lire_capteurs();
+
+        // 2. Traitement : extraire les événements depuis les lectures
+        extraire_evenements();
+
+        // 3. Décision : mettre à jour l'automate à états finis
+        transition_etat_evenement();  // FSM = Finite State Machine
+
+        // 4. Action : commander les actionneurs, afficheurs, LEDs
+        mettre_a_jour_sorties();
+    }
+    // On ne revient jamais ici (le for(;;) ne termine pas)
+}
+\end{lstlisting}
+
+\textbf{Avantages :} simple, comportement prévisible, facile à débugger, surcoût minimal.
+
+\textbf{Inconvénients :}
+\begin{itemize}
+  \item Si une fonction contient une boucle d'attente interne (busy-wait), tout le système est bloqué
+  \item Pas de garantie temporelle : le temps de réaction à un événement dépend de l'endroit où on se trouve dans la boucle
+  \item Difficile de gérer plusieurs tâches avec des périodes différentes (ex: une tâche à 1 ms et une autre à 100 ms)
+\end{itemize}
+
+\subsection{L'Automate à États Finis (FSM --- Finite State Machine)}
+
+\begin{defbox}[Définition de l'automate à états finis]
+Un automate à états finis (FSM pour Finite State Machine) est un modèle de programmation qui décrit le comportement d'un système par :
+\begin{itemize}
+  \item Des \textbf{états} : représentent le contexte courant du système (ce qui s'est passé avant). Il n'y a qu'un seul état actif à la fois.
+  \item Des \textbf{transitions} : changements d'état provoqués par un événement (appui sur un bouton, expiration d'un délai, réception d'une trame)
+  \item Des \textbf{actions} : opérations effectuées lors d'une transition (allumer une LED, démarrer un moteur, envoyer un message)
+\end{itemize}
+\end{defbox}
+
+\begin{lstlisting}
+// Exemple : automate pour un interphone (question 3 de l'annale)
+typedef enum {
+    INACTIF,         // état repos : afficheur éteint
+    NAVIGATION,      // état navigation : parcourt la liste de contacts
+    APPEL_EN_COURS   // état appel : appel en cours
+} etat_t;
+
+etat_t etat_courant = INACTIF;  // variable globale mémorisant l'état actuel
+
+void machine_a_etats(evenement_t ev) {
+    switch (etat_courant) {
+        case INACTIF:
+            if (ev == BTN_HAUT || ev == BTN_BAS) {
+                etat_courant = NAVIGATION;     // transition vers NAVIGATION
+                afficher_premier_contact();    // action associée
+            }
+            break;
+
+        case NAVIGATION:
+            if (ev == BTN_HAUT) { contact_precedent(); } // action sans changer d'état
+            if (ev == BTN_BAS)  { contact_suivant(); }
+            if (ev == BTN_SONNETTE) {
+                etat_courant = APPEL_EN_COURS;  // transition
+                lancer_appel();
+            }
+            break;
+
+        case APPEL_EN_COURS:
+            if (ev == APPEL_REPONDU) {
+                ouvrir_porte();
+                etat_courant = INACTIF;    // retour à l'état repos
+            }
+            if (ev == APPEL_ECHOUE) {
+                led_rouge_pendant_2s();
+                etat_courant = INACTIF;
+            }
+            break;
+    }
+}
+\end{lstlisting}
+
+\textbf{Fréquence d'échantillonnage d'un capteur :} selon le critère de Nyquist, il faut échantillonner à une fréquence au moins \textbf{2 fois supérieure} à la fréquence maximale du signal à détecter. Pour un capteur PIR (infrarouge passif) dont la durée minimale du pic de signal est $d_{\min}$ : $f_{\text{éch}} \geq 2 / d_{\min}$.
+
+\subsection{Co-routines}
+
+Une co-routine est une fonction pouvant être \textbf{suspendue} (\texttt{yield}) puis \textbf{reprise} (\texttt{resume}) exactement là où elle s'était arrêtée. Contrairement aux threads, les co-routines sont \textbf{coopératives} (pas de préemption automatique) : elles s'exécutent jusqu'à ce qu'elles ``donnent la main'' explicitement. Permettent d'écrire du code pseudo-concurrent sans OS et sans busy-waiting.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{RTOS (Real-Time Operating System) --- Système d'Exploitation Temps Réel}
+
+\subsection{Pourquoi utiliser un RTOS ?}
+
+Sans RTOS, gérer deux liaisons série UART simultanées est très difficile car les ISR (Interrupt Service Routines) se perturbent. Avec un RTOS :
+\begin{itemize}
+  \item On crée deux tâches (threads) indépendantes, une par UART
+  \item Le noyau (kernel) du RTOS partage le CPU (Central Processing Unit) entre les tâches
+  \item Chaque tâche peut bloquer en attente de données sans bloquer les autres
+  \item Des primitives de synchronisation (sémaphores, files de messages) permettent de coordonner les tâches
+\end{itemize}
+
+\subsection{Les 4 états d'une tâche}
+
+\begin{formulabox}[Diagramme d'états d'une tâche RTOS]
+\texttt{[Dormant]} $\xrightarrow{\text{Activate\_Task}}$ \texttt{[Ready]} $\xrightarrow{\text{Dispatch (ordonnanceur)}}$ \texttt{[Running]}\\[6pt]
+\texttt{[Running]} $\xrightarrow{\text{Préemption ou fin de quantum}}$ \texttt{[Ready]}\\[4pt]
+\texttt{[Running]} $\xrightarrow{\text{API bloquante (sémaphore, message, délai)}}$ \texttt{[Waiting/Blocked]}\\[4pt]
+\texttt{[Waiting/Blocked]} $\xrightarrow{\text{Événement disponible / timeout}}$ \texttt{[Ready]}
+\end{formulabox}
+
+\begin{tabular}{L{3.5cm}L{3cm}L{7.5cm}}
+\toprule
+\textbf{État RTOS générique} & \textbf{FreeRTOS} & \textbf{Description} \\
+\midrule
+\textbf{Dormant} & Suspended & Tâche créée et enregistrée, mais pas encore activée. Peut être activée explicitement par \texttt{Activate\_Task()} ou \texttt{vTaskResume()}. \\
+\textbf{Ready (prête)} & Ready & Tâche prête à s'exécuter, attend que le CPU lui soit attribué par l'ordonnanceur. \\
+\textbf{Running (en cours)} & Running & Tâche en cours d'exécution sur le CPU. \textbf{Une seule tâche à la fois} peut être dans cet état (sur un CPU mono-cœur). \\
+\textbf{Waiting (en attente)} & Blocked & Tâche en attente d'un événement : sémaphore disponible, message reçu, délai expiré. \\
+\bottomrule
+\end{tabular}
+
+\begin{importantbox}[Règle de priorité fondamentale]
+L'ordonnanceur (scheduler) du RTOS choisit toujours la tâche \textbf{Ready de plus haute priorité} pour lui attribuer le CPU.\\
+Dans FreeRTOS : \textbf{priorité 0 = priorité la plus ÉLEVÉE} (valeur numérique basse = haute priorité réelle).\\
+Tâches de même priorité : alternance round-robin (chaque tâche a un quantum de 1 tick).
+\end{importantbox}
+
+\subsection{Les Handlers --- Handlers vs Tâches}
+
+\begin{tabular}{L{4cm}L{4cm}L{6cm}}
+\toprule
+\textbf{Type} & \textbf{Déclenchement} & \textbf{Caractéristiques} \\
+\midrule
+\textbf{ISR (Interrupt Service Routine)} & Signal extérieur (GPIO, UART, timer, ADC...) & Priorité supérieure à toutes les tâches \\
+\textbf{Cyclic Handler} & Périodiquement (toutes les N microsecondes) & Exécuté à chaque tick correspondant \\
+\textbf{Exception Handler} & Erreur CPU (division par zéro, accès à une adresse invalide...) & Non maskable, recouvrement difficile \\
+\bottomrule
+\end{tabular}
+
+\begin{importantbox}[Règles critiques pour les ISR --- à connaître absolument]
+\begin{enumerate}
+  \item La priorité d'un handler est \textbf{supérieure} à celle de toutes les tâches → une ISR ne peut jamais être préemptée par une tâche
+  \item Les interruptions sont \textbf{désactivées} pendant l'exécution d'un handler → ne jamais faire de calculs longs dans une ISR
+  \item Un handler doit être \textbf{aussi court que possible} (quelques dizaines de cycles maximum)
+  \item Un handler \textbf{ne peut JAMAIS appeler les APIs bloquantes} : \texttt{Acquire\_semaphore}, \texttt{Wait\_flag}, \texttt{Receive\_message}...
+  \item Un handler \textbf{peut} appeler les APIs non bloquantes : \texttt{Release\_semaphore}, \texttt{Set\_flag}, \texttt{Send\_message}
+\end{enumerate}
+\end{importantbox}
+
+\subsection{Le Tick --- L'horloge du RTOS}
+
+Le Tick est une interruption périodique (généralement \textbf{1 ms}) générée par un timer matériel. C'est le ``battement de cœur'' du RTOS. À chaque Tick :
+\begin{enumerate}
+  \item Le noyau vérifie si des tâches en état Waiting ont leur timeout expiré → les remet en Ready
+  \item Les cyclic handlers correspondants sont exécutés
+  \item L'ordonnanceur est invoqué pour choisir éventuellement une nouvelle tâche à exécuter
+\end{enumerate}
+
+\textbf{Trade-off :} tick très court (1 ms) = réactivité maximale mais surcoût CPU important. Tick long (10 ms) = peu de surcoût mais moins réactif aux événements.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{APIs RTOS}
+
+\subsection{Contrôle des tâches}
+
+\begin{tabular}{L{5cm}L{9cm}}
+\toprule
+\textbf{API} & \textbf{Effet et explication} \\
+\midrule
+\texttt{Activate\_Task(ID)} & Fait passer la tâche de l'état Dormant à l'état Ready. La tâche peut maintenant être ordonnancée. \\
+\texttt{Self\_terminate\_task()} & La tâche courante passe en Dormant (se termine elle-même). \\
+\texttt{Terminate\_task(ID)} & Envoie une autre tâche en Dormant depuis l'extérieur. \\
+\texttt{Delay(time)} & La tâche courante passe en Waiting pendant \texttt{time} ticks, puis retourne automatiquement en Ready. \\
+\texttt{Change\_Priority(ID, prio)} & Modifie la priorité d'une tâche. Peut déclencher un changement de tâche active si la nouvelle priorité est plus haute. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Sémaphores --- Synchronisation et exclusion mutuelle}
+
+\begin{defbox}[Concept du sémaphore]
+Un sémaphore est un compteur entier avec deux opérations \textit{atomiques} (indivisibles) :
+\begin{itemize}
+  \item \textbf{Acquire (P, wait, take)} : décrémente le compteur. Si le compteur est déjà à 0, la tâche est mise en état Waiting jusqu'à ce qu'un autre processus libère le sémaphore.
+  \item \textbf{Release (V, signal, give)} : incrémente le compteur. Si des tâches attendent, réveille la plus prioritaire en la remettant en Ready.
+\end{itemize}
+\textbf{Sémaphore binaire (n=1)} : le compteur vaut 0 ou 1. Utilisé pour protéger une ressource exclusive (section critique).\\
+\textbf{Sémaphore à compteur (n>1)} : permet N accès simultanés.
+\end{defbox}
+
+\begin{mnemobox}[Analogie de la salle de réunion]
+Une salle avec N places. Chaque personne (tâche) qui entre prend un badge (jeton). Si tous les badges sont pris (compteur=0), la prochaine personne attend à la porte (Waiting). Quand quelqu'un sort, il rend son badge, et la personne la plus prioritaire à la porte peut entrer.
+\end{mnemobox}
+
+\begin{lstlisting}
+// FreeRTOS : sémaphore binaire
+SemaphoreHandle_t mutex;
+
+void initialiser() {
+    mutex = xSemaphoreCreateBinary();
+    // CRUCIAL : initialiser à 1 (disponible) pour qu'une tâche puisse le prendre
+    // Sans ce Give, le sémaphore est créé à 0 :
+    // la première tâche qui appelle Take sera bloquée INDÉFINIMENT !
+    xSemaphoreGive(mutex);
+}
+
+void tache_protegee(void *params) {
+    while(1) {
+        // Prendre le sémaphore (bloquer si indisponible)
+        xSemaphoreTake(mutex, portMAX_DELAY);
+
+        // === SECTION CRITIQUE (une seule tâche à la fois ici) ===
+        ressource_partagee++;
+        // ===========================================================
+
+        // Libérer le sémaphore
+        xSemaphoreGive(mutex);
+
+        vTaskDelay(100 / portTICK_PERIOD_MS);
+    }
+}
+\end{lstlisting}
+
+\begin{importantbox}[Point clé de l'annale Q1 --- ligne xSemaphoreGive au démarrage]
+L'examen demande d'expliquer pourquoi \texttt{xSemaphoreGive(lock)} est appelé juste après la création du sémaphore. Raison : \texttt{xSemaphoreCreateBinary()} crée un sémaphore binaire avec un compteur initial à \textbf{0} (indisponible). Sans le \texttt{xSemaphoreGive()} initial, la première tâche qui appelle \texttt{xSemaphoreTake()} sera bloquée indéfiniment, car le sémaphore ne sera jamais libéré.
+\end{importantbox}
+
+\subsection{Event Flags (drapeaux d'événements) --- Attendre des conditions}
+
+\begin{defbox}[Concept]
+Un Event Flag est un registre de bits partagé entre plusieurs tâches. Une tâche peut attendre un \textbf{motif précis de bits}. Une autre tâche (ou une ISR) positionne des bits dans ce registre. Quand le motif attendu est satisfait, la tâche en attente est réveillée.\\
+Exemple : une tâche attend que les bits 2 ET 5 soient à 1 avant de traiter une requête.
+\end{defbox}
+
+\begin{tabular}{L{5.5cm}L{8.5cm}}
+\toprule
+\textbf{API} & \textbf{Description} \\
+\midrule
+\texttt{Wait\_flag(Event ID, pattern)} & Met la tâche en Waiting si le motif de bits n'est pas encore satisfait. Reprend quand le motif est atteint. Seulement les tâches peuvent l'appeler. \\
+\texttt{Set\_flag(Event ID, bits)} & Positionne des bits dans le registre d'événement. Une ISR \textbf{peut} l'appeler. \\
+\texttt{Clear\_flag(Event ID, bits)} & Efface des bits dans le registre. \\
+\bottomrule
+\end{tabular}
+
+\subsection{APIs bloquantes vs non bloquantes}
+
+Toutes les APIs bloquantes (pouvant mettre la tâche en Waiting) : \texttt{Wait\_flag}, \texttt{Acquire\_semaphore}, \texttt{Receive\_message}, \texttt{Delay/Sleep}
+
+Chacune existe en deux variantes :
+\begin{itemize}
+  \item \textbf{Avec timeout} : si l'événement ne se produit pas dans le délai imparti, la tâche revient automatiquement en Ready avec un code d'erreur. Évite les blocages infinis.
+  \item \textbf{Polling (sans blocage)} : retourne immédiatement avec succès ou échec, sans jamais bloquer la tâche. Utilisable dans une ISR.
+\end{itemize}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{FreeRTOS --- Référence Complète}
+
+\subsection{Créer et gérer des tâches}
+
+\begin{lstlisting}
+TaskHandle_t handle_tache;
+
+// Créer une tâche FreeRTOS
+BaseType_t ret = xTaskCreate(
+    fonction_tache,    // Pointeur sur la fonction (prototype : void f(void*))
+    "nom_tache",       // Nom lisible pour le débogueur
+    8192,              // Taille de la pile en MOTS (pas en octets !)
+                       // Sur ARM 32 bits : 8192 mots = 8192 × 4 = 32768 octets
+    (void*)parametres, // Paramètre passé à la fonction (cast en void*)
+    5,                 // Priorité : 0 = la PLUS HAUTE dans FreeRTOS
+    &handle_tache      // Handle pour référencer cette tâche plus tard
+);
+if (ret != pdPASS) {
+    // Erreur : mémoire insuffisante dans le heap FreeRTOS
+}
+
+// Suspendre une tâche (Running/Ready → Suspended = Dormant)
+vTaskSuspend(handle_tache);
+// Reprendre une tâche suspendue (Suspended → Ready)
+vTaskResume(handle_tache);
+// Supprimer une tâche
+vTaskDelete(handle_tache);  // NULL = supprimer la tâche courante
+\end{lstlisting}
+
+\subsection{Gestion du temps dans FreeRTOS}
+
+\begin{lstlisting}
+// Attendre 500 ms (version simple)
+vTaskDelay(500 / portTICK_PERIOD_MS);
+// portTICK_PERIOD_MS = durée d'un tick en millisecondes (1 ms si tick = 1000 Hz)
+\end{lstlisting}
+
+\begin{lstlisting}
+// Attendre avec période CONSTANTE (version correcte pour tâches périodiques)
+// vTaskDelayUntil garantit que la tâche s'exécute exactement toutes les 500 ms
+// quelle que soit la durée variable du traitement.
+TickType_t dernier_reveil = xTaskGetTickCount();  // mémoriser l'heure actuelle
+while(1) {
+    faire_le_traitement();  // durée variable
+    // Attendre jusqu'à dernier_reveil + 500 ms (met à jour dernier_reveil automatiquement)
+    vTaskDelayUntil(&dernier_reveil, 500 / portTICK_PERIOD_MS);
+}
+\end{lstlisting}
+
+\begin{importantbox}[Différence essentielle : vTaskDelay vs vTaskDelayUntil (timestamp)]
+\textbf{vTaskDelay(N)} : attend N ticks à partir du moment de l'appel. Si le traitement prend 200 ms et le délai est 500 ms, la période réelle est 200 + 500 = \textbf{700 ms}. La période \textbf{dérive} au fil du temps.\\[4pt]
+\textbf{vTaskDelayUntil(\&dernierReveil, N)} : attend jusqu'à \texttt{dernierReveil + N}. Si le traitement prend 200 ms et la période est 500 ms, la tâche n'attend que 300 ms. La période est \textbf{constante} à 500 ms.\\[4pt]
+Pour des tâches périodiques précises (contrôle, mesure, acquisition), toujours utiliser \texttt{vTaskDelayUntil}.
+\end{importantbox}
+
+\subsection{Files de messages (queues) FreeRTOS}
+
+\begin{lstlisting}
+// Créer une file pouvant contenir 10 éléments de type int
+QueueHandle_t ma_file = xQueueCreate(10, sizeof(int));
+
+// Envoyer un message (depuis une tâche)
+int valeur = 42;
+xQueueSend(ma_file, &valeur, portMAX_DELAY);  // bloque si la file est pleine
+
+// Depuis une ISR (version non bloquante, obligatoire en ISR)
+BaseType_t tache_reveille;
+xQueueSendFromISR(ma_file, &valeur, &tache_reveille);
+
+// Recevoir un message
+int recu;
+xQueueReceive(ma_file, &recu, portMAX_DELAY);  // bloque si la file est vide
+\end{lstlisting}
+
+\subsection{Ordonnancement FreeRTOS}
+
+\begin{itemize}
+  \item Tick interval = 1 ms par défaut (\texttt{configTICK\_RATE\_HZ = 1000} dans FreeRTOSConfig.h)
+  \item À chaque Tick : l'ordonnanceur choisit la tâche Ready de plus haute priorité
+  \item \textbf{Préemption immédiate} : si une tâche de plus haute priorité passe en Ready (ex: sémaphore libéré par une ISR), elle prend le CPU immédiatement, sans attendre le prochain tick
+  \item Tâches de même priorité : round-robin (rotation), chaque tâche a un quantum de 1 tick
+  \item Si aucune tâche n'est Ready : la tâche Idle s'exécute (priorité minimale). Peut mettre le CPU en mode veille pour économiser l'énergie.
+\end{itemize}
+
+\subsection{Allocation mémoire en FreeRTOS}
+
+La RAM (Random Access Memory) d'un microcontrôleur est organisée en zones :
+\begin{itemize}
+  \item \textbf{Zone statique} : variables globales et variables déclarées avec le mot-clé \texttt{static}. Taille déterminée à la compilation.
+  \item \textbf{Heap (tas)} : mémoire allouée dynamiquement. \texttt{xTaskCreate()} y alloue le TCB (Task Control Block --- structure contenant toutes les informations de la tâche) et la pile de chaque tâche.
+  \item \textbf{Pile principale} : mémoire pour le \texttt{main()} et les fonctions appelées avant que l'ordonnanceur démarre.
+\end{itemize}
+
+\textbf{Algorithme heap\_4 (recommandé)} : fusionne automatiquement les blocs libres adjacents pour éviter la fragmentation. \texttt{heap\_5} est similaire mais supporte plusieurs zones mémoire non contiguës.
+
+\textbf{Danger du débordement de pile (stack overflow)} : si une tâche appelle trop de fonctions imbriquées ou alloue trop de variables locales, sa pile déborde → écrase la mémoire d'une tâche voisine → comportement imprévisible et difficile à débugger. Activer \texttt{configCHECK\_FOR\_STACK\_OVERFLOW} pendant le développement.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Assembleur Baremetal et Linker (Q2)}
+
+\subsection{Baremetal --- Programmer sans OS}
+
+\begin{tabular}{L{7cm}|L{7cm}}
+\textbf{Avec un OS (Linux)} & \textbf{Baremetal (sans OS)} \\
+\hline
+Lors d'un changement de contexte ou d'une interruption, le noyau sauvegarde et restaure automatiquement tous les registres du CPU (Central Processing Unit) pour le programme interrompu. & Il n'y a pas d'OS. Une ISR (Interrupt Service Routine) qui utilise des registres du CPU sans les sauvegarder explicitement \textbf{détruit les valeurs} utilisées par le programme principal. \\
+\hline
+Le programmeur ne s'occupe pas de la sauvegarde des registres. & Il faut manuellement pousser les registres utilisés sur la pile au début de l'ISR, et les dépiler à la fin. \\
+\end{tabular}
+
+\begin{lstlisting}[language={[x86masm]Assembler}]
+; Exemple en assembleur ARM : ISR baremetal
+; Les registres utilisés DOIVENT être sauvegardés sur la pile
+ISR_timer:
+    PUSH {r0-r3, lr}       ; Sauvegarder les registres utilisés + lr (lien retour)
+
+    ; Corps de l'ISR : incrémenter un compteur en mémoire
+    LDR r0, =compteur       ; r0 = adresse du compteur
+    LDR r1, [r0]            ; r1 = valeur actuelle du compteur
+    ADD r1, r1, #1          ; r1 = r1 + 1
+    STR r1, [r0]            ; écrire la nouvelle valeur
+
+    POP {r0-r3, pc}        ; Restaurer les registres et retourner (pc = lr = adresse de retour)
+\end{lstlisting}
+
+\subsection{LMA vs VMA dans le Linker Script}
+
+\begin{defbox}[LMA et VMA --- Deux adresses pour une même section]
+\textbf{LMA (Load Memory Address --- adresse mémoire de chargement)} : l'adresse où une section de code/données est \textbf{stockée physiquement} au démarrage, dans la mémoire non volatile (Flash ou ROM).\\[4pt]
+\textbf{VMA (Virtual Memory Address --- adresse mémoire d'exécution)} : l'adresse où une section \textbf{doit se trouver lors de l'exécution} du programme. Pour les données modifiables, c'est une adresse en RAM (Random Access Memory).
+\end{defbox}
+
+\textbf{Pourquoi cette distinction est nécessaire ?}\\
+Les variables globales initialisées (ex: \texttt{int x = 5;}) doivent être modifiables → elles doivent résider en RAM pendant l'exécution (VMA). Mais la RAM est vide au démarrage (volatile). Ces valeurs initiales doivent donc être stockées en Flash (LMA) pour survivre à la mise hors tension. Au démarrage, le startup code (code d'initialisation exécuté avant \texttt{main()}) copie ces données de la Flash vers la RAM.
+
+\begin{lstlisting}
+/* Extrait d'un linker script (LD) pour ARM :
+   La section .data (variables globales initialisées) est stockée en Flash (LMA)
+   mais exécutée en RAM (VMA). */
+.data : AT(ADDR(.text) + SIZEOF(.text))   /* LMA = juste après .text en Flash */
+{                                          /* VMA = en RAM */
+    _sdata = .;   /* symbole marquant le début de .data en RAM */
+    *(.data)      /* inclure toutes les sections .data des fichiers .o */
+    _edata = .;   /* symbole marquant la fin de .data en RAM */
+} > RAM AT > FLASH
+
+/* Le startup code copie les données de Flash vers RAM avant main() */
+/* memcpy(_sdata, &LMA_data_start, _edata - _sdata); */
+\end{lstlisting}
+
+\begin{mnemobox}[Mnémo LMA vs VMA]
+\textbf{LMA} = où ça \textbf{dort} (Flash, non volatile, survit à la mise hors tension).\\
+\textbf{VMA} = où ça \textbf{vit} (RAM, volatile, disponible à l'exécution).\\
+``Les données hibernent en Flash, se réveillent en RAM au démarrage.''
+\end{mnemobox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Récapitulatif et Formulaire FreeRTOS}
+
+\begin{multicols}{2}
+
+\begin{tipbox}[Fonctions FreeRTOS essentielles]
+\begin{tabular}{L{4.5cm}L{3cm}}
+\texttt{xTaskCreate(...)} & Créer une tâche \\
+\texttt{vTaskDelay(n)} & Attendre n ticks \\
+\texttt{vTaskDelayUntil(\&t,n)} & Période constante \\
+\texttt{xTaskGetTickCount()} & Nb de ticks écoulés \\
+\texttt{vTaskSuspend(h)} & → Suspended \\
+\texttt{vTaskResume(h)} & Suspended → Ready \\
+\texttt{vTaskDelete(h)} & Supprimer \\
+\end{tabular}
+\end{tipbox}
+
+\columnbreak
+
+\begin{tipbox}[Sémaphores FreeRTOS]
+\begin{tabular}{L{4.5cm}L{3cm}}
+\texttt{xSemaphoreCreateBinary()} & Créer (à 0) \\
+\texttt{xSemaphoreCreateMutex()} & Créer (à 1) \\
+\texttt{xSemaphoreGive(s)} & Release (+1) \\
+\texttt{xSemaphoreTake(s,t)} & Acquire (--1) \\
+\texttt{portMAX\_DELAY} & Attente infinie \\
+\end{tabular}
+\end{tipbox}
+
+\end{multicols}
+
+\begin{tipbox}[Formulaire --- Constantes et fonctions importantes]
+\begin{tabular}{L{5.5cm}L{8.5cm}}
+\textbf{Notation} & \textbf{Signification} \\
+\midrule
+\texttt{portTICK\_PERIOD\_MS} & Durée d'un tick en millisecondes. Ex: 1 ms si tick = 1000 Hz \\
+\texttt{xTaskGetTickCount()} & Nombre de ticks écoulés depuis le démarrage du scheduler \\
+\texttt{portMAX\_DELAY} & Attente indéfinie (jamais de timeout) \\
+\texttt{0b0110} / \texttt{0x06} & Notation binaire / hexadécimale pour les motifs de bits \\
+Priorité 0 & Priorité la PLUS HAUTE dans FreeRTOS \\
+Tick interval typique & 1 ms (\texttt{configTICK\_RATE\_HZ = 1000}) \\
+UART typique & 57600 N 8 1 (57600 bauds, pas de parité, 8 data bits, 1 stop bit) \\
+I2C max vitesse & 400 Kbps (mode Fast), 3,4 Mbps (mode High-Speed) \\
+SPI vitesse & Quelques dizaines de Mbps \\
+ADC résolution typique & 10 à 12 bits \\
+\end{tabular}
+\end{tipbox}
+
+\begin{mnemobox}[Mnémotechniques finaux]
+\begin{tabular}{L{3.5cm}L{10.5cm}}
+RISC vs CISC & ``RISC = Rapide et Simple. CISC = Complexe mais Compact.'' \\
+I2C vs SPI & ``I2C = Intelligent (ACK, adressage) mais 2 fils. SPI = Speed mais Plus de fils.'' \\
+Watchdog & ``Kicker le chien régulièrement, sinon il reset tout.'' \\
+ISR règle d'or & ``Courte, rapide, \textbf{jamais bloquante}, jamais d'Acquire/Wait.'' \\
+États tâche & ``Dormant → Ready → Running ↔ Waiting'' \\
+LMA vs VMA & ``LMA = dort en Flash. VMA = vit en RAM.'' \\
+vTaskDelay & ``Dérive la période. vTaskDelayUntil = période constante.'' \\
+Sémaphore binaire & ``Créé à 0 par FreeRTOS : donner un Give initial pour l'initialiser à 1 !'' \\
+\end{tabular}
+\end{mnemobox}
+
+\end{document}

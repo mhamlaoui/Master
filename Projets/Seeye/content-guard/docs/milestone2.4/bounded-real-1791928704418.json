@@ -1,0 +1,20 @@
+{
+  "tag": "bounded-real-1791928704418",
+  "mode": "real",
+  "checks": [
+    "initial-paused"
+  ],
+  "cases": [
+    {
+      "name": "initial-paused",
+      "start_ms": 1791928707662,
+      "end_ms": 1791928712641,
+      "elapsed_ms": 4979.2557
+    }
+  ],
+  "frames": 2712,
+  "metrics": [],
+  "error": "TimeoutError: page.waitForFunction: Timeout 45000ms exceeded.",
+  "cleanup": true,
+  "raw": "work/bounded-real-1791928704418"
+}

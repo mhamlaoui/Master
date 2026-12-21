@@ -1,0 +1,18 @@
+{
+  "tag": "bounded-stale-1791929201041",
+  "checks": [
+    "late allow after pause rejected",
+    "obsolete source generation rejected",
+    "corrupt display bytes rejected",
+    "fresh bound bytes display",
+    "unavailable worker stays empty",
+    "regressive privacy epoch rejected"
+  ],
+  "passed": true,
+  "error": null,
+  "renderer_busy_ms_per_frame": 20,
+  "rendered_blue_pixels": {
+    "fresh": 49152,
+    "paused": 0
+  }
+}

@@ -1,0 +1,50 @@
+code: ADJEE
+name: Applications distribuées (Jakarta EE)
+teacher: E. Conchon
+color: "#4338ca"
+order: 9
+description: Architectures réparties (client/serveur, 3-Tier, N-Tier, P2P, évènements, SOA), microservices et manifeste réactif, applications cloud-native (DevOps, IaC, conteneurs, Docker, Compose, Kubernetes), Jakarta EE et Quarkus (GraalVM, Netty, Vert.x, Mutiny), services REST avec JAX-RS et JSON, EJB de session et de message, persistance JPA et Panache, CDI (qualificateurs, producteurs, scopes, intercepteurs, évènements), React, OpenAPI et GraphQL, TP 1 à 4.
+exam: "Session 1 : projet (20 %) + examen terminal (80 %) ; session 2 : examen terminal (100 %). Savoir comparer les architectures, expliquer les choix cloud-native (conteneur contre VM, couches Docker, Compose), écrire un endpoint JAX-RS (@Path, @GET, @PathParam, @QueryParam, @Produces), choisir le bon bean (stateless, stateful, singleton, message) et son équivalent Quarkus, mapper une entité JPA et l’interroger (EntityManager, Panache), injecter avec qualificateurs et producteurs CDI, écrire un composant React (props, état, hooks, appel REST), lire un contrat OpenAPI et une requête GraphQL."
+chapters:
+  - id: architectures
+    title: Architectures des applications distribuées
+    summary: Définition, client/serveur et couplage faible, scalabilité horizontale et verticale, maître/esclave, 3-Tier, N-Tier, pair à pair, architecture à évènements, SOA.
+  - id: microservices
+    title: Microservices et systèmes réactifs
+    summary: Monolithe et ses limites, microservices, bounded context (DDD), manifeste réactif (responsive, resilient, elastic, message driven), local/réparti, séquentiel/parallèle, concurrence, mémoire partagée/distribuée, synchrone/asynchrone.
+  - id: cloudnative
+    title: Applications cloud-native
+    summary: Cloud, DevOps et CI/CD, infrastructure as code, VM contre conteneurs, namespaces, cgroups, copy-on-write, images, couches, volumes, Dockerfile, Docker Compose, Kubernetes.
+  - id: quarkus
+    title: Jakarta EE et Quarkus
+    summary: Spécifications Jakarta EE (EJB, JNDI, JDBC, JPA, JMS, JAX-RS), Quarkus et ses briques, GraalVM et compilation AOT, shift-left, Netty, Vert.x et event loop, Mutiny (Uni, Multi), injection de dépendances CDI.
+  - id: rest
+    title: Services web REST et JAX-RS
+    summary: Principes REST (Fielding), CRUD et méthodes HTTP, URI, représentations, WADL, annotations JAX-RS, paramètres (query, matrix, path, cookie, header), sous-ressources, @Produces/@Consumes, Response, HATEOAS, JSON et JSON-P, client JAX-RS, exceptions.
+  - id: ejb
+    title: Enterprise Java Beans
+    summary: Rôle du conteneur, beans de session stateless, stateful (passivation, @Remove, @StatefulTimeout) et singleton (@Startup, concurrence CMC/BMC, @Lock), équivalents CDI dans Quarkus, beans de message, JMS, @Asynchronous et Future, Quarkus Messaging.
+  - id: persistance
+    title: Persistance avec JPA et Panache
+    summary: Beans entités, BMP et CMP, @Entity, @Table, @Column, @Id, @GeneratedValue, EntityManager, requêtes JPQL et @NamedQuery, persistence.xml, relations 1-1, 1-N, N-N, Panache Active Record et Repository, requêtes abrégées.
+  - id: cdi
+    title: CDI — Contexts and Dependency Injection
+    summary: Beans CDI et @Inject, qualificateurs et @Default, producteurs (@Produces) et disposers, scopes (@Dependent, @RequestScoped, @SessionScoped, @ApplicationScoped, @ConversationScoped), InjectionPoint, intercepteurs (@AroundInvoke, @AroundConstruct, @Interceptors, bindings, beans.xml), décorateurs, évènements (Event, fire, @Observes).
+  - id: react
+    title: React
+    summary: Composants fonctions et classes, JSX (expressions, attributs, className, listes et key), props, état local et setState, cycle de vie (componentDidMount, componentWillUnmount), appel REST, remontée d’état par callback, children, hooks useState et useEffect, création de projet, TypeScript.
+  - id: openapi
+    title: OpenAPI et GraphQL
+    summary: Contrat OpenAPI (openapi, info, servers, paths, opérations, responses, components, JSON Schema), top-down et bottom-up, forces et limites ; GraphQL (point d’accès unique, SDL, scalaires, nullabilité, query, mutation, subscription, alias, variables, fragments, __typename, résolveurs, erreurs et propagation du null), BFF et passerelle.
+  - id: tp
+    title: TP 1 — Prise en main de Quarkus
+    summary: Environnement IntelliJ et projet Quarkus, HelloWorld, annuaire d’utilisateurs (formulaire, HashMap, suppression par paramètre, utilisateur par défaut, page de connexion statique), bibliothèque simplifiée en MVC.
+  - id: tp2
+    title: TP 2 — EJB et datasources
+    summary: Livre en PanacheEntity, Bibliotheque en repository, base H2 zero config, dépendances Gradle, passage à une base externe par application.properties.
+  - id: tp3
+    title: TP 3 — API REST externes (TMDB)
+    summary: Clé d’API TMDB, endpoints /search/movie, /movie/{id}, client Java, service Quarkus intermédiaire (films à l’affiche, distribution, date de naissance), front React qui interroge Quarkus, DAO de cache local.
+  - id: tp4
+    title: TP 4 — Introduction à React
+    summary: Exemples React avec unpkg et Babel, serve, bouton qui ajoute des blocs depuis un service REST, compteur, front de la bibliothèque (ajout, recherche, liste), formulaires contrôlés, CORS dans Quarkus.

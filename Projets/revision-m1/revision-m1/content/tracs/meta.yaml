@@ -1,0 +1,50 @@
+code: TRACS
+name: TRACS — préparation CTF
+teacher: DGSE × ViaRézo (CentraleSupélec)
+color: "#334155"
+order: 11
+description: Préparation au Tournoi de Renseignement et d’Analyse de CentraleSupélec en partant de zéro en CTF — format et stratégie, environnement Linux et outils, bases (ligne de commande, Python, encodages, signatures de fichiers), cryptanalyse (XOR, RSA mal paramétré, modes d’AES, hachages), web, rétro-ingénierie, forensique et réseau, OSINT, data science, signal, chimie, algorithmique et solveurs, ingénierie sociale et énigmes, méthode d’équipe et plan d’entraînement.
+exam: "Pas d’examen : une journée d’environ 12 h en équipe de 3 à 5, une quinzaine d’épreuves scénarisées. Ce qui fait gagner : le réflexe de départ sur tout fichier (file, strings, exiftool, binwalk, xxd), reconnaître immédiatement les encodages, chercher « ce qui cloche » dans une crypto plutôt que la casser, noter chaque essai, ne jamais rester bloqué seul plus de 20 minutes, et soumettre chaque flag au bon format."
+chapters:
+  - id: comprendre
+    title: Comprendre TRACS et le CTF
+    summary: Ce qu’est TRACS (DGSE, ViaRézo, scénario), format observé, catégories, flags et barème, pénalités, épreuve de sélection, ce qui est interdit, archives et write-ups.
+  - id: environnement
+    title: Préparer son environnement et son équipe
+    summary: Matériel, machine virtuelle Linux, installation des outils, environnement Python isolé, logiciels graphiques, dépôt d’équipe et prise de notes, profils à couvrir et rôle du capitaine.
+  - id: bases
+    title: Les bases indispensables
+    summary: Ligne de commande et tubes, Python texte contre octets, encodages (hex, base64, base32, binaire, URL, ROT13), signatures de fichiers (magic bytes), entropie, les cinq réflexes de départ.
+  - id: crypto
+    title: Cryptanalyse
+    summary: L’état d’esprit (trouver l’erreur d’utilisation), César et substitutions, XOR à un octet, à clé répétée et à clair connu, RSA mal paramétré (petit n, facteur commun, petit e, p et q proches, Håstad), modes d’AES (ECB, CBC, CTR, nonce réutilisé), hachages et mots de passe.
+  - id: web
+    title: Cybersécurité web
+    summary: HTTP et outils de développement, code source, robots.txt et fichiers oubliés, injection SQL (comprendre et se protéger), cookies et JWT, messages d’erreur, IDOR, outils.
+  - id: reverse
+    title: Rétro-ingénierie
+    summary: Le principe, premiers réflexes (file, strings, exécution), Ghidra et lecture du décompilé, gdb pas à pas, vocabulaire x86-64, inverser une vérification, pwntools pour dialoguer avec un service.
+  - id: forensique
+    title: Forensique et analyse réseau
+    summary: Stéganographie (données après la fin, bits de poids faible, métadonnées), archives imbriquées, formats Office comme ZIP, captures réseau avec Wireshark et tshark, journaux système.
+  - id: osint
+    title: OSINT
+    summary: Méthode (lister, chercher, croiser, vérifier, sourcer), analyser une image (EXIF, recherche inversée, géolocalisation), pseudonymes, domaines, opérateurs de recherche, archives du web, limites légales.
+  - id: data
+    title: Data science
+    summary: Inspecter un jeu de données avec pandas, trier, filtrer, regrouper, valeurs rares, tracer pour voir un message, utiliser un modèle fourni et le danger de pickle.
+  - id: signal
+    title: Analyse du signal
+    summary: Son numérique (échantillonnage, fréquence), spectrogramme, écouter à l’envers et changer la vitesse, morse, DTMF, radio logicielle.
+  - id: chimie
+    title: Chimie
+    summary: Ce qu’on attend en CTF, formule brute et masse molaire, groupes fonctionnels, spectres, vocabulaire minimal, PubChem et RDKit.
+  - id: algo
+    title: Algorithmique et solveurs
+    summary: Reconnaître la famille du problème, force brute avec itertools, graphes et plus court chemin (BFS, networkx), solveur de contraintes z3, expressions régulières, mémoïsation.
+  - id: social
+    title: Ingénierie sociale et énigmes
+    summary: Déduire une information d’un profil, mots de passe probables, reconnaître un hameçonnage, énigmes logiques, épreuves physiques et interaction avec les organisateurs.
+  - id: equipe
+    title: Méthode d’équipe, jour J et entraînement
+    summary: Les dix premières minutes, répartition, tableau de bord du capitaine, demander de l’aide, gestion du temps, logistique du jour J, plan de quatre semaines, plateformes, write-ups, erreurs fréquentes.

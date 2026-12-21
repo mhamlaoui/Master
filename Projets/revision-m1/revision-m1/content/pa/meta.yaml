@@ -1,0 +1,56 @@
+code: PA
+name: Parallélisme & Applications
+teacher: P-F. Bonnefoi
+color: "#c2410c"
+order: 6
+description: Architectures parallèles, mesure de la performance (speedup, Amdahl, coût), analyse du parallélisme, modèles PRAM et réseaux, programmation OpenMP (boucles, synchronisation, tâches, SIMD) et MPI.
+exam: "1h30, documents autorisés. L’annale de décembre 2024 : parallélisation OpenMP de Dijkstra (14 pts : exécution à la main, code séquentiel, variables privées/partagées, tâches, coût optimal) et anneau MPI (6 pts : voisins, Send/Recv, ordre des réceptions, collecte finale)."
+chapters:
+  - id: architectures
+    title: Pourquoi et comment paralléliser
+    summary: Besoins en calcul, taxonomie de Flynn, mémoire partagée (UMA, NUMA) ou distribuée, clusters, multicœurs, hyperthreading, GPU, processus et threads.
+  - id: performance
+    title: Mesurer la performance
+    summary: Accélération, efficacité, loi d’Amdahl, accélération linéaire, sous- et sur-linéaire, coût et coût optimal, scalabilité.
+  - id: analyse
+    title: Analyser le potentiel parallèle
+    summary: Graphe de précédence, chemin critique, parallélisme de données et fonctionnel, grain, répartition, conditions de Bernstein.
+  - id: modeles
+    title: Modèles PRAM et réseaux d’interconnexion
+    summary: EREW, CREW, ERCW, CRCW, coût des mémoires partagées, chaîne, grille, arbre, perfect shuffle, hypercube, somme en arbre.
+  - id: openmp
+    title: OpenMP, boucles et clauses
+    summary: Modèle fork-join, région parallèle, for, sections, single et master, schedule, statut des variables, collapse, fonctions et variables d’environnement.
+  - id: synchro
+    title: Synchronisation OpenMP
+    summary: Conditions de course, critical, atomic, barrier, ordered, flush, verrous, directives orphelines, réductions et cas pratiques des TD.
+  - id: taches
+    title: Tâches OpenMP et SIMD
+    summary: task, taskwait, taskgroup, taskloop, clauses if et depend, réductions de tâches, contre-exemple de Fibonacci, vectorisation SSE/AVX et omp simd.
+  - id: mpi
+    title: Programmation MPI
+    summary: Passage de messages, rang et communicateur, Send/Recv, communications bloquantes ou non, deadlock, collectives, topologie en anneau, mesure du temps.
+  - id: annale
+    title: Annale décembre 2024 commentée
+    summary: Dijkstra exécuté à la main, codé en séquentiel puis parallélisé avec OpenMP, et anneau MPI complet.
+  - id: td1
+    title: TD 1 — Programmes OpenMP commentés
+    summary: omp_hello, workshare1 (schedule dynamic), Fibonacci et dépendance de boucle, sections et nowait, réduction, directive orpheline, fonctions d’environnement, produit de matrices.
+  - id: td2
+    title: TD 2 — Histogramme parallèle
+    summary: Course critique sur histo[v]++, versions naïve, atomic, histogrammes locaux, réduction de tableau, mesures et accélération, faux partage.
+  - id: td3
+    title: TD 3 — La directive task
+    summary: Boucle avec et sans task, tâches dans des sections, récursivité avec taskwait et parallélisme imbriqué (7N lignes), schéma parallel + single, boucles canoniques et sortie anticipée.
+  - id: td4
+    title: TD 4 — MPI, master/workers et collectives
+    summary: Programme master/workers commenté (tags, MPI_ANY_SOURCE, équilibrage dynamique, terminaison), topologie en étoile, MPI_Reduce, MPI_Bcast, MPI_Allreduce, piège de N non divisible.
+  - id: tp1
+    title: TP 1 — OpenMP en pratique
+    summary: Course de données sur une variable partagée, threadprivate et copyin, private non initialisé, copyprivate, master/barrier/single, somme des carrés (shared, private, critical, atomic, reduction), verrous explicites, quicksort avec tâches.
+  - id: tp2
+    title: TP 2 — Calcul de π et sudoku en OpenMP
+    summary: Intégrale (réduction, schedule static), Leibniz (signe sans dépendance, termes regroupés, pas de précalcul), Monte-Carlo (rand_r par thread, pas de tâches), précision comparée des trois méthodes, vérification parallèle d’un sudoku et scalabilité.
+  - id: tp3
+    title: TP 3 — MPI sur un cluster
+    summary: Cluster de la salle (SSH par clé, hostfile), send_recv, ping-pong (partenaires, blocage, étiquettes), anneau et jeton incrémenté, somme le long d’un arbre en version générique.

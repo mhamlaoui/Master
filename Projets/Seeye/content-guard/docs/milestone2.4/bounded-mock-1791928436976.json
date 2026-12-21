@@ -1,0 +1,256 @@
+{
+  "tag": "bounded-mock-1791928436976",
+  "mode": "mock",
+  "checks": [
+    "initial-paused",
+    "resume",
+    "cached-reload",
+    "source-replacement",
+    "dom-replacement",
+    "same-source-invalidation",
+    "lazy-scroll",
+    "changed-bytes-same-url",
+    "restore-owned-bytes",
+    "navigation",
+    "pause-clears-display",
+    "resume-again",
+    "cancel-obsolete-source",
+    "pause-inflight"
+  ],
+  "cases": [
+    {
+      "name": "initial-paused",
+      "start_ms": 1791928470131,
+      "end_ms": 1791928470599,
+      "elapsed_ms": 467.48679999999877
+    },
+    {
+      "name": "resume",
+      "start_ms": 1791928470599,
+      "end_ms": 1791928476960,
+      "elapsed_ms": 6360.768499999998
+    },
+    {
+      "name": "cached-reload",
+      "start_ms": 1791928476987,
+      "end_ms": 1791928478274,
+      "elapsed_ms": 1287.256300000001
+    },
+    {
+      "name": "source-replacement",
+      "start_ms": 1791928478274,
+      "end_ms": 1791928479798,
+      "elapsed_ms": 1523.8678
+    },
+    {
+      "name": "dom-replacement",
+      "start_ms": 1791928479798,
+      "end_ms": 1791928480850,
+      "elapsed_ms": 1052.5743000000002
+    },
+    {
+      "name": "same-source-invalidation",
+      "start_ms": 1791928480850,
+      "end_ms": 1791928481797,
+      "elapsed_ms": 946.1823999999979
+    },
+    {
+      "name": "lazy-scroll",
+      "start_ms": 1791928481797,
+      "end_ms": 1791928482652,
+      "elapsed_ms": 855.3137000000061
+    },
+    {
+      "name": "changed-bytes-same-url",
+      "start_ms": 1791928482663,
+      "end_ms": 1791928482989,
+      "elapsed_ms": 326.7056999999986
+    },
+    {
+      "name": "restore-owned-bytes",
+      "start_ms": 1791928482989,
+      "end_ms": 1791928483909,
+      "elapsed_ms": 919.1666000000041
+    },
+    {
+      "name": "navigation",
+      "start_ms": 1791928483909,
+      "end_ms": 1791928485049,
+      "elapsed_ms": 1139.6391000000003
+    },
+    {
+      "name": "pause-clears-display",
+      "start_ms": 1791928485049,
+      "end_ms": 1791928485665,
+      "elapsed_ms": 616.1854999999996
+    },
+    {
+      "name": "resume-again",
+      "start_ms": 1791928485665,
+      "end_ms": 1791928492767,
+      "elapsed_ms": 7102.2211000000025
+    },
+    {
+      "name": "cancel-obsolete-source",
+      "start_ms": 1791928492767,
+      "end_ms": 1791928494152,
+      "elapsed_ms": 1384.355899999995
+    },
+    {
+      "name": "pause-inflight",
+      "start_ms": 1791928494152,
+      "end_ms": 1791928494826,
+      "elapsed_ms": 674.6664000000019
+    }
+  ],
+  "frames": 1511,
+  "metrics": [
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 5.4000000059604645,
+        "readiness_ms": 0,
+        "acquisition_ms": 33,
+        "native_ms": 1066,
+        "pipeline_ms": 1104.5
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 1.2999999821186066,
+        "readiness_ms": 0,
+        "acquisition_ms": 23.5,
+        "native_ms": 915.5999999940395,
+        "pipeline_ms": 940.6999999880791
+      }
+    },
+    {
+      "status": "restricted",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 937.2999999821186,
+        "readiness_ms": 0,
+        "acquisition_ms": 19.400000005960464,
+        "native_ms": 806.5,
+        "pipeline_ms": 1763.2999999821186
+      }
+    },
+    {
+      "status": "restricted",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 512.7999999821186,
+        "readiness_ms": 0,
+        "acquisition_ms": 10.800000011920929,
+        "native_ms": 686.5,
+        "pipeline_ms": 1210.199999988079
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 17.900000005960464,
+        "native_ms": 754.6999999880791,
+        "pipeline_ms": 772.6999999880791
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 15.800000011920929,
+        "native_ms": 635.7999999821186,
+        "pipeline_ms": 651.6999999880791
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 15.100000023841858,
+        "native_ms": 583.3999999761581,
+        "pipeline_ms": 598.5999999940395
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 12.200000017881393,
+        "native_ms": 645.8999999761581,
+        "pipeline_ms": 658.0999999940395
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 24.900000005960464,
+        "native_ms": 716.5,
+        "pipeline_ms": 741.5
+      }
+    },
+    {
+      "status": "restricted",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 16.299999982118607,
+        "native_ms": 1046.800000011921,
+        "pipeline_ms": 1063.0999999940395
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 1056.199999988079,
+        "readiness_ms": 0,
+        "acquisition_ms": 33.099999994039536,
+        "native_ms": 761.5,
+        "pipeline_ms": 1851.199999988079
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "timings": {
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 26,
+        "native_ms": 975,
+        "pipeline_ms": 1001.2000000178814
+      }
+    }
+  ],
+  "error": null,
+  "cleanup": true,
+  "final_state": {
+    "state": "PAUSED",
+    "epoch": 1791928438501,
+    "bridge": "connected",
+    "worker": "paused",
+    "simulation": true,
+    "model": "simulated-colors-1",
+    "queued": 0,
+    "acquisitions": 17,
+    "submissions": 16
+  },
+  "browser": "155.0.8059.39",
+  "raw": "work/bounded-mock-1791928436976"
+}

@@ -1,0 +1,113 @@
+{
+  "browser": "155.0.8059.39",
+  "rows": [
+    {
+      "index": 0,
+      "elapsed_with_5s_grace_ms": 5865.3738,
+      "result": {
+        "status": "allow",
+        "model": "opennsfw-864bb37b-pre1",
+        "cold": true,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 35.113600000000005,
+          "checksum_ms": 22.52030000090599,
+          "decode_ms": 0.5122000002302229,
+          "decoder_init_ms": 88.45000001019798,
+          "import_ms": 427.57060000440106,
+          "inference_ms": 31.031699996674433,
+          "isolation_setup_ms": 9.5692,
+          "job_assign_resume_ms": 0.296,
+          "lock_wait_ms": 0.19770000000000001,
+          "model_load_ms": 87.82849999261089,
+          "numpy_import_ms": 166.9431999907829,
+          "ort_import_ms": 215.9434000204783,
+          "os_process_create_ms": 35.7297,
+          "phase_decoder_plugins_at_ms": 615.3839,
+          "phase_model_checksum_at_ms": 505.07210000000003,
+          "phase_model_load_at_ms": 527.548,
+          "phase_numpy_import_at_ms": 77.5359,
+          "phase_onnxruntime_import_at_ms": 244.4017,
+          "phase_pillow_import_at_ms": 460.2984,
+          "pillow_import_ms": 44.68399999313988,
+          "preprocess_ms": 2.7233000146225095,
+          "process_create_ms": 46.018,
+          "python_ready_ms": 626.3698999828193,
+          "readiness_wait_ms": 703.8693000000001,
+          "worker_cpu_ms": 31.25,
+          "worker_total_ms": 34.40379997482523,
+          "queue_ms": 1.699999988079071,
+          "readiness_ms": 752.4000000059605,
+          "acquisition_ms": 7.800000011920929,
+          "native_ms": 36.80000001192093,
+          "pipeline_ms": 798.8000000119209
+        },
+        "metrics": {
+          "cpu_ms": 562.5,
+          "exit_code": 259,
+          "peak_commit_bytes": 96776192,
+          "peak_working_set_bytes": 117809152,
+          "pid": 18492,
+          "sandbox": "windows-appcontainer-job-v1"
+        }
+      },
+      "error": null,
+      "worker_exited": true,
+      "post_pause_acquisitions": 0,
+      "post_pause_submissions": 0
+    },
+    {
+      "index": 1,
+      "elapsed_with_5s_grace_ms": 5995.879800000001,
+      "result": {
+        "status": "allow",
+        "model": "opennsfw-864bb37b-pre1",
+        "cold": true,
+        "timings": {
+          "bridge_worker_roundtrip_ms": 36.7802,
+          "checksum_ms": 22.188900009496137,
+          "decode_ms": 0.39519998244941235,
+          "decoder_init_ms": 89.45400000084192,
+          "import_ms": 439.3402999849058,
+          "inference_ms": 32.30950000579469,
+          "isolation_setup_ms": 2.5239,
+          "job_assign_resume_ms": 0.076,
+          "lock_wait_ms": 0.0418,
+          "model_load_ms": 74.26829999894835,
+          "numpy_import_ms": 153.2905999920331,
+          "ort_import_ms": 237.88390000117943,
+          "os_process_create_ms": 20.4429,
+          "phase_decoder_plugins_at_ms": 649.2407999999999,
+          "phase_model_checksum_at_ms": 552.7886,
+          "phase_model_load_at_ms": 574.9368000000001,
+          "phase_numpy_import_at_ms": 113.4579,
+          "phase_onnxruntime_import_at_ms": 266.71270000000004,
+          "phase_pillow_import_at_ms": 504.6492,
+          "pillow_import_ms": 48.16579999169335,
+          "preprocess_ms": 3.181600011885166,
+          "process_create_ms": 23.2557,
+          "python_ready_ms": 625.2518999972381,
+          "readiness_wait_ms": 738.7957,
+          "worker_cpu_ms": 31.25,
+          "worker_total_ms": 36.02259999024682,
+          "queue_ms": 0.5,
+          "readiness_ms": 898.2999999821186,
+          "acquisition_ms": 6.200000017881393,
+          "native_ms": 38.19999998807907,
+          "pipeline_ms": 943.3000000119209
+        },
+        "metrics": {
+          "cpu_ms": 687.5,
+          "exit_code": 259,
+          "peak_commit_bytes": 95416320,
+          "peak_working_set_bytes": 116871168,
+          "pid": 13940,
+          "sandbox": "windows-appcontainer-job-v1"
+        }
+      },
+      "error": null,
+      "worker_exited": true,
+      "post_pause_acquisitions": 0,
+      "post_pause_submissions": 0
+    }
+  ]
+}

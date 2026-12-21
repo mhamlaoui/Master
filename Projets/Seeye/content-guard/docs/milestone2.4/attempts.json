@@ -1,0 +1,53 @@
+{
+  "attempts": [
+    {
+      "tag": "bounded-mock-1791928436976",
+      "report": "bounded-mock-1791928436976.json",
+      "error": null,
+      "unresolved_failure": false,
+      "note": "14 behavioral checks passed; initial pixel oracle incorrectly included intentional private-page visibility. Two red frames retained and inspected. Test scope corrected."
+    },
+    {
+      "tag": "bounded-mock-1791928936256",
+      "report": "bounded-mock-1791928936256.json",
+      "error": null,
+      "unresolved_failure": false,
+      "note": "Completed."
+    },
+    {
+      "tag": "bounded-real-1791928704418",
+      "report": "bounded-real-1791928704418.json",
+      "error": "TimeoutError: page.waitForFunction: Timeout 45000ms exceeded.",
+      "unresolved_failure": true,
+      "note": "Real resume wait exceeded 45 seconds; no diagnostic state was saved by this early harness. Cause unresolved. A later run passed without deadline changes; not treated as exoneration."
+    },
+    {
+      "tag": "bounded-real-1791928875773",
+      "report": "bounded-real-1791928875773.json",
+      "error": null,
+      "unresolved_failure": false,
+      "note": "Completed."
+    },
+    {
+      "tag": "bounded-stale-1791929029875",
+      "report": "bounded-stale-1791929029875.json",
+      "error": null,
+      "unresolved_failure": false,
+      "note": "Completed."
+    },
+    {
+      "tag": "bounded-stale-1791929165892",
+      "report": "bounded-stale-1791929165892.json",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n36 !== 0\n",
+      "unresolved_failure": false,
+      "note": "Tolerant blue oracle counted 36 text/background pixels as image. Exact owned RGB reanalysis: 49152 fresh, 0 paused. Oracle corrected; original failed report retained."
+    },
+    {
+      "tag": "bounded-stale-1791929201041",
+      "report": "bounded-stale-1791929201041.json",
+      "error": null,
+      "unresolved_failure": false,
+      "note": "Completed."
+    }
+  ]
+}

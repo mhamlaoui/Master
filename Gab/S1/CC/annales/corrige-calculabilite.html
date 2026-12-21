@@ -1,0 +1,923 @@
+<title>Corrigé Calculabilité &amp; Complexité</title>
+<meta name="description" content="Corrigé détaillé des annales de Calculabilité et Complexité (M1 Limoges) : déc. 2023, déc. 2025, juin 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#16202C; --muted:#586575; --rule:#D8DEE6;
+  --accent:#2A5DB0; --accent-soft:#E6EEFB;
+  --ok:#1D7550; --ok-soft:#E4F4EC;
+  --trap:#B0521A; --trap-soft:#FBEDE3;
+  --recall:#6A4C9E; --recall-soft:#F0EAF9;
+  --code-bg:#EEF1F5; --hl:#2A5DB0; --edge:#A9B4C2;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Archivo", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#11151B; --surface:#181E27; --ink:#E4E9F0; --muted:#98A4B3; --rule:#2B3340;
+    --accent:#86ABEE; --accent-soft:#1D2A40;
+    --ok:#62C99C; --ok-soft:#15291F;
+    --trap:#EB9A63; --trap-soft:#2E1F15;
+    --recall:#B9A1E6; --recall-soft:#241C33;
+    --code-bg:#202733; --hl:#86ABEE; --edge:#4A5566;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#11151B; --surface:#181E27; --ink:#E4E9F0; --muted:#98A4B3; --rule:#2B3340;
+  --accent:#86ABEE; --accent-soft:#1D2A40;
+  --ok:#62C99C; --ok-soft:#15291F;
+  --trap:#EB9A63; --trap-soft:#2E1F15;
+  --recall:#B9A1E6; --recall-soft:#241C33;
+  --code-bg:#202733; --hl:#86ABEE; --edge:#4A5566;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.62;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1100px){.wrap{grid-template-columns:230px minmax(0,1fr)}}
+nav.toc{display:none}
+@media (min-width:1100px){
+  nav.toc{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:40px;font-family:var(--sans);font-size:13.5px}
+}
+nav.toc h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:700}
+nav.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:3px 8px;border-radius:5px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+nav.toc .sub a{color:var(--muted);padding-left:18px;font-size:12.5px}
+main{min-width:0;max-width:780px}
+header.top{padding-top:44px;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--sans);font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.08;margin:.3em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+.lede{color:var(--muted);font-size:18px;margin:0;max-width:62ch}
+h2{font-family:var(--sans);font-weight:800;font-size:clamp(24px,3.6vw,31px);line-height:1.15;margin:64px 0 6px;text-wrap:balance;letter-spacing:-.005em}
+h2 .when{display:block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+h3{font-family:var(--sans);font-weight:700;font-size:21px;margin:44px 0 10px;padding-top:10px;border-top:1px solid var(--rule);text-wrap:balance}
+h4{font-family:var(--sans);font-weight:700;font-size:16px;margin:26px 0 6px}
+p{margin:.6em 0}
+a{color:var(--accent)}
+ul,ol{padding-left:1.3em}
+li{margin:.25em 0}
+code,.m{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.08em .35em;border-radius:4px}
+.ov{text-decoration:overline}
+.q{margin:30px 0 12px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.q .n{font-family:var(--sans);font-weight:800;font-size:14px;color:var(--surface);background:var(--ink);border-radius:5px;padding:2px 8px;white-space:nowrap}
+.q .t{font-style:italic;color:var(--muted)}
+.box{border-radius:8px;padding:14px 18px;margin:14px 0}
+.box > .lab{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.box > :last-child{margin-bottom:0}
+.ans{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.ans > .lab{color:var(--ok)}
+.recall{background:var(--recall-soft);border:1px solid color-mix(in srgb,var(--recall) 30%,transparent)}
+.recall > .lab{color:var(--recall)}
+.trap{background:var(--trap-soft);border:1px solid color-mix(in srgb,var(--trap) 35%,transparent)}
+.trap > .lab{color:var(--trap)}
+.idea{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.idea > .lab{color:var(--accent)}
+.scroll{overflow-x:auto;margin:14px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:var(--surface)}
+th,td{border:1px solid var(--rule);padding:6px 10px;text-align:center;vertical-align:middle}
+th{font-family:var(--sans);font-size:13px;font-weight:700;background:var(--code-bg)}
+td.l,th.l{text-align:left}
+td.mono,.mono{font-family:var(--mono);font-size:13.5px}
+.tt td{font-family:var(--mono);font-size:14px}
+.tape{display:inline-flex;font-family:var(--mono);font-size:14px;border:1px solid var(--ink);border-radius:3px;overflow:hidden;vertical-align:middle}
+.tape span{display:inline-block;min-width:1.7em;text-align:center;padding:2px 0;border-right:1px solid var(--rule)}
+.tape span:last-child{border-right:0}
+.tape span.h{background:var(--accent);color:var(--surface);font-weight:600}
+.tape span.e{color:var(--muted)}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px}
+figcaption{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--sans);font-size:14px;fill:var(--ink)}
+svg .ed{stroke:var(--edge);stroke-width:1.3}
+svg .hl{stroke:var(--hl);stroke-width:2.6}
+svg .vx{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+svg .vk{fill:var(--accent-soft);stroke:var(--hl);stroke-width:2.4}
+.domino{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:14px;border:1.5px solid var(--ink);border-radius:4px;vertical-align:middle;margin:2px 3px;background:var(--surface)}
+.domino span{padding:1px 8px}
+.domino span:first-child{border-bottom:1.5px solid var(--ink)}
+.intro-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0}
+.intro-grid a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.intro-grid a:hover,.intro-grid a:focus-visible{border-color:var(--accent);outline:none}
+.intro-grid b{font-family:var(--sans);display:block;font-size:16px}
+.intro-grid small{color:var(--muted);font-family:var(--sans);font-size:13px}
+dl.gloss{display:grid;grid-template-columns:1fr;gap:4px 18px;margin:12px 0}
+@media (min-width:640px){dl.gloss{grid-template-columns:190px 1fr}}
+dl.gloss dt{font-family:var(--sans);font-weight:700;font-size:15px;padding-top:8px}
+dl.gloss dd{margin:0;padding-top:6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.mermaid{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px;overflow-x:auto;margin:14px 0}
+.center{text-align:center}
+.eq{display:block;text-align:center;margin:12px 0;font-size:1.05em}
+.small{font-size:15px;color:var(--muted)}
+footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px;font-family:var(--sans)}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#bases">0. Les bases à connaître</a></li>
+    <li><a href="#e23">Examen déc. 2023</a></li>
+    <li class="sub"><a href="#e23A">A. Machine de Turing (01)</a></li>
+    <li class="sub"><a href="#e23B">B. Cliques, Q3–Q10</a></li>
+    <li class="sub"><a href="#e23C">B. Réduction 3-SAT, Q11–Q20</a></li>
+    <li><a href="#e25">Examen déc. 2025</a></li>
+    <li class="sub"><a href="#e25A">A. Machine aⁿb²ⁿ</a></li>
+    <li class="sub"><a href="#e25B">B. Registres n(n+1)/2</a></li>
+    <li class="sub"><a href="#e25C">C. Classe RE</a></li>
+    <li class="sub"><a href="#e25D">D. Castor affairé B₂</a></li>
+    <li><a href="#e26">Examen juin 2026 (S2)</a></li>
+    <li class="sub"><a href="#e26A">A. Machine aⁿb²ⁿ</a></li>
+    <li class="sub"><a href="#e26B">B. Registres 2ⁿ</a></li>
+    <li class="sub"><a href="#e26C">C. Correspondance de Post</a></li>
+    <li><a href="#methode">Fiche méthode</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <div class="kicker">M1 Informatique &amp; Mathématiques · Limoges</div>
+  <h1>Calculabilité &amp; Complexité : annales corrigées pas à pas</h1>
+  <p class="lede">Corrigé détaillé des trois sujets (20 déc. 2023, 17 déc. 2025, session 2 du 10 juin 2026). On part de zéro : chaque exercice commence par les notions du cours dont il a besoin, puis chaque question donne <b>la réponse à écrire</b> et <b>le raisonnement qui y mène</b>. Les notations sont celles du poly de F. Arnault.</p>
+</header>
+
+<div class="intro-grid">
+  <a href="#bases"><b>Commencer par les bases</b><small>Machine de Turing, langages, décidable, RE, NP, réduction : 15 min de lecture</small></a>
+  <a href="#e23"><b>Déc. 2023</b><small>Turing, cliques, 3-SAT ≤ Clique (NP-complétude)</small></a>
+  <a href="#e25"><b>Déc. 2025</b><small>Turing, registres, classe RE, castor affairé</small></a>
+  <a href="#e26"><b>Juin 2026</b><small>Turing, registres, problème de Post</small></a>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="bases"><span class="when">Partie 0</span>Les bases à connaître avant de commencer</h2>
+
+<p>Tout le cours tourne autour de deux questions : <b>que peut-on calculer ?</b> (calculabilité) et <b>combien ça coûte ?</b> (complexité). Voici, dans l'ordre, les objets dont tu auras besoin. Lis cette partie une fois en entier : les corrections y renvoient.</p>
+
+<h4>Alphabet, mot, langage</h4>
+<dl class="gloss">
+  <dt>Alphabet A</dt><dd>Un ensemble <b>fini</b> de symboles. Ex : <code>{0,1}</code>, <code>{a,b}</code>.</dd>
+  <dt>Mot</dt><dd>Une suite finie de symboles de A. Ex : <code>0110</code>. Le mot vide (0 lettre) se note ε. <code>|w|</code> est la longueur de w.</dd>
+  <dt>A*</dt><dd>L'ensemble de <b>tous</b> les mots sur A (de toutes longueurs). Il est infini mais <b>dénombrable</b> (on peut numéroter les mots : d'abord ε, puis ceux de longueur 1, puis 2…).</dd>
+  <dt>Langage</dt><dd>Un sous-ensemble de A*, c'est-à-dire un ensemble de mots. Ex : « les mots qui ont autant de a que de b ». Reconnaître un langage = répondre OUI/NON à « w est-il dans L ? ».</dd>
+  <dt>Facteur</dt><dd>Un morceau consécutif d'un mot. Dans <code>0101</code>, le facteur <code>01</code> apparaît 2 fois (positions 1–2 et 3–4).</dd>
+</dl>
+
+<h4>La machine de Turing (MT)</h4>
+<p>C'est un modèle d'ordinateur ultra-simplifié. Imagine :</p>
+<ul>
+  <li>une <b>bande</b> infinie dans les deux sens, découpée en cases ; chaque case contient un symbole de A ou un <b>blanc</b> □ ;</li>
+  <li>une <b>tête de lecture</b> posée sur une case, qui lit et écrit, puis bouge d'une case à gauche (L), à droite (R) ou reste (N) ;</li>
+  <li>un nombre fini d'<b>états</b> <code>q0, q1, …</code> (la « mémoire interne », comme les étapes d'une recette) ;</li>
+  <li>un <b>programme</b> : un tableau qui dit, pour chaque couple (état actuel, symbole lu), quoi faire : <code>(nouvel état, symbole à écrire, déplacement)</code>.</li>
+</ul>
+<p>Au départ, le mot d'entrée est écrit sur la bande, la tête est sur sa première lettre (la plus à gauche), la machine est dans l'état initial <code>q0</code>. Elle applique le tableau encore et encore. Elle <b>s'arrête</b> quand il n'y a pas de transition prévue. Dans le cours, on utilise deux états d'arrêt : <code>qy</code> (yes : mot accepté) et <code>qn</code> (no : mot rejeté).</p>
+
+<div class="recall box"><span class="lab">Exemple du cours (1.1) : lire un tableau de transitions</span>
+<p>La case (ligne <code>q0</code>, colonne <code>1</code>) contient <code>(q1, 1, R)</code> : « si je suis dans l'état q0 et que je lis 1, alors j'écris 1 (je ne change rien), je vais à droite, et je passe dans l'état q1 ». C'est tout. Une MT, c'est juste ce tableau.</p>
+</div>
+
+<p><b>Trace d'exécution.</b> Pour vérifier une machine, on la fait tourner à la main sur un exemple en notant à chaque étape : l'état, la position de la tête, le contenu de la bande. Dans ce document, la case sous la tête est surlignée : <span class="tape"><span>a</span><span class="h">b</span><span>b</span></span>.</p>
+
+<h4>Décidable (R) et récursivement énumérable (RE)</h4>
+<dl class="gloss">
+  <dt>L est RE</dt><dd>(ou « semi-décidable », « reconnaissable ») il existe une MT qui, sur l'entrée w, <b>s'arrête dans qy si w ∈ L</b>. Si w ∉ L, elle peut répondre non… <b>ou tourner indéfiniment</b>. On a donc une réponse garantie seulement pour le OUI.</dd>
+  <dt>L est décidable (R)</dt><dd>il existe une MT qui <b>s'arrête toujours</b> : dans qy si w ∈ L, dans qn si w ∉ L. C'est un « vrai » algorithme.</dd>
+  <dt>Lien</dt><dd>Décidable ⇒ RE. L est décidable ⇔ L et son complémentaire sont tous deux RE.</dd>
+  <dt>Problème de l'arrêt</dt><dd>« La machine M s'arrête-t-elle sur l'entrée w ? » Il est <b>indécidable</b> (Turing 1936) : aucun programme ne peut répondre correctement pour toutes les machines. C'est LE résultat de base pour prouver que d'autres choses sont indécidables.</dd>
+</dl>
+
+<h4>Machines à registres</h4>
+<p>Autre modèle de calcul, dessiné comme un graphe. On a des <b>registres</b> (des cases mémoire qui contiennent un entier naturel ≥ 0, sans limite). Deux sortes de sommets :</p>
+<ul>
+  <li><b>R+</b> : ajoute 1 au registre R, puis suit son unique flèche de sortie ;</li>
+  <li><b>R−</b> : si R ≠ 0, retire 1 et suit la flèche normale ; si R = 0, ne touche à rien et suit la flèche marquée <b>0</b>.</li>
+</ul>
+<p>Plus un sommet <b>début</b> et un sommet <b>fin</b>. Avec seulement ça, on sait tout calculer (c'est aussi puissant qu'une MT). Convention : tous les registres autres que l'entrée valent 0 au départ.</p>
+
+<h4>Dénombrable</h4>
+<p>Un ensemble est <b>dénombrable</b> si on peut numéroter ses éléments 0, 1, 2, … (éventuellement fini). ℕ, ℤ, ℚ, A*, l'ensemble des programmes C, l'ensemble des MT : dénombrables. <b>Pas</b> dénombrables : ℝ, l'ensemble des parties de ℕ, l'ensemble de tous les langages sur A (argument diagonal de Cantor). Outils du cours : <i>une union de deux (ou d'une infinité dénombrable de) dénombrables est dénombrable</i> ; <i>s'il existe une surjection de ℕ (ou d'un ensemble dénombrable) sur D, alors D est dénombrable</i>.</p>
+
+<h4>Complexité : O(·), P, NP, réductions</h4>
+<dl class="gloss">
+  <dt>f = O(g)</dt><dd>« f ne grandit pas plus vite que g, à une constante près ». Ex : <code>3n² + 5n = O(n²)</code>.</dd>
+  <dt>Taille d'un entier</dt><dd>Écrire un entier ≤ n prend environ log₂(n) chiffres binaires : taille <b>O(ln n)</b>. C'est pour ça que le sujet 2023 parle de ln n.</dd>
+  <dt>Classe P</dt><dd>Problèmes OUI/NON qu'on résout en temps <b>polynomial</b> (n, n², n³…) en la taille de l'entrée.</dd>
+  <dt>Classe NP</dt><dd>Problèmes OUI/NON dont les réponses OUI ont un <b>témoin</b> (une « preuve ») de taille polynomiale qu'on peut <b>vérifier</b> en temps polynomial. Ex : pour « ce graphe a-t-il une k-clique ? », le témoin est la clique elle-même : la trouver est dur, la vérifier est facile.</dd>
+  <dt>Réduction L₁ ≤ₚ L₂</dt><dd>Une transformation f calculable en temps polynomial telle que <b>x ∈ L₁ ⇔ f(x) ∈ L₂</b>. Idée : « si je sais résoudre L₂, je sais résoudre L₁ ». Donc L₂ est au moins aussi dur que L₁.</dd>
+  <dt>NP-complet</dt><dd>Un problème de NP auquel tous les problèmes NP se réduisent : les plus durs de NP. SAT est NP-complet (théorème de Cook, prop. 2.11 du cours), 3-SAT aussi. Pour montrer qu'un problème X est NP-complet : (1) X ∈ NP, (2) un problème NP-complet connu se réduit à X.</dd>
+  <dt>SAT / 3-SAT</dt><dd>On a des variables booléennes x₁, x₂, … (vrai = 1, faux = 0). Un <b>littéral</b> est x ou sa négation <span class="ov">x</span>. Une <b>clause</b> est un « OU » de littéraux. Une instance est une liste de clauses à rendre vraies <b>toutes en même temps</b>. 3-SAT : chaque clause a exactement 3 littéraux.</dd>
+</dl>
+
+<!-- ============================================================ -->
+<h2 id="e23"><span class="when">Examen du 20 décembre 2023 · 2 h</span>Machine de Turing et cliques</h2>
+
+<h3 id="e23A">A. Machine de Turing : nombre pair de séquences 01</h3>
+<p>A = {0,1}. 𝓛 = les mots qui contiennent un nombre <b>pair</b> de facteurs <code>01</code> (0 compte comme pair).</p>
+
+<div class="idea box"><span class="lab">Comprendre le langage avec des exemples</span>
+<div class="scroll"><table>
+<tr><th>mot</th><th>occurrences de 01</th><th>nombre</th><th>dans 𝓛 ?</th></tr>
+<tr><td class="mono">ε (vide)</td><td>—</td><td>0</td><td>oui</td></tr>
+<tr><td class="mono">1100</td><td>—</td><td>0</td><td>oui</td></tr>
+<tr><td class="mono">001</td><td class="mono">0<u>01</u></td><td>1</td><td>non</td></tr>
+<tr><td class="mono">0101</td><td class="mono"><u>01</u><u>01</u></td><td>2</td><td>oui</td></tr>
+<tr><td class="mono">01101</td><td class="mono"><u>01</u>1<u>01</u></td><td>2</td><td>oui</td></tr>
+<tr><td class="mono">010101</td><td class="mono"><u>01</u><u>01</u><u>01</u></td><td>3</td><td>non</td></tr>
+</table></div>
+</div>
+
+<div class="q"><span class="n">Q1</span><span class="t">Écrire une machine de Turing qui accepte w ∈ A* si et seulement si w ∈ 𝓛.</span></div>
+
+<p><b>Idée.</b> On lit le mot une seule fois de gauche à droite (toujours déplacement R, on ne modifie rien). Pour savoir s'il y a un nombre pair de <code>01</code>, il suffit de retenir deux informations pendant la lecture :</p>
+<ol>
+  <li>la <b>parité</b> du nombre de <code>01</code> vus jusqu'ici (pair ou impair) ;</li>
+  <li>si le <b>dernier symbole lu était un 0</b> (car alors, si on lit un 1, on vient de voir un <code>01</code>).</li>
+</ol>
+<p>2 × 2 = 4 combinaisons, donc 4 états de travail :</p>
+<div class="scroll"><table>
+<tr><th>état</th><th class="l">signification</th></tr>
+<tr><td class="mono">q0</td><td class="l">nombre de 01 <b>pair</b>, dernier symbole ≠ 0 (ou rien lu encore)</td></tr>
+<tr><td class="mono">q1</td><td class="l">nombre de 01 <b>pair</b>, dernier symbole = 0</td></tr>
+<tr><td class="mono">q2</td><td class="l">nombre de 01 <b>impair</b>, dernier symbole ≠ 0</td></tr>
+<tr><td class="mono">q3</td><td class="l">nombre de 01 <b>impair</b>, dernier symbole = 0</td></tr>
+</table></div>
+
+<p><b>Règles.</b> Lire un <code>0</code> : la parité ne change pas, on retient « dernier = 0 ». Lire un <code>1</code> : si le dernier était 0, on vient de compléter un <code>01</code> → la parité s'inverse ; sinon rien ne change. Lire un blanc □ : le mot est fini → on accepte si la parité est paire.</p>
+
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>A = {0,1}, Q = {q0, q1, q2, q3, qy, qn}, état initial q0, tête sur la première lettre. Fonction de transition :</p>
+<div class="scroll"><table class="tt">
+<tr><th></th><th>0</th><th>1</th><th>□</th></tr>
+<tr><th>q0</th><td>(q1, 0, R)</td><td>(q0, 1, R)</td><td>(qy, □, N)</td></tr>
+<tr><th>q1</th><td>(q1, 0, R)</td><td>(q2, 1, R)</td><td>(qy, □, N)</td></tr>
+<tr><th>q2</th><td>(q3, 0, R)</td><td>(q2, 1, R)</td><td>(qn, □, N)</td></tr>
+<tr><th>q3</th><td>(q3, 0, R)</td><td>(q0, 1, R)</td><td>(qn, □, N)</td></tr>
+</table></div>
+<p>qy et qn n'ont aucune transition (la machine s'arrête). La machine accepte w ssi elle s'arrête dans qy, c'est-à-dire ssi elle termine la lecture dans q0 ou q1 (parité paire).</p>
+</div>
+
+<pre class="mermaid">
+flowchart LR
+  S(( )) --> q0
+  q0 -- "1" --> q0
+  q0 -- "0" --> q1
+  q1 -- "0" --> q1
+  q1 -- "1 : un 01 de plus" --> q2
+  q2 -- "1" --> q2
+  q2 -- "0" --> q3
+  q3 -- "0" --> q3
+  q3 -- "1 : un 01 de plus" --> q0
+  q0 -- "□" --> qy([qy accepte])
+  q1 -- "□" --> qy
+  q2 -- "□" --> qn([qn rejette])
+  q3 -- "□" --> qn
+</pre>
+
+<p><b>Vérification sur <code>0101</code></b> (2 occurrences, doit être accepté) :</p>
+<div class="scroll"><table>
+<tr><th>étape</th><th>état</th><th>bande</th><th>action</th></tr>
+<tr><td>0</td><td class="mono">q0</td><td><span class="tape"><span class="h">0</span><span>1</span><span>0</span><span>1</span><span class="e">□</span></span></td><td class="l">lit 0 → q1, R</td></tr>
+<tr><td>1</td><td class="mono">q1</td><td><span class="tape"><span>0</span><span class="h">1</span><span>0</span><span>1</span><span class="e">□</span></span></td><td class="l">lit 1 → q2 (1er « 01 », impair), R</td></tr>
+<tr><td>2</td><td class="mono">q2</td><td><span class="tape"><span>0</span><span>1</span><span class="h">0</span><span>1</span><span class="e">□</span></span></td><td class="l">lit 0 → q3, R</td></tr>
+<tr><td>3</td><td class="mono">q3</td><td><span class="tape"><span>0</span><span>1</span><span>0</span><span class="h">1</span><span class="e">□</span></span></td><td class="l">lit 1 → q0 (2e « 01 », pair), R</td></tr>
+<tr><td>4</td><td class="mono">q0</td><td><span class="tape"><span>0</span><span>1</span><span>0</span><span>1</span><span class="h">□</span></span></td><td class="l">lit □ → <b>qy : accepté</b></td></tr>
+</table></div>
+<p>Sur <code>001</code> : q0 →(0) q1 →(0) q1 →(1) q2 →(□) <b>qn</b> : rejeté. Correct, il n'y a qu'un <code>01</code>. Sur le mot vide, la tête lit directement □ en q0 → qy : correct (0 est pair).</p>
+
+<div class="trap box"><span class="lab">Pièges</span>
+<ul>
+<li>Ne pas oublier la colonne □ : c'est elle qui décide de l'acceptation.</li>
+<li>Ne pas oublier le mot vide.</li>
+<li>Compter les <code>01</code>, pas les <code>0</code> ni les <code>1</code>. Dans <code>0011</code> il n'y a qu'un seul <code>01</code> (au milieu).</li>
+</ul></div>
+
+<div class="q"><span class="n">Q2</span><span class="t">Le langage 𝓛 est-il décidable ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Oui.</b> La machine de Q1 se déplace vers la droite à chaque transition. Sur un mot w de longueur |w|, elle lit les |w| lettres puis rencontre le blanc qui suit, et s'arrête alors dans qy ou dans qn. Elle <b>s'arrête donc toujours</b>, après exactement |w| + 1 transitions, dans qy si w ∈ 𝓛 et dans qn sinon. C'est exactement la définition d'un langage décidable : 𝓛 ∈ R.</p>
+</div>
+<p class="small">Remarque culture : cette machine ne fait que lire vers la droite sans écrire, c'est en fait un automate fini, donc 𝓛 est même un langage rationnel. Décidable ⇐ rationnel.</p>
+
+<!-- ============ CLIQUES ============ -->
+<h3 id="e23B">B. Cliques (Q3 à Q10)</h3>
+
+<div class="recall box"><span class="lab">Vocabulaire des graphes</span>
+<p>Un graphe G = (V, E) : V = ensemble de <b>sommets</b> (des points numérotés 1…n), E = ensemble d'<b>arêtes</b> (des traits entre deux sommets). Le <b>degré</b> d'un sommet = son nombre de voisins. Une <b>k-clique</b> est un groupe de k sommets <b>tous reliés deux à deux</b>. Une k-clique contient k(k−1)/2 arêtes. Le problème (𝒦) : « G a-t-il une k-clique ? ».</p>
+</div>
+
+<div class="q"><span class="n">Q3</span><span class="t">Pour le graphe dessiné, y a-t-il des 4-cliques, des 5-cliques (combien ?), des 6-cliques ?</span></div>
+
+<p><b>Étape 1 : lire les arêtes sur le dessin.</b> On voit le contour de l'heptagone : 1–2, 2–3, 3–4, 4–5, 5–6, 6–7, 7–1. Et les diagonales : 7–3, 7–4, 7–5, 6–3, 6–4, 5–3. Soit 13 arêtes.</p>
+<p class="small">(Vérifie sur ta copie : si ton dessin comporte une arête différente, la méthode ci-dessous reste la même.)</p>
+
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 320 290" width="320" height="290" role="img" aria-label="Graphe à 7 sommets ; la 5-clique 3,4,5,6,7 est surlignée">
+<line class="ed" x1="160.0" y1="35.0" x2="249.9" y2="78.3"/>
+<line class="ed" x1="249.9" y1="78.3" x2="272.1" y2="175.6"/>
+<line class="ed" x1="70.1" y1="78.3" x2="160.0" y2="35.0"/>
+<line class="hl" x1="272.1" y1="175.6" x2="209.9" y2="253.6"/>
+<line class="hl" x1="209.9" y1="253.6" x2="110.1" y2="253.6"/>
+<line class="hl" x1="110.1" y1="253.6" x2="47.9" y2="175.6"/>
+<line class="hl" x1="47.9" y1="175.6" x2="70.1" y2="78.3"/>
+<line class="hl" x1="272.1" y1="175.6" x2="110.1" y2="253.6"/>
+<line class="hl" x1="272.1" y1="175.6" x2="47.9" y2="175.6"/>
+<line class="hl" x1="272.1" y1="175.6" x2="70.1" y2="78.3"/>
+<line class="hl" x1="209.9" y1="253.6" x2="47.9" y2="175.6"/>
+<line class="hl" x1="209.9" y1="253.6" x2="70.1" y2="78.3"/>
+<line class="hl" x1="110.1" y1="253.6" x2="70.1" y2="78.3"/>
+<circle class="vx" cx="160.0" cy="35.0" r="15"/><text x="160.0" y="40.0" text-anchor="middle">1</text>
+<circle class="vx" cx="249.9" cy="78.3" r="15"/><text x="249.9" y="83.3" text-anchor="middle">2</text>
+<circle class="vk" cx="272.1" cy="175.6" r="15"/><text x="272.1" y="180.6" text-anchor="middle">3</text>
+<circle class="vk" cx="209.9" cy="253.6" r="15"/><text x="209.9" y="258.6" text-anchor="middle">4</text>
+<circle class="vk" cx="110.1" cy="253.6" r="15"/><text x="110.1" y="258.6" text-anchor="middle">5</text>
+<circle class="vk" cx="47.9" cy="175.6" r="15"/><text x="47.9" y="180.6" text-anchor="middle">6</text>
+<circle class="vk" cx="70.1" cy="78.3" r="15"/><text x="70.1" y="83.3" text-anchor="middle">7</text>
+</svg>
+</div>
+<figcaption>Le graphe de l'énoncé. En couleur : les 10 arêtes entre les sommets 3, 4, 5, 6, 7.</figcaption>
+</figure>
+
+<p><b>Étape 2 : calculer les degrés.</b></p>
+<div class="scroll"><table>
+<tr><th>sommet</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><th>voisins</th><td>2, 7</td><td>1, 3</td><td>2, 4, 5, 6, 7</td><td>3, 5, 6, 7</td><td>3, 4, 6, 7</td><td>3, 4, 5, 7</td><td>1, 3, 4, 5, 6</td></tr>
+<tr><th>degré</th><td>2</td><td>2</td><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td></tr>
+</table></div>
+
+<p><b>Étape 3 : l'argument clé.</b> Dans une k-clique, chaque sommet est relié aux k−1 autres, donc <b>il a un degré ≥ k−1</b>. Les sommets 1 et 2 ont degré 2 : ils ne peuvent appartenir à aucune clique de taille ≥ 4. Les 4-cliques et 5-cliques sont donc à chercher parmi {3, 4, 5, 6, 7}.</p>
+<p><b>Étape 4 : tester {3, 4, 5, 6, 7}.</b> Il faut les C(5,2) = 10 paires : 3–4 ✓, 3–5 ✓, 3–6 ✓, 3–7 ✓, 4–5 ✓, 4–6 ✓, 4–7 ✓, 5–6 ✓, 5–7 ✓, 6–7 ✓. Toutes présentes : c'est une <b>5-clique</b>.</p>
+
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<ul>
+<li><b>5-cliques : une seule</b>, {3, 4, 5, 6, 7} (les 10 paires sont des arêtes). Il n'y en a pas d'autre : une 5-clique ne peut pas contenir 1 ou 2 (degré 2 &lt; 4), et {3,…,7} est le seul ensemble de 5 sommets restant.</li>
+<li><b>4-cliques : oui, 5 exactement</b>. Tout sous-ensemble de 4 sommets d'une clique est une clique, d'où les C(5,4) = 5 cliques {3,4,5,6}, {3,4,5,7}, {3,4,6,7}, {3,5,6,7}, {4,5,6,7} ; et il n'y en a pas d'autre car 1 et 2 (degré 2 &lt; 3) sont exclus.</li>
+<li><b>6-cliques : aucune</b>. Il faudrait 6 sommets de degré ≥ 5 ; seuls 3 et 7 ont degré 5.</li>
+</ul>
+</div>
+
+<h4>Représenter un graphe en mémoire (Q4 à Q7)</h4>
+<p>Rappel de l'énoncé : un entier ≤ n s'écrit sur O(ln n) bits (en binaire, n a ⌊log₂ n⌋ + 1 chiffres). Toutes les réponses sont « nombre d'entiers à écrire × taille d'un entier ».</p>
+
+<div class="q"><span class="n">Q4</span><span class="t">Taille pour représenter la liste des sommets V d'un graphe à n sommets ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>V est une liste de n numéros, chacun ≤ n, donc de taille O(ln n). Total : <b>O(n ln n)</b>.</p></div>
+
+<div class="q"><span class="n">Q5</span><span class="t">Taille nécessaire (au maximum) pour représenter la liste des arêtes E ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Au plus, toutes les paires de sommets sont des arêtes : |E| ≤ n(n−1)/2 = O(n²). Chaque arête est un couple de deux numéros ≤ n : taille 2·O(ln n) = O(ln n). Total : <b>O(n² ln n)</b>.</p></div>
+
+<div class="q"><span class="n">Q6</span><span class="t">Taille nécessaire pour représenter un graphe à n sommets ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Sommets + arêtes : O(n ln n) + O(n² ln n) = <b>O(n² ln n)</b> (le terme le plus gros l'emporte).</p></div>
+
+<div class="q"><span class="n">Q7</span><span class="t">Taille pour représenter un sous-ensemble de k sommets de V ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>k numéros ≤ n : <b>O(k ln n)</b>. Comme k ≤ n, c'est aussi O(n ln n) : c'est polynomial (et même plus petit) par rapport à la taille du graphe.</p></div>
+
+<div class="q"><span class="n">Q8</span><span class="t">Pour K sous-ensemble de V, donner un algorithme décidant si K est une clique.</span></div>
+<p><b>Idée.</b> On applique la définition : on teste chaque paire de sommets de K, et on cherche si elle figure dans la liste des arêtes.</p>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<pre style="font-family:var(--mono);font-size:14px;white-space:pre-wrap;margin:6px 0">EstClique(K = [v1, …, vk], E) :
+  pour i de 1 à k :
+    pour j de i+1 à k :
+      trouvé ← faux
+      pour chaque arête (a, b) de E :
+        si (a = vi et b = vj) ou (a = vj et b = vi) :
+          trouvé ← vrai
+      si non trouvé : renvoyer NON     // une paire n'est pas reliée
+  renvoyer OUI                         // toutes les paires sont reliées</pre>
+<p>(Pour le problème 𝒦 on vérifie aussi que K contient bien k sommets distincts.)</p>
+</div>
+
+<div class="q"><span class="n">Q9</span><span class="t">Quel est le coût de cet algorithme (en O(·)) ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<ul>
+<li>Nombre de paires testées : k(k−1)/2 = O(k²).</li>
+<li>Pour chaque paire, on parcourt E : au plus n(n−1)/2 = O(n²) arêtes.</li>
+<li>Chaque comparaison de deux numéros ≤ n coûte O(ln n).</li>
+</ul>
+<p>Coût total : <b>O(k² · n² · ln n)</b>, et comme k ≤ n, c'est O(n⁴ ln n) : <b>polynomial</b> en la taille du graphe.</p>
+</div>
+
+<div class="q"><span class="n">Q10</span><span class="t">Le problème 𝒦 est-il de classe NP ?</span></div>
+<div class="recall box"><span class="lab">Rappel : comment prouver « X ∈ NP »</span>
+<p>Il faut exhiber un <b>témoin</b> (certificat) : (1) si la réponse est OUI, il existe un témoin de taille polynomiale ; (2) on peut vérifier le témoin en temps polynomial ; (3) si la réponse est NON, aucun témoin n'est accepté par le vérificateur.</p></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Oui.</b> Témoin : l'ensemble K lui-même.</p>
+<ul>
+<li>Si G a une k-clique K, ce témoin a une taille O(k ln n) (Q7), polynomiale en la taille de l'entrée.</li>
+<li>On le vérifie avec l'algorithme de Q8, en temps O(k² n² ln n) (Q9), polynomial.</li>
+<li>Si G n'a pas de k-clique, aucun sous-ensemble K ne passe la vérification.</li>
+</ul>
+<p>Donc 𝒦 ∈ NP.</p>
+</div>
+<div class="trap box"><span class="lab">Piège fréquent</span>
+<p>NP ne veut <b>pas</b> dire « non polynomial ». Ça veut dire « <b>N</b>on-déterministe <b>P</b>olynomial » : on peut <b>vérifier</b> une solution en temps polynomial. Trouver une solution peut être très lent (tester les C(n,k) sous-ensembles), ça ne change rien à l'appartenance à NP.</p></div>
+
+<!-- ============ REDUCTION ============ -->
+<h3 id="e23C">B (suite). Réduction de 3-SAT à 𝒦 (Q11 à Q20)</h3>
+
+<p><b>Le but de toute cette partie</b> : montrer que 𝒦 est NP-complet, en transformant n'importe quelle instance S de 3-SAT en un graphe G<sub>S</sub> tel que</p>
+<p class="eq"><b>S est satisfaisable ⇔ G<sub>S</sub> a une k-clique</b> (k = nombre de clauses).</p>
+<p>La construction : un sommet par littéral de chaque clause (3k sommets), et on relie deux sommets sauf s'ils sont (a) dans la même clause, ou (b) contradictoires (x et <span class="ov">x</span>). <b>Intuition</b> : une arête veut dire « ces deux littéraux peuvent être vrais en même temps ». Une k-clique = un choix d'un littéral vrai par clause, sans contradiction = une affectation qui satisfait tout.</p>
+
+<p>L'exemple de l'énoncé : C₁ = x₁ ∨ x₂ ∨ <span class="ov">x</span>₃, C₂ = <span class="ov">x</span>₁ ∨ <span class="ov">x</span>₂ ∨ <span class="ov">x</span>₃, C₃ = <span class="ov">x</span>₁ ∨ x₂ ∨ x₃. Dans la figure, C₁ est la colonne de gauche, C₂ la ligne du haut et C₃ la colonne de droite.</p>
+
+<figure>
+<div class="scroll">
+<svg viewBox="40 0 540 320" width="540" height="320" role="img" aria-label="Graphe G_S de l'exemple avec 9 sommets et 21 arêtes ; une 3-clique est surlignée">
+<line class="ed" x1="90" y1="120" x2="420" y2="40"/>
+<line class="ed" x1="90" y1="120" x2="530" y2="200"/>
+<line class="ed" x1="90" y1="200" x2="200" y2="40"/>
+<line class="ed" x1="90" y1="200" x2="420" y2="40"/>
+<line class="ed" x1="90" y1="200" x2="530" y2="120"/>
+<line class="ed" x1="90" y1="200" x2="530" y2="200"/>
+<line class="ed" x1="90" y1="200" x2="530" y2="280"/>
+<line class="ed" x1="90" y1="280" x2="200" y2="40"/>
+<line class="ed" x1="90" y1="280" x2="310" y2="40"/>
+<line class="ed" x1="90" y1="280" x2="420" y2="40"/>
+<line class="ed" x1="90" y1="280" x2="530" y2="120"/>
+<line class="ed" x1="90" y1="280" x2="530" y2="200"/>
+<line class="ed" x1="200" y1="40" x2="530" y2="120"/>
+<line class="ed" x1="200" y1="40" x2="530" y2="200"/>
+<line class="ed" x1="200" y1="40" x2="530" y2="280"/>
+<line class="ed" x1="310" y1="40" x2="530" y2="120"/>
+<line class="ed" x1="420" y1="40" x2="530" y2="120"/>
+<line class="ed" x1="420" y1="40" x2="530" y2="200"/>
+<line class="hl" x1="90" y1="120" x2="310" y2="40"/>
+<line class="hl" x1="90" y1="120" x2="530" y2="280"/>
+<line class="hl" x1="310" y1="40" x2="530" y2="280"/>
+<circle class="vk" cx="90" cy="120" r="19"/><text x="90" y="125" text-anchor="middle">x₁</text>
+<circle class="vx" cx="90" cy="200" r="19"/><text x="90" y="205" text-anchor="middle">x₂</text>
+<circle class="vx" cx="90" cy="280" r="19"/><text x="90" y="285" text-anchor="middle">x̄₃</text>
+<circle class="vx" cx="200" cy="40" r="19"/><text x="200" y="45" text-anchor="middle">x̄₁</text>
+<circle class="vk" cx="310" cy="40" r="19"/><text x="310" y="45" text-anchor="middle">x̄₂</text>
+<circle class="vx" cx="420" cy="40" r="19"/><text x="420" y="45" text-anchor="middle">x̄₃</text>
+<circle class="vx" cx="530" cy="120" r="19"/><text x="530" y="125" text-anchor="middle">x̄₁</text>
+<circle class="vx" cx="530" cy="200" r="19"/><text x="530" y="205" text-anchor="middle">x₂</text>
+<circle class="vk" cx="530" cy="280" r="19"/><text x="530" y="285" text-anchor="middle">x₃</text>
+<text x="60" y="206" text-anchor="middle" style="font-size:12px;fill:var(--muted)">C₁</text>
+<text x="310" y="14" text-anchor="middle" style="font-size:12px;fill:var(--muted)">C₂</text>
+<text x="565" y="206" text-anchor="middle" style="font-size:12px;fill:var(--muted)">C₃</text>
+</svg>
+</div>
+<figcaption>G<sub>S</sub> pour l'exemple (21 arêtes). En couleur : la 3-clique {x₁ de C₁, x̄₂ de C₂, x₃ de C₃}.</figcaption>
+</figure>
+
+<div class="q"><span class="n">Q11</span><span class="t">Les trois sommets marqués en rouge forment une 3-clique. Vérifier qu'on peut en déduire une affectation booléenne de x₁, x₂, x₃ qui satisfait S.</span></div>
+<div class="trap box"><span class="lab">Attention : couleurs</span>
+<p>La photo du sujet est en noir et blanc, je ne vois pas quels sommets étaient rouges ou verts. Je traite donc la <b>méthode</b> sur deux 3-cliques du graphe. Sur ta copie, applique exactement la même méthode aux sommets colorés.</p></div>
+<p><b>La méthode (à connaître par cœur) :</b> pour chaque sommet de la clique, on rend son littéral <b>vrai</b> : sommet x<sub>i</sub> → x<sub>i</sub> = 1 ; sommet <span class="ov">x</span><sub>i</sub> → x<sub>i</sub> = 0. Puis on vérifie clause par clause.</p>
+<div class="ans box"><span class="lab">Réponse modèle (clique surlignée ci-dessus)</span>
+<p>Clique {x₁ (C₁), <span class="ov">x</span>₂ (C₂), x₃ (C₃)}. Vérifions d'abord que c'est une clique : les trois sommets sont dans des clauses différentes, et aucune paire n'est de la forme (x, <span class="ov">x</span>) puisqu'ils portent sur trois variables différentes. Donc les 3 arêtes existent.</p>
+<p>Affectation déduite : x₁ = 1, x₂ = 0, x₃ = 1. Vérification :</p>
+<ul>
+<li>C₁ = x₁ ∨ x₂ ∨ <span class="ov">x</span>₃ = 1 ∨ 0 ∨ 0 = <b>1</b> ✓ (grâce à x₁)</li>
+<li>C₂ = <span class="ov">x</span>₁ ∨ <span class="ov">x</span>₂ ∨ <span class="ov">x</span>₃ = 0 ∨ 1 ∨ 0 = <b>1</b> ✓ (grâce à <span class="ov">x</span>₂)</li>
+<li>C₃ = <span class="ov">x</span>₁ ∨ x₂ ∨ x₃ = 0 ∨ 0 ∨ 1 = <b>1</b> ✓ (grâce à x₃)</li>
+</ul>
+<p>Les trois clauses sont vraies : S est satisfaite. Pourquoi ça marche : la clique prend un littéral dans <b>chaque</b> clause, et ces littéraux ne se contredisent pas (sinon il n'y aurait pas d'arête), donc on peut les rendre tous vrais en même temps.</p>
+</div>
+
+<div class="q"><span class="n">Q12</span><span class="t">Que peut-on dire de façon similaire avec la 3-clique formée des sommets verts ?</span></div>
+<div class="ans box"><span class="lab">Réponse modèle</span>
+<p>Même raisonnement : elle donne une (autre) affectation qui satisfait S. Exemple : la clique {x₂ (C₁), <span class="ov">x</span>₃ (C₂), x₂ (C₃)} donne x₂ = 1, x₃ = 0. La variable x₁ n'apparaît pas dans la clique : <b>on peut lui donner n'importe quelle valeur</b>. Vérification : C₁ vraie par x₂, C₂ vraie par <span class="ov">x</span>₃, C₃ vraie par x₂. Deux sommets de la clique peuvent porter le même littéral (ici x₂ deux fois) : ce n'est pas une contradiction, ils sont bien reliés.</p>
+<p>À retenir : <b>chaque</b> k-clique donne une affectation satisfaisante, et des cliques différentes peuvent donner des solutions différentes (une instance peut avoir plusieurs solutions).</p>
+</div>
+<details><summary style="cursor:pointer;font-family:var(--sans);font-size:14px;color:var(--accent)">Voir la liste complète des 12 cliques de taille 3 de l'exemple</summary>
+<div class="scroll"><table>
+<tr><th>C₁</th><th>C₂</th><th>C₃</th><th>affectation (x₁, x₂, x₃)</th></tr>
+<tr><td>x₁</td><td><span class="ov">x</span>₂</td><td>x₃</td><td>(1, 0, 1)</td></tr>
+<tr><td>x₁</td><td><span class="ov">x</span>₃</td><td>x₂</td><td>(1, 1, 0)</td></tr>
+<tr><td>x₂</td><td><span class="ov">x</span>₁</td><td><span class="ov">x</span>₁</td><td>(0, 1, ·)</td></tr>
+<tr><td>x₂</td><td><span class="ov">x</span>₁</td><td>x₂</td><td>(0, 1, ·)</td></tr>
+<tr><td>x₂</td><td><span class="ov">x</span>₁</td><td>x₃</td><td>(0, 1, 1)</td></tr>
+<tr><td>x₂</td><td><span class="ov">x</span>₃</td><td><span class="ov">x</span>₁</td><td>(0, 1, 0)</td></tr>
+<tr><td>x₂</td><td><span class="ov">x</span>₃</td><td>x₂</td><td>(·, 1, 0)</td></tr>
+<tr><td><span class="ov">x</span>₃</td><td><span class="ov">x</span>₁</td><td><span class="ov">x</span>₁</td><td>(0, ·, 0)</td></tr>
+<tr><td><span class="ov">x</span>₃</td><td><span class="ov">x</span>₁</td><td>x₂</td><td>(0, 1, 0)</td></tr>
+<tr><td><span class="ov">x</span>₃</td><td><span class="ov">x</span>₂</td><td><span class="ov">x</span>₁</td><td>(0, 0, 0)</td></tr>
+<tr><td><span class="ov">x</span>₃</td><td><span class="ov">x</span>₃</td><td><span class="ov">x</span>₁</td><td>(0, ·, 0)</td></tr>
+<tr><td><span class="ov">x</span>₃</td><td><span class="ov">x</span>₃</td><td>x₂</td><td>(·, 1, 0)</td></tr>
+</table></div>
+<p class="small">« · » = valeur libre (0 ou 1).</p>
+</details>
+
+<div class="q"><span class="n">Q13</span><span class="t">Montrer que toute k-clique de G<sub>S</sub> admet un sommet pour chaque clause de S.</span></div>
+<p><b>Idée : principe des tiroirs.</b> On a k clauses (k « tiroirs ») et k sommets à placer. Si chaque tiroir contient au plus un sommet, alors chaque tiroir en contient exactement un.</p>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Soit K une k-clique de G<sub>S</sub>. Par construction, deux sommets issus d'une même clause ne sont <b>jamais</b> reliés. Or dans une clique, tous les sommets sont reliés deux à deux : K contient donc <b>au plus un</b> sommet de chaque clause. K a k sommets, répartis dans k clauses avec au plus un par clause : s'il manquait une clause, on aurait au plus k−1 sommets, contradiction. Donc K contient <b>exactement un</b> sommet de chaque clause.</p>
+</div>
+
+<div class="q"><span class="n">Q14</span><span class="t">En déduire que si G<sub>S</sub> possède une k-clique alors S est satisfaisable.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Soit K une k-clique. Pour chaque sommet de K, on rend son littéral vrai : x<sub>i</sub> ↦ x<sub>i</sub> = 1, <span class="ov">x</span><sub>i</sub> ↦ x<sub>i</sub> = 0. Les variables qui n'apparaissent pas dans K reçoivent une valeur quelconque (par ex. 0).</p>
+<ul>
+<li><b>C'est bien défini</b> (pas de contradiction) : K ne peut pas contenir à la fois un sommet x<sub>i</sub> et un sommet <span class="ov">x</span><sub>i</sub>, car ces deux sommets ne sont pas reliés, alors que dans une clique tous le sont.</li>
+<li><b>Chaque clause est vraie</b> : d'après Q13, chaque clause C<sub>i</sub> possède un sommet dans K, dont le littéral a été rendu vrai. Une clause étant un « ou », elle est vraie.</li>
+</ul>
+<p>Donc S est satisfaisable.</p>
+</div>
+
+<div class="q"><span class="n">Q15</span><span class="t">Réciproquement, pour une affectation qui satisfait S, montrer qu'on peut dessiner une k-clique dans G<sub>S</sub>.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Soit une affectation qui satisfait S. Chaque clause C<sub>i</sub> est vraie, donc contient au moins un littéral vrai : on en choisit un et on prend le sommet correspondant. On obtient k sommets (un par clause). Prenons-en deux, u et v :</p>
+<ul>
+<li>ils sont dans des clauses différentes ;</li>
+<li>ils ne sont pas de la forme (x<sub>j</sub>, <span class="ov">x</span><sub>j</sub>) : les deux littéraux sont vrais, et x<sub>j</sub> et <span class="ov">x</span><sub>j</sub> ne peuvent pas être vrais en même temps.</li>
+</ul>
+<p>Aucune des deux exceptions de la construction ne s'applique, donc u et v sont reliés. Les k sommets sont reliés deux à deux : c'est une k-clique.</p>
+</div>
+<p class="small">Bilan de Q14 + Q15 : <b>S satisfaisable ⇔ G<sub>S</sub> a une k-clique</b>. C'est la partie « x ∈ L₁ ⇔ f(x) ∈ L₂ » de la réduction. Il reste à montrer que f se calcule en temps polynomial (Q16 à Q19).</p>
+
+<div class="q"><span class="n">Q16</span><span class="t">Taille (en O(·) fonction de k) de la représentation d'un système S ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>S = k clauses. Chaque clause = 3 numéros de variables (chacun ≤ m ≤ 3k, donc de taille O(ln k)) + 3 bits. Taille d'une clause : O(ln k). Total : <b>O(k ln k)</b>.</p></div>
+
+<div class="q"><span class="n">Q17</span><span class="t">Montrer que la taille de G<sub>S</sub> est polynomiale en celle de S.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>G<sub>S</sub> a n = 3k sommets. D'après Q6, sa taille est O(n² ln n) = O(9k² ln(3k)) = <b>O(k² ln k)</b>. (On ajoute l'entier k, de taille O(ln k), négligeable.)</p>
+<p>Notons s = k ln k la taille de S (à constante près). Pour k ≥ 3 on a ln k ≥ 1, donc k² ln k ≤ k² (ln k)² = s². La taille de G<sub>S</sub> est O(s²) : <b>polynomiale (quadratique)</b> en la taille de S.</p></div>
+
+<div class="q"><span class="n">Q18</span><span class="t">Esquisser un algorithme pour construire G<sub>S</sub> à partir de S.</span></div>
+<p><b>Numérotation.</b> Le j-ème littéral (j = 1, 2, 3) de la clause i reçoit le numéro 3(i−1) + j. Ainsi les sommets 1, 2, 3 viennent de C₁, les sommets 4, 5, 6 de C₂, etc. Pour un sommet a : clause(a) = ⌈a/3⌉, var(a) = son numéro de variable, bit(a) = 0 si x, 1 si <span class="ov">x</span>.</p>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<pre style="font-family:var(--mono);font-size:14px;white-space:pre-wrap;margin:6px 0">Construire(S = [(v1,v2,v3),(b1,b2,b3)] pour chacune des k clauses) :
+  V ← [1, 2, …, 3k]
+  E ← liste vide
+  pour a de 1 à 3k :
+    pour b de a+1 à 3k :
+      si clause(a) = clause(b) : on passe          // même clause
+      sinon si var(a) = var(b) et bit(a) ≠ bit(b) : on passe   // x et x̄
+      sinon : ajouter (a, b) à E
+  renvoyer (G_S = (V, E), k)</pre>
+</div>
+
+<div class="q"><span class="n">Q19</span><span class="t">Son coût est-il polynomial ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Oui.</b> Il y a 3k(3k−1)/2 = O(k²) paires (a, b). Pour chacune, on fait quelques comparaisons d'entiers ≤ 3k (coût O(ln k)) et on écrit éventuellement une arête (O(ln k)). Écrire V coûte O(k ln k). Total : <b>O(k² ln k)</b>, polynomial en la taille O(k ln k) de S. (Sur une machine de Turing, les déplacements de la tête peuvent multiplier ce coût par un polynôme, mais il reste polynomial.)</p></div>
+
+<div class="q"><span class="n">Q20</span><span class="t">Que conclure pour le problème (𝒦) ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Q14 + Q15 : S satisfaisable ⇔ (G<sub>S</sub>, k) a une k-clique. Q17 à Q19 : S ↦ (G<sub>S</sub>, k) se calcule en temps polynomial. Donc <b>3-SAT ≤ₚ 𝒦</b>.</p>
+<p>Or 3-SAT est NP-complet, et 𝒦 ∈ NP (Q10). Donc <b>𝒦 est NP-complet</b>.</p>
+<p>Conséquence : on ne connaît aucun algorithme polynomial pour 𝒦, et en trouver un prouverait P = NP (car on résoudrait alors 3-SAT, et donc tout NP, en temps polynomial).</p>
+</div>
+<div class="trap box"><span class="lab">Piège : le sens de la réduction</span>
+<p>Pour montrer que 𝒦 est <b>difficile</b>, on réduit un problème <b>connu difficile</b> (3-SAT) <b>vers</b> 𝒦 : 3-SAT ≤ₚ 𝒦. Le sens inverse (𝒦 ≤ₚ 3-SAT) ne prouverait rien sur la difficulté de 𝒦.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="e25"><span class="when">Examen du 17 décembre 2025 · 2 h</span>Turing, registres, classe RE, castor affairé</h2>
+
+<h3 id="e25A">A. Machine de Turing pour L = { aⁿb²ⁿ | n ∈ ℕ }</h3>
+<p>Les mots de L : ε (n = 0), <code>abb</code> (n = 1), <code>aabbbb</code> (n = 2), <code>aaabbbbbb</code>… Un bloc de a, puis un bloc de b <b>deux fois plus long</b>. Ne sont <b>pas</b> dans L : <code>ab</code>, <code>abbb</code>, <code>bba</code>, <code>abab</code>…</p>
+
+<div class="q"><span class="n">Q1</span><span class="t">Écrire une machine de Turing (à une seule bande) qui reconnaît le langage L.</span></div>
+
+<p><b>Idée (« on épluche le mot »).</b> On efface un <code>a</code> au début et deux <code>b</code> à la fin, et on recommence. Si on arrive à tout effacer proprement, le mot était dans L.</p>
+<ol>
+<li>Tête sur la première lettre. Si c'est □ : il ne reste rien → <b>accepter</b>. Si c'est <code>b</code> : un b sans a devant → <b>rejeter</b>. Si c'est <code>a</code> : l'effacer (écrire □) et aller à droite.</li>
+<li>Aller tout au bout à droite (passer les a et les b), jusqu'au premier □, puis revenir d'une case : on est sur la dernière lettre.</li>
+<li>La dernière lettre doit être un <code>b</code> : l'effacer, reculer. L'avant-dernière aussi doit être un <code>b</code> : l'effacer. Sinon (un <code>a</code> ou plus rien) → <b>rejeter</b>.</li>
+<li>Revenir tout à gauche jusqu'au □, faire un pas à droite, et recommencer à l'étape 1.</li>
+</ol>
+
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>A = {a, b}, Q = {q0, q1, q2, q3, q4, qy, qn}, état initial q0, tête sur la lettre la plus à gauche.</p>
+<div class="scroll"><table class="tt">
+<tr><th></th><th>a</th><th>b</th><th>□</th><th class="l" style="font-family:var(--sans)">rôle</th></tr>
+<tr><th>q0</th><td>(q1, □, R)</td><td>(qn, b, N)</td><td>(qy, □, N)</td><td class="l" style="font-family:var(--serif)">efface le premier a</td></tr>
+<tr><th>q1</th><td>(q1, a, R)</td><td>(q1, b, R)</td><td>(q2, □, L)</td><td class="l" style="font-family:var(--serif)">va au bout à droite</td></tr>
+<tr><th>q2</th><td>(qn, a, N)</td><td>(q3, □, L)</td><td>(qn, □, N)</td><td class="l" style="font-family:var(--serif)">efface le dernier b</td></tr>
+<tr><th>q3</th><td>(qn, a, N)</td><td>(q4, □, L)</td><td>(qn, □, N)</td><td class="l" style="font-family:var(--serif)">efface l'avant-dernier b</td></tr>
+<tr><th>q4</th><td>(q4, a, L)</td><td>(q4, b, L)</td><td>(q0, □, R)</td><td class="l" style="font-family:var(--serif)">revient au début</td></tr>
+</table></div>
+<p>Le mot est accepté ssi la machine s'arrête dans qy.</p>
+</div>
+
+<pre class="mermaid">
+flowchart LR
+  S(( )) --> q0
+  q0 -- "a → □, R" --> q1
+  q0 -- "□" --> qy([qy])
+  q0 -- "b" --> qn([qn])
+  q1 -- "a, b : R" --> q1
+  q1 -- "□ : L" --> q2
+  q2 -- "b → □, L" --> q3
+  q2 -- "a ou □" --> qn
+  q3 -- "b → □, L" --> q4
+  q3 -- "a ou □" --> qn
+  q4 -- "a, b : L" --> q4
+  q4 -- "□ : R" --> q0
+</pre>
+
+<p><b>Trace sur <code>aabbbb</code></b> (n = 2, doit être accepté). Les moments clés :</p>
+<div class="scroll"><table>
+<tr><th>étape</th><th>état</th><th>bande (tête surlignée)</th><th class="l">ce qui se passe</th></tr>
+<tr><td>0</td><td class="mono">q0</td><td><span class="tape"><span class="e">□</span><span class="h">a</span><span>a</span><span>b</span><span>b</span><span>b</span><span>b</span><span class="e">□</span></span></td><td class="l">efface le 1er a</td></tr>
+<tr><td>1–6</td><td class="mono">q1</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span>a</span><span>b</span><span>b</span><span>b</span><span>b</span><span class="h">□</span></span></td><td class="l">court à droite jusqu'au □</td></tr>
+<tr><td>7</td><td class="mono">q2</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span>a</span><span>b</span><span>b</span><span>b</span><span class="h">b</span><span class="e">□</span></span></td><td class="l">efface le dernier b</td></tr>
+<tr><td>8</td><td class="mono">q3</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span>a</span><span>b</span><span>b</span><span class="h">b</span><span class="e">□</span><span class="e">□</span></span></td><td class="l">efface l'avant-dernier b</td></tr>
+<tr><td>9–12</td><td class="mono">q4</td><td><span class="tape"><span class="e">□</span><span class="h">□</span><span>a</span><span>b</span><span>b</span><span class="e">□</span><span class="e">□</span><span class="e">□</span></span></td><td class="l">revient à gauche jusqu'au □, puis R</td></tr>
+<tr><td>13</td><td class="mono">q0</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span class="h">a</span><span>b</span><span>b</span><span class="e">□</span><span class="e">□</span><span class="e">□</span></span></td><td class="l">il reste <code>abb</code> : on recommence</td></tr>
+<tr><td>14–19</td><td class="mono">…</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="e">□</span></span></td><td class="l">efface a, puis b, b</td></tr>
+<tr><td>20</td><td class="mono">q0</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="h">□</span><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="e">□</span></span></td><td class="l">lit □ → <b>qy : accepté</b> (21 transitions)</td></tr>
+</table></div>
+
+<p><b>Trace sur <code>abbb</code></b> (1 a, 3 b : doit être rejeté) : premier tour, on efface le a et les deux derniers b, il reste <code>b</code>. Retour en q0 sur ce <code>b</code> → <b>qn</b>. Correct.</p>
+<p><b>Sur <code>ab</code></b> : on efface a, on va au bout, q2 efface le b, recule sur la case vide (l'ancien a) : q3 lit □ → <b>qn</b>. Correct.</p>
+
+<div class="idea box"><span class="lab">Pourquoi c'est correct (preuve courte)</span>
+<p>Un tour de boucle accepte de continuer seulement si le mot restant s'écrit <b>a·w'·bb</b>, et il continue alors sur w'. La machine accepte donc w ssi w = ε, ou w = a·w'·bb avec w' accepté. Par récurrence sur n : les mots acceptés sont ε, a·ε·bb = abb, a·abb·bb = aabbbb, …, c'est-à-dire exactement les aⁿb²ⁿ. Coût : n tours d'environ 3n pas, soit O(n²) transitions.</p></div>
+
+<div class="q"><span class="n">Q2</span><span class="t">Le langage L est-il décidable ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Oui.</b> La machine de Q1 s'arrête sur toute entrée : chaque tour de boucle efface 3 symboles (ou s'arrête dans qn), et chaque tour ne fait qu'un aller-retour sur une partie finie de la bande. Sur un mot de longueur ℓ, il y a donc au plus ℓ/3 + 1 tours, chacun de longueur finie. La machine s'arrête toujours, dans qy si w ∈ L et dans qn sinon : L est décidable.</p></div>
+<div class="trap box"><span class="lab">Piège</span>
+<p>« Reconnaît » ne suffit pas pour conclure « décidable » : il faut dire explicitement que la machine <b>s'arrête sur toutes les entrées</b>, et justifier pourquoi. (L n'est pas rationnel, on ne peut pas le faire avec un automate fini, mais il reste décidable.)</p></div>
+
+<h3 id="e25B">B. Machine à registres calculant n(n+1)/2</h3>
+
+<div class="q"><span class="n">Q3</span><span class="t">Dessiner une machine à registres qui prend en entrée n et calcule n(n+1)/2 = 1 + 2 + … + n.</span></div>
+
+<p><b>Idée.</b> On calcule S = n + (n−1) + … + 2 + 1 en faisant décroître N. Registres : <b>N</b> (entrée n), <b>S</b> (résultat, 0 au départ), <b>T</b> (auxiliaire, 0 au départ).</p>
+<p>Difficulté : pour ajouter N à S, on doit vider N (on ne sait que décrémenter), donc on le « perd ». Astuce classique de <b>copie</b> : en vidant N, on incrémente <b>à la fois</b> S et T ; puis on vide T pour remettre sa valeur dans N.</p>
+<p>À chaque tour : on décrémente N (N passe de v à v−1) et on fait S+ (on ajoute 1), puis on ajoute la nouvelle valeur v−1 de N à S. Au total S reçoit 1 + (v−1) = <b>v</b>. Le tour suivant ajoutera v−1, etc.</p>
+
+<div class="ans box"><span class="lab">Réponse à dessiner</span>
+<pre class="mermaid">
+flowchart TD
+  D([début]) --> A["N −"]
+  A -- "0" --> F([fin : résultat dans S])
+  A --> B["S +"]
+  B --> C["N −"]
+  C --> E1["S +"]
+  E1 --> E2["T +"]
+  E2 --> C
+  C -- "0" --> G["T −"]
+  G --> H["N +"]
+  H --> G
+  G -- "0" --> A
+</pre>
+<p>Lecture : <b>boucle principale</b> (N− du haut) ; <b>boucle de copie</b> N → S et T (N− , S+, T+) ; <b>boucle de restauration</b> T → N (T−, N+). La sortie « 0 » de chaque R− quitte la boucle correspondante.</p>
+</div>
+
+<p><b>Trace pour n = 3</b> (attendu : 6).</p>
+<div class="scroll"><table>
+<tr><th class="l">moment</th><th>N</th><th>S</th><th>T</th></tr>
+<tr><td class="l">début</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td class="l">tour 1 : N− puis S+</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td class="l">copie (N vidé dans S et T)</td><td>0</td><td>3</td><td>2</td></tr>
+<tr><td class="l">restauration (T vidé dans N)</td><td>2</td><td>3</td><td>0</td></tr>
+<tr><td class="l">tour 2 : N−, S+, copie, restauration</td><td>1</td><td>5</td><td>0</td></tr>
+<tr><td class="l">tour 3 : N−, S+, copie (N = 0, rien), restauration</td><td>0</td><td>6</td><td>0</td></tr>
+<tr><td class="l">N− lit 0 → <b>fin</b></td><td>0</td><td><b>6</b></td><td>0</td></tr>
+</table></div>
+<p>6 = 3 × 4 / 2 ✓. Pour n = 0 : N− sort tout de suite par 0, S = 0 ✓.</p>
+
+<h3 id="e25C">C. Problèmes de classe RE</h3>
+<p>L₁ et L₂ sont RE : il existe des machines M₁, M₂ qui s'arrêtent dans qy exactement sur les mots de L₁ (resp. L₂) et qui, sur les autres mots, rejettent <b>ou ne s'arrêtent jamais</b>. Tout le piège de l'exercice est là.</p>
+
+<div class="q"><span class="n">Q4</span><span class="t">Montrer que L₁ ∩ L₂ est de classe RE.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>On construit une machine M qui, sur l'entrée w :</p>
+<ol>
+<li>recopie w (par exemple sur une 2e bande, pour garder l'entrée intacte) ;</li>
+<li>simule M₁ sur w. Si M₁ s'arrête dans qy, passe à l'étape 3 ; si M₁ rejette, M rejette ;</li>
+<li>simule M₂ sur la copie de w, et accepte si M₂ accepte.</li>
+</ol>
+<ul>
+<li>Si w ∈ L₁ ∩ L₂ : M₁ accepte (en temps fini), puis M₂ accepte → M accepte.</li>
+<li>Si w ∉ L₁ : M₁ rejette ou ne s'arrête pas → M n'accepte jamais.</li>
+<li>Si w ∈ L₁ mais w ∉ L₂ : M₂ rejette ou ne s'arrête pas → M n'accepte pas.</li>
+</ul>
+<p>Donc M accepte exactement L₁ ∩ L₂. Une machine à plusieurs bandes est simulable par une machine à une bande (théorème 0.17 du cours). <b>L₁ ∩ L₂ est RE.</b></p>
+</div>
+
+<div class="q"><span class="n">Q5</span><span class="t">En est-il de même pour L₁ ∪ L₂ ?</span></div>
+<div class="trap box"><span class="lab">Le piège de la question</span>
+<p>La méthode « d'abord M₁, puis M₂ » <b>ne marche pas</b> ici. Si w ∈ L₂ mais w ∉ L₁, M₁ peut tourner indéfiniment : on n'arrivera jamais à lancer M₂, et on ne saura jamais que w ∈ L₂.</p></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Oui</b>, mais on exécute les deux machines <b>en parallèle</b>, pas l'une après l'autre. La machine M, sur l'entrée w, copie w sur deux bandes puis alterne : <b>une transition de M₁, une transition de M₂, une de M₁, une de M₂…</b></p>
+<ul>
+<li>Dès que l'une des deux atteint qy, M accepte.</li>
+<li>Si l'une rejette, on continue avec l'autre seule. Si les deux rejettent, M rejette.</li>
+</ul>
+<p>Si w ∈ L₁ ∪ L₂, disons w ∈ L₁ : M₁ accepte après t transitions, donc M accepte après au plus 2t étapes, même si M₂ ne s'arrête jamais. Si w ∉ L₁ ∪ L₂, ni M₁ ni M₂ n'accepte, donc M n'accepte pas. Donc M reconnaît L₁ ∪ L₂ : <b>L₁ ∪ L₂ est RE.</b></p>
+<p class="small">Variante : une machine non déterministe qui « choisit » au départ de simuler M₁ ou M₂.</p>
+</div>
+
+<div class="q"><span class="n">Q6</span><span class="t">Montrer que l'ensemble des langages de classe RE est dénombrable.</span></div>
+<p><b>Idée.</b> Il y a « autant » de langages RE que de machines de Turing (chaque langage RE vient d'au moins une machine), et il n'y a qu'une infinité dénombrable de machines, car une machine est un texte fini.</p>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<ol>
+<li><b>Les MT sont dénombrables.</b> Une machine M est entièrement décrite par un mot fini ⟨M⟩ sur l'alphabet {0,1} (son tableau de transitions encodé, par ex. en ASCII). L'application M ↦ ⟨M⟩ est injective de l'ensemble des MT dans {0,1}*, qui est dénombrable. Donc l'ensemble des MT est dénombrable (prop. 0.1 (b)).</li>
+<li><b>Surjection.</b> L'application Φ : M ↦ L(M) (le langage reconnu par M) va de l'ensemble des MT vers l'ensemble des langages RE, et elle est <b>surjective</b> : par définition, tout langage RE est L(M) pour une certaine machine M.</li>
+<li>Une image surjective d'un ensemble dénombrable est dénombrable (prop. 0.1 (c) : on numérote les machines, et on associe à chaque langage RE le plus petit numéro d'une machine qui le reconnaît).</li>
+</ol>
+<p>Donc l'ensemble des langages RE est dénombrable. (Il est même infini : chaque singleton {w} est RE.)</p>
+</div>
+
+<div class="q"><span class="n">Q7</span><span class="t">L'ensemble des langages n'appartenant pas à la classe RE est-il dénombrable ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Non.</b> Par l'absurde, supposons-le dénombrable.</p>
+<ul>
+<li>L'ensemble de <b>tous</b> les langages sur A est 𝒫(A*), l'ensemble des parties de A*. Comme A* est infini dénombrable (en bijection avec ℕ), 𝒫(A*) est en bijection avec 𝒫(ℕ), qui <b>n'est pas dénombrable</b> (prop. 0.6, argument diagonal).</li>
+<li>Or tous les langages = (langages RE) ∪ (langages non RE). Ce serait une union de deux ensembles dénombrables (Q6 + hypothèse), donc un ensemble dénombrable (exercice 0.2). Contradiction.</li>
+</ul>
+<p>L'ensemble des langages non RE n'est donc pas dénombrable : « presque tous » les langages ne sont même pas semi-décidables.</p>
+</div>
+
+<h3 id="e25D">D. Machine B₂ (castor affairé)</h3>
+<div class="recall box"><span class="lab">Le cadre</span>
+<p>Alphabet {1} : la bande ne contient que des □ et des 1. On part de la bande <b>entièrement blanche</b>, état q0. La machine s'arrête en atteignant qf. T(M) = nombre de transitions avant l'arrêt (0 si elle ne s'arrête jamais). 𝓜<sub>n</sub> = les machines à n états non finaux. β(n) = le plus grand T(M) possible pour M ∈ 𝓜<sub>n</sub> : c'est la fonction du « <b>castor affairé</b> » (busy beaver), celle de la machine qui travaille le plus longtemps avant de s'arrêter.</p>
+<div class="scroll"><table class="tt">
+<tr><th></th><th>□</th><th>1</th></tr>
+<tr><th>q0</th><td>(q1, □, L)</td><td>(qf, 1, L)</td></tr>
+<tr><th>q1</th><td>(q0, 1, R)</td><td>(q1, 1, L)</td></tr>
+</table></div>
+</div>
+
+<div class="q"><span class="n">Q8</span><span class="t">Exécuter cette machine jusqu'à son arrêt. Quel est le contenu de la bande à la fin ? Quelle est la valeur de T(B₂) ?</span></div>
+<p>On numérote les cases : la tête part de la case 0. La bande ci-dessous montre les cases −3 à 1.</p>
+<div class="scroll"><table>
+<tr><th>transition</th><th>état avant</th><th>bande avant (cases −3…1)</th><th>lit</th><th class="l">action appliquée</th></tr>
+<tr><td>1</td><td class="mono">q0</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span class="e">□</span><span class="h">□</span><span class="e">□</span></span></td><td>□</td><td class="l">(q1, □, L) : écrit □, va à gauche</td></tr>
+<tr><td>2</td><td class="mono">q1</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span class="h">□</span><span class="e">□</span><span class="e">□</span></span></td><td>□</td><td class="l">(q0, 1, R) : écrit 1, va à droite</td></tr>
+<tr><td>3</td><td class="mono">q0</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span>1</span><span class="h">□</span><span class="e">□</span></span></td><td>□</td><td class="l">(q1, □, L)</td></tr>
+<tr><td>4</td><td class="mono">q1</td><td><span class="tape"><span class="e">□</span><span class="e">□</span><span class="h">1</span><span class="e">□</span><span class="e">□</span></span></td><td>1</td><td class="l">(q1, 1, L)</td></tr>
+<tr><td>5</td><td class="mono">q1</td><td><span class="tape"><span class="e">□</span><span class="h">□</span><span>1</span><span class="e">□</span><span class="e">□</span></span></td><td>□</td><td class="l">(q0, 1, R) : écrit 1</td></tr>
+<tr><td>6</td><td class="mono">q0</td><td><span class="tape"><span class="e">□</span><span>1</span><span class="h">1</span><span class="e">□</span><span class="e">□</span></span></td><td>1</td><td class="l">(qf, 1, L) : <b>arrêt</b></td></tr>
+<tr><td>fin</td><td class="mono">qf</td><td><span class="tape"><span class="e">□</span><span class="h">1</span><span>1</span><span class="e">□</span><span class="e">□</span></span></td><td colspan="2" class="l">—</td></tr>
+</table></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>À la fin, la bande contient <b>deux 1 consécutifs</b> (<code>11</code>, cases −2 et −1), tout le reste est blanc, et la tête est sur le 1 de gauche. La machine a effectué 6 transitions : <b>T(B₂) = 6</b>.</p></div>
+
+<div class="q"><span class="n">Q9</span><span class="t">Montrer que β(2) ≥ 6.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>B₂ a exactement 2 états non finaux (q0, q1) plus qf, donc B₂ ∈ 𝓜₂. β(2) est le maximum des T(M) pour M ∈ 𝓜₂, il est donc au moins T(B₂) = 6 : <b>β(2) ≥ T(B₂) = 6</b>.</p></div>
+
+<div class="q"><span class="n">Q10</span><span class="t">Soit M ∈ 𝓜<sub>n</sub>. On suppose β(n) connu. Montrer qu'on peut alors déterminer si M s'arrête.</span></div>
+<p><b>Idée.</b> β(n) est un « chronomètre universel » pour les machines à n états : toute machine de 𝓜<sub>n</sub> qui s'arrête le fait en au plus β(n) transitions. Si elle n'a pas fini au bout de ce temps, elle ne finira jamais.</p>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Algorithme :</b> simuler M (sur la bande blanche) pendant au plus β(n) transitions.</p>
+<ul>
+<li>Si M atteint qf pendant ces β(n) transitions : <b>M s'arrête</b>.</li>
+<li>Sinon : <b>M ne s'arrête jamais</b>. En effet, si M s'arrêtait, elle le ferait après T(M) transitions avec T(M) ≤ β(n) (car β(n) est le maximum des T sur 𝓜<sub>n</sub>, qui contient M). Elle aurait donc atteint qf pendant la simulation, contradiction.</li>
+</ul>
+<p>Cette simulation comporte au plus β(n) étapes, donc elle se termine toujours : on a une procédure qui <b>décide</b> si M s'arrête.</p>
+<p class="small">(β(n) est bien un nombre fini : 𝓜<sub>n</sub> est un ensemble fini, car il n'y a qu'un nombre fini de tableaux de transitions avec n états et 2 symboles. Le max existe donc.)</p>
+</div>
+
+<div class="q"><span class="n">Q11</span><span class="t">En déduire que la fonction β n'est pas calculable.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Par l'absurde : supposons qu'une machine calcule β. On construit alors l'algorithme suivant, qui prend en entrée une machine M quelconque :</p>
+<ol>
+<li>compter le nombre n d'états non finaux de M ;</li>
+<li>calculer β(n) (possible par hypothèse) ;</li>
+<li>simuler M pendant β(n) transitions et répondre comme en Q10.</li>
+</ol>
+<p>Cet algorithme s'arrête toujours et décide si une machine M quelconque s'arrête (partant d'une bande blanche). C'est le <b>problème de l'arrêt</b>, qui est <b>indécidable</b>. Contradiction : β n'est pas calculable.</p>
+</div>
+<div class="idea box"><span class="lab">Pour aller plus loin (si on te demande de justifier « arrêt sur bande blanche indécidable »)</span>
+<p>À partir d'une machine M et d'une entrée w, on fabrique une machine M<sub>w</sub> qui écrit d'abord w sur la bande blanche, puis exécute M. M<sub>w</sub> s'arrête sur la bande blanche ⇔ M s'arrête sur w. Si on savait décider l'arrêt sur bande blanche, on saurait décider l'arrêt général : impossible. Intuitivement, β croît plus vite que toute fonction calculable (β(2) = 6, β(3) = 21, β(4) = 107, β(5) = 47 176 870…).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="e26"><span class="when">Examen session 2 · 10 juin 2026 · 1 h 30</span>Turing, registres, correspondance de Post</h2>
+
+<h3 id="e26A">A. Machine de Turing pour { aⁿb²ⁿ | n ∈ ℕ }</h3>
+<div class="q"><span class="n">Q1</span><span class="t">Soit A = {a, b}. Écrire une machine de Turing sur l'alphabet A qui reconnaît le langage { aⁿb²ⁿ | n ∈ ℕ }.</span></div>
+<div class="ans box"><span class="lab">Réponse</span>
+<p>C'est <b>exactement</b> la question A.1 de décembre 2025 : reprendre la machine à 5 états, avec sa trace et sa justification : <a href="#e25A">voir la correction ici</a>.</p></div>
+<div class="idea box"><span class="lab">À retenir pour l'examen</span>
+<p>Cet exercice tombe à chaque session. Apprends la technique « effacer un symbole à gauche, deux à droite, et recommencer ». Elle s'adapte à aⁿbⁿ (un seul b à effacer), aⁿb³ⁿ (trois), a²ⁿbⁿ (deux a, un b), etc. Il suffit d'ajouter ou d'enlever des états « efface encore un b ».</p></div>
+
+<h3 id="e26B">B. Machine à registres calculant 2ⁿ</h3>
+<div class="q"><span class="n">Q2</span><span class="t">Dessiner une machine à registres qui prend en entrée un entier n et calcule 2ⁿ.</span></div>
+<p><b>Idée.</b> 2ⁿ = 1 × 2 × 2 × … × 2 (n fois). On met R à 1, puis on <b>double</b> R, n fois. Registres : <b>N</b> (entrée), <b>R</b> (résultat), <b>T</b> (auxiliaire).</p>
+<p><b>Comment doubler R avec seulement +1 et −1 ?</b> On vide R dans T en faisant <b>deux</b> T+ à chaque R− (T reçoit 2R), puis on vide T dans R.</p>
+<div class="ans box"><span class="lab">Réponse à dessiner</span>
+<pre class="mermaid">
+flowchart TD
+  D([début]) --> A["R +"]
+  A --> B["N −"]
+  B -- "0" --> F([fin : résultat dans R])
+  B --> C["R −"]
+  C --> E1["T +"]
+  E1 --> E2["T +"]
+  E2 --> C
+  C -- "0" --> G["T −"]
+  G --> H["R +"]
+  H --> G
+  G -- "0" --> B
+</pre>
+<p>R+ initial : R = 1 = 2⁰. <b>Boucle principale</b> (N−) : exécutée n fois. <b>Doublement</b> : (R−, T+, T+) met 2R dans T et vide R ; puis (T−, R+) remet la valeur dans R.</p>
+</div>
+<p><b>Trace pour n = 3</b> (attendu : 8).</p>
+<div class="scroll"><table>
+<tr><th class="l">moment</th><th>N</th><th>R</th><th>T</th></tr>
+<tr><td class="l">après R+</td><td>3</td><td>1</td><td>0</td></tr>
+<tr><td class="l">tour 1 : N−, R vidé dans T (×2)</td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td class="l">T vidé dans R</td><td>2</td><td>2</td><td>0</td></tr>
+<tr><td class="l">tour 2</td><td>1</td><td>4</td><td>0</td></tr>
+<tr><td class="l">tour 3</td><td>0</td><td>8</td><td>0</td></tr>
+<tr><td class="l">N− lit 0 → <b>fin</b></td><td>0</td><td><b>8</b></td><td>0</td></tr>
+</table></div>
+<p>n = 0 : R = 1 = 2⁰ ✓.</p>
+
+<h3 id="e26C">C. Problème de correspondance de Post (PCP)</h3>
+<div class="recall box"><span class="lab">Comprendre l'énoncé avec une image</span>
+<p>Un <b>domino</b> a un mot en haut (u) et un mot en bas (v). On aligne des dominos (on peut réutiliser un même domino autant de fois qu'on veut) et on lit tout le haut (U) et tout le bas (V). Question : peut-on choisir une suite qui utilise chaque domino au moins une fois et telle que <b>le haut = le bas</b> ?</p>
+<p>Exemple (1) : d₁ = <span class="domino"><span>1</span><span>111</span></span>, d₂ = <span class="domino"><span>10111</span><span>10</span></span>, d₃ = <span class="domino"><span>10</span><span>0</span></span>. Pour S = (1, 3, 2, 1) : U = 1·10·10111·1 = 110101111 et V = 111·0·10·111 = 111010111. Différents, donc S n'est pas une solution.</p></div>
+
+<div class="q"><span class="n">Q3</span><span class="t">Montrer que la réponse est oui dans le cas des dominos de l'exemple (1).</span></div>
+<p class="small">(L'énoncé dit « quatre dominos », mais l'exemple (1) n'en a que trois. Il s'agit sans doute d'une coquille, ou d'une allusion à la solution, qui utilise 4 dominos.)</p>
+
+<p><b>Comment chercher.</b> On construit la solution domino par domino, en surveillant le « <b>retard</b> » : le morceau que l'une des deux lignes a en plus. À chaque étape, la ligne la plus courte doit rester un <b>préfixe</b> de la plus longue, sinon c'est une impasse.</p>
+<ul>
+<li><b>Premier domino</b> : d₃ est impossible (haut commence par 1, bas par 0). d₁ ou d₂.</li>
+<li>Essayons d₂ : haut <code>10111</code>, bas <code>10</code>. Le bas est en retard de <code>111</code>.</li>
+<li>Il faut un domino dont le bas commence par des 1 : d₁ (bas <code>111</code>). Haut <code>101111</code>, bas <code>10111</code> : le haut a 1 lettre d'avance (<code>1</code>).</li>
+<li>Encore d₁ : haut <code>1011111</code>, bas <code>10111111</code> : le bas a maintenant 1 lettre d'avance (<code>1</code>)… le haut doit produire <code>1</code> puis quelque chose qui rattrape.</li>
+<li>d₃ : haut <code>1011111</code>+<code>10</code> = <code>101111110</code>, bas <code>10111111</code>+<code>0</code> = <code>101111110</code>. <b>Égalité !</b></li>
+</ul>
+
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>La séquence <b>S = (2, 1, 1, 3)</b> convient :</p>
+<p class="center"><span class="domino"><span>10111</span><span>10</span></span><span class="domino"><span>1</span><span>111</span></span><span class="domino"><span>1</span><span>111</span></span><span class="domino"><span>10</span><span>0</span></span></p>
+<div class="scroll"><table>
+<tr><th></th><th>d₂</th><th>d₁</th><th>d₁</th><th>d₃</th><th>résultat</th></tr>
+<tr><th>U</th><td class="mono">10111</td><td class="mono">1</td><td class="mono">1</td><td class="mono">10</td><td class="mono"><b>101111110</b></td></tr>
+<tr><th>V</th><td class="mono">10</td><td class="mono">111</td><td class="mono">111</td><td class="mono">0</td><td class="mono"><b>101111110</b></td></tr>
+</table></div>
+<p>U(S) = V(S) = 101111110, et S utilise chacun des trois dominos au moins une fois. La réponse au PCP est donc <b>oui</b>.</p>
+</div>
+
+<div class="q"><span class="n">Q4</span><span class="t">Alphabet {1,2,3}, dominos <span class="domino"><span>12</span><span>21</span></span> <span class="domino"><span>23</span><span>32</span></span> <span class="domino"><span>1</span><span>1</span></span>. Montrer que la réponse est non.</span></div>
+<p><b>Observation clé :</b> dans chaque domino, le haut et le bas ont <b>la même longueur</b> (2 et 2, 2 et 2, 1 et 1). Donc quand on aligne des dominos, le haut et le bas avancent exactement du même nombre de lettres : chaque domino occupe <b>les mêmes positions</b> en haut et en bas.</p>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>Soit S = (s₁, …, s<sub>k</sub>) une séquence qui utilise chaque domino au moins une fois. Puisque S doit utiliser d₁ ou d₂, soit j le plus petit indice tel que s<sub>j</sub> ∈ {1, 2}. Les dominos s₁, …, s<sub>j−1</sub> sont tous d₃ = <span class="domino"><span>1</span><span>1</span></span> : les j−1 premières lettres de U et de V sont toutes deux <code>1…1</code>, et le domino s<sub>j</sub> commence à la position j <b>à la fois</b> dans U et dans V (même longueur en haut et en bas).</p>
+<ul>
+<li>si s<sub>j</sub> = 1 : la lettre j de U est <code>1</code> (début de <code>12</code>) et celle de V est <code>2</code> (début de <code>21</code>) ;</li>
+<li>si s<sub>j</sub> = 2 : la lettre j de U est <code>2</code> et celle de V est <code>3</code>.</li>
+</ul>
+<p>Dans les deux cas U(S) ≠ V(S). Aucune séquence ne convient : la réponse est <b>non</b>.</p>
+</div>
+
+<div class="q"><span class="n">Q5</span><span class="t">Le problème PCP est-il de classe NP ? (Justifier.)</span></div>
+<div class="recall box"><span class="lab">Ce qu'il faut savoir</span>
+<p><b>Théorème (Post, 1946) : le PCP est indécidable.</b> Aucun algorithme ne répond correctement pour toutes les instances. (On le prouve en montrant qu'une instance de PCP peut « simuler » le calcul d'une machine de Turing : les dominos recopient les configurations successives. Savoir résoudre le PCP permettrait de résoudre le problème de l'arrêt.)</p></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Non.</b></p>
+<ol>
+<li><b>Tout problème de NP est décidable.</b> Si L ∈ NP, avec vérificateur M et témoins de taille ≤ p(|x|), alors pour décider si x ∈ L on essaie <b>tous</b> les témoins w de taille ≤ p(|x|) (il y en a un nombre fini) et on exécute M(x, w), qui s'arrête en temps q(|x|). On répond oui si l'un des essais réussit. Ça prend un temps exponentiel, mais ça <b>termine toujours</b>.</li>
+<li><b>Le PCP est indécidable</b> (théorème de Post).</li>
+</ol>
+<p>Si PCP était dans NP, il serait décidable : contradiction. Donc <b>PCP ∉ NP</b>.</p>
+</div>
+<div class="trap box"><span class="lab">Piège : « mais une solution se vérifie facilement ! »</span>
+<p>C'est vrai : si on te donne S, calculer U(S) et V(S) et les comparer est rapide. Mais pour être dans NP, il faut en plus que le témoin ait une taille <b>polynomiale</b> en la taille des dominos. Or la plus courte solution peut être gigantesque (il existe des instances de quelques dominos dont la plus courte solution compte des centaines d'éléments), et on ne peut pas borner sa longueur. Sans borne, pas de NP.</p>
+<p class="small">Détail : notre version impose d'utiliser chaque domino au moins une fois. Elle reste indécidable : si on savait la résoudre, on résoudrait le PCP classique en essayant chacun des 2ⁿ − 1 sous-ensembles non vides de dominos.</p></div>
+
+<p>On suppose maintenant que, dans chaque domino, |u<sub>i</sub>| = |v<sub>i</sub>| : c'est <b>SPCP</b>.</p>
+
+<div class="q"><span class="n">Q6</span><span class="t">Montrer que la réponse à SPCP est oui si et seulement si les deux mots de chaque domino sont identiques.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>(⇐)</b> Si u<sub>i</sub> = v<sub>i</sub> pour tout i, la séquence S = (1, 2, …, n) utilise chaque domino une fois et U(S) = u₁⋯u<sub>n</sub> = v₁⋯v<sub>n</sub> = V(S). Réponse oui.</p>
+<p><b>(⇒)</b> Soit S = (s₁, …, s<sub>k</sub>) une solution qui utilise tous les dominos. Pour tout j, on a |u<sub>s₁</sub>⋯u<sub>s<sub>j</sub></sub>| = |v<sub>s₁</sub>⋯v<sub>s<sub>j</sub></sub>|, puisque chaque domino a ses deux mots de même longueur. Donc le j-ème domino occupe <b>les mêmes positions</b> dans U(S) et dans V(S). Comme U(S) = V(S), les lettres à ces positions coïncident : u<sub>s<sub>j</sub></sub> = v<sub>s<sub>j</sub></sub> pour tout j. Enfin, chaque domino i apparaît dans S, donc u<sub>i</sub> = v<sub>i</sub> pour tout i.</p>
+</div>
+<p class="small">Q4 était un cas particulier de ce raisonnement : d₁ a 12 ≠ 21, donc la réponse est non.</p>
+
+<div class="q"><span class="n">Q7</span><span class="t">En déduire que le problème SPCP est décidable.</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p>D'après Q6, l'algorithme suivant répond correctement : pour i de 1 à n, comparer u<sub>i</sub> et v<sub>i</sub> lettre par lettre. Si tous sont égaux, répondre oui, sinon non. Il y a un nombre fini de dominos, chacun de longueur finie : l'algorithme <b>s'arrête toujours</b> avec la bonne réponse. SPCP est décidable.</p></div>
+
+<div class="q"><span class="n">Q8</span><span class="t">Le problème SPCP est-il de classe P ?</span></div>
+<div class="ans box"><span class="lab">Réponse à écrire</span>
+<p><b>Oui.</b> L'algorithme de Q7 fait au plus Σ|u<sub>i</sub>| comparaisons de lettres, un nombre <b>linéaire</b> en la taille N de l'entrée (la somme des longueurs de tous les mots). Sur une machine de Turing à une bande, les allers-retours de la tête donnent au pire O(N²) transitions. Dans tous les cas le temps est polynomial : SPCP ∈ P.</p></div>
+<div class="idea box"><span class="lab">La morale de l'exercice</span>
+<p>Un problème indécidable (PCP) peut avoir un cas particulier très facile (SPCP, linéaire). C'est la contrainte « même longueur » qui supprime tout décalage entre haut et bas, et avec lui toute la difficulté.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="methode"><span class="when">À apprendre</span>Fiche méthode : les réflexes de l'examen</h2>
+<div class="scroll"><table>
+<tr><th class="l">On te demande…</th><th class="l">Réflexe</th></tr>
+<tr><td class="l">Écrire une MT</td><td class="l">1) Phrase d'idée. 2) Tableau états × symboles (colonne □ comprise !). 3) Sens de chaque état. 4) Trace sur un mot accepté et un mot rejeté.</td></tr>
+<tr><td class="l">« L est-il décidable ? »</td><td class="l">Donner une MT (ou un algorithme) <b>et</b> justifier qu'elle s'arrête toujours.</td></tr>
+<tr><td class="l">Machine à registres</td><td class="l">Registres auxiliaires à 0. Copier = vider X en incrémentant Y et T, puis vider T dans X. Doubler = deux T+ par R−. Donner une trace sur une petite valeur.</td></tr>
+<tr><td class="l">Fermeture de RE (∩, ∪)</td><td class="l">∩ : exécuter l'une après l'autre. ∪ : <b>en parallèle</b> (pas à pas alterné), sinon on peut rester bloqué dans une boucle infinie.</td></tr>
+<tr><td class="l">Dénombrable ?</td><td class="l">Machines = mots finis ⇒ dénombrables. Surjection depuis un dénombrable ⇒ dénombrable. 𝒫(ℕ) et tous les langages : non dénombrables. Union de deux dénombrables : dénombrable.</td></tr>
+<tr><td class="l">X ∈ NP ?</td><td class="l">Témoin + taille polynomiale + vérification polynomiale. Si X est indécidable ⇒ X ∉ NP.</td></tr>
+<tr><td class="l">X NP-complet ?</td><td class="l">X ∈ NP + (problème NP-complet connu) ≤ₚ X : une transformation polynomiale avec « oui ⇔ oui », prouvée dans les deux sens.</td></tr>
+<tr><td class="l">Tailles en O(·)</td><td class="l">(nombre d'entiers) × O(ln(valeur max)). Graphe : O(n² ln n).</td></tr>
+<tr><td class="l">« Montrer que f n'est pas calculable »</td><td class="l">Par l'absurde : si f était calculable, on déciderait le problème de l'arrêt.</td></tr>
+</table></div>
+
+<footer>Corrigé rédigé à partir des sujets photographiés et du polycopié « Calculabilité &amp; Complexité » (F. Arnault). Les arêtes du graphe de 2023 ont été lues sur la photo : vérifie-les sur ta copie.</footer>
+</main>
+</div>

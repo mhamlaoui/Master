@@ -1,0 +1,10 @@
+# Exercice 5 - le probleme N+1
+# Lancez-la, regardez le temps de reponse et comptez les lignes [TMDB] dans la console Quarkus.
+# Relancez-la une 2e fois (cache) : plus aucune ligne [TMDB].
+{
+  nowPlaying {
+    title
+    runtime
+    directors { name }
+  }
+}

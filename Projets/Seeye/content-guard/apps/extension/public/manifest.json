@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Seeye — fixture laboratory",
+  "description": "Local fixture prototype with labeled mock and isolated experimental real inference.",
+  "version": "0.2.0",
+  "permissions": ["nativeMessaging", "declarativeNetRequest"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_popup": "popup.html", "default_title": "Seeye inference status"},
+  "content_scripts": [{"matches": ["http://127.0.0.1/*"], "js": ["content.js"], "css": ["conceal.css"], "run_at": "document_start"}],
+  "declarative_net_request": {"rule_resources": [{"id":"fixtures", "enabled":true, "path":"rules.json"}]}
+}

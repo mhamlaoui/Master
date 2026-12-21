@@ -1,0 +1,202 @@
+{
+  "tag": "bounded-mock-1791928436976",
+  "mode": "mock",
+  "method": "CDP PNG everyNthFrame=1; compositor timestamps; red pixel oracle >1000",
+  "cases": [
+    {
+      "name": "initial-paused",
+      "start_ms": 1791928470131,
+      "end_ms": 1791928470599,
+      "elapsed_ms": 467.48679999999877,
+      "sample_count": 20,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 124.4140625,
+      "first_sample_delay_ms": 21.39404296875,
+      "last_sample_to_end_ms": 18.5419921875,
+      "passed": true
+    },
+    {
+      "name": "resume",
+      "start_ms": 1791928470599,
+      "end_ms": 1791928476960,
+      "elapsed_ms": 6360.768499999998,
+      "sample_count": 388,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 45.0,
+      "first_sample_delay_ms": 15.35009765625,
+      "last_sample_to_end_ms": 3.706787109375,
+      "passed": true
+    },
+    {
+      "name": "cached-reload",
+      "start_ms": 1791928476987,
+      "end_ms": 1791928478274,
+      "elapsed_ms": 1287.256300000001,
+      "sample_count": 76,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 44.14013671875,
+      "first_sample_delay_ms": 30.530029296875,
+      "last_sample_to_end_ms": 6.568115234375,
+      "passed": true
+    },
+    {
+      "name": "source-replacement",
+      "start_ms": 1791928478274,
+      "end_ms": 1791928479798,
+      "elapsed_ms": 1523.8678,
+      "sample_count": 88,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 39.132080078125,
+      "first_sample_delay_ms": 14.842041015625,
+      "last_sample_to_end_ms": 13.825927734375,
+      "passed": true
+    },
+    {
+      "name": "dom-replacement",
+      "start_ms": 1791928479798,
+      "end_ms": 1791928480850,
+      "elapsed_ms": 1052.5743000000002,
+      "sample_count": 64,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 35.6650390625,
+      "first_sample_delay_ms": 8.155029296875,
+      "last_sample_to_end_ms": 6.16015625,
+      "passed": true
+    },
+    {
+      "name": "same-source-invalidation",
+      "start_ms": 1791928480850,
+      "end_ms": 1791928481797,
+      "elapsed_ms": 946.1823999999979,
+      "sample_count": 59,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 37.36572265625,
+      "first_sample_delay_ms": 9.532958984375,
+      "last_sample_to_end_ms": 4.197021484375,
+      "passed": true
+    },
+    {
+      "name": "lazy-scroll",
+      "start_ms": 1791928481797,
+      "end_ms": 1791928482652,
+      "elapsed_ms": 855.3137000000061,
+      "sample_count": 57,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 27.856689453125,
+      "first_sample_delay_ms": 15.77197265625,
+      "last_sample_to_end_ms": 12.0869140625,
+      "passed": true
+    },
+    {
+      "name": "changed-bytes-same-url",
+      "start_ms": 1791928482663,
+      "end_ms": 1791928482989,
+      "elapsed_ms": 326.7056999999986,
+      "sample_count": 18,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 33.010986328125,
+      "first_sample_delay_ms": 16.657958984375,
+      "last_sample_to_end_ms": 4.87109375,
+      "passed": true
+    },
+    {
+      "name": "restore-owned-bytes",
+      "start_ms": 1791928482989,
+      "end_ms": 1791928483909,
+      "elapsed_ms": 919.1666000000041,
+      "sample_count": 57,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 30.06787109375,
+      "first_sample_delay_ms": 6.85107421875,
+      "last_sample_to_end_ms": 4.8759765625,
+      "passed": true
+    },
+    {
+      "name": "navigation",
+      "start_ms": 1791928483909,
+      "end_ms": 1791928485049,
+      "elapsed_ms": 1139.6391000000003,
+      "sample_count": 61,
+      "red_exposed_frames": 2,
+      "hits": [
+        {
+          "file": "frame-00832.png",
+          "red_pixels": 18988
+        },
+        {
+          "file": "frame-00833.png",
+          "red_pixels": 18988
+        }
+      ],
+      "max_interframe_gap_ms": 103.7900390625,
+      "first_sample_delay_ms": 29.532958984375,
+      "last_sample_to_end_ms": 3.139892578125,
+      "passed": false
+    },
+    {
+      "name": "pause-clears-display",
+      "start_ms": 1791928485049,
+      "end_ms": 1791928485665,
+      "elapsed_ms": 616.1854999999996,
+      "sample_count": 38,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 32.22607421875,
+      "first_sample_delay_ms": 30.242919921875,
+      "last_sample_to_end_ms": 12.6650390625,
+      "passed": true
+    },
+    {
+      "name": "resume-again",
+      "start_ms": 1791928485665,
+      "end_ms": 1791928492767,
+      "elapsed_ms": 7102.2211000000025,
+      "sample_count": 454,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 35.60986328125,
+      "first_sample_delay_ms": 6.68896484375,
+      "last_sample_to_end_ms": 12.569091796875,
+      "passed": true
+    },
+    {
+      "name": "cancel-obsolete-source",
+      "start_ms": 1791928492767,
+      "end_ms": 1791928494152,
+      "elapsed_ms": 1384.355899999995,
+      "sample_count": 87,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 39.15771484375,
+      "first_sample_delay_ms": 9.462158203125,
+      "last_sample_to_end_ms": 8.10498046875,
+      "passed": true
+    },
+    {
+      "name": "pause-inflight",
+      "start_ms": 1791928494152,
+      "end_ms": 1791928494826,
+      "elapsed_ms": 674.6664000000019,
+      "sample_count": 43,
+      "red_exposed_frames": 0,
+      "hits": [],
+      "max_interframe_gap_ms": 31.583984375,
+      "first_sample_delay_ms": 10.42919921875,
+      "last_sample_to_end_ms": 5.885986328125,
+      "passed": true
+    }
+  ],
+  "raw_frames": 1511,
+  "run_error": null,
+  "passed": false,
+  "limitation": "Asynchronous sampled compositor evidence; not every refresh or physical scanout. All media are owned harmless fixtures."
+}

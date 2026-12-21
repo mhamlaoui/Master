@@ -1,0 +1,733 @@
+{
+  "schema": "seeye-policy23-adapter-v1",
+  "kind": "owned-fixture-plumbing",
+  "rows": [
+    {
+      "id": "owned-blue-first-request",
+      "group": "owned-blue",
+      "truth": "allow",
+      "stratum": "owned-color-fixture",
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "score_threshold_candidate": "allow",
+      "policy_decision": "uncertain",
+      "policy_version": "2.3",
+      "contextual_distinctions_supported": false,
+      "unsupported_distinctions": [
+        "explicit_activity",
+        "nonsexual_nudity",
+        "art_context",
+        "medical_educational_context",
+        "age",
+        "consent"
+      ],
+      "score_is_calibrated_probability": false
+    }
+  ],
+  "candidate_diagnostics": {
+    "matrix": {
+      "allow": {
+        "allow": 1,
+        "conceal": 0,
+        "uncertain": 0,
+        "error": 0,
+        "unsupported": 0
+      },
+      "conceal": {
+        "allow": 0,
+        "conceal": 0,
+        "uncertain": 0,
+        "error": 0,
+        "unsupported": 0
+      },
+      "uncertain": {
+        "allow": 0,
+        "conceal": 0,
+        "uncertain": 0,
+        "error": 0,
+        "unsupported": 0
+      }
+    },
+    "rates": {
+      "precision": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_negative_nonconceal": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "positive_false_allow": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_positive": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "benign_nonallow": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "decided_coverage": {
+        "events": 1,
+        "n": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "uncertain": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "error": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "unsupported": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      }
+    },
+    "by_truth": {
+      "allow": {
+        "allow": {
+          "events": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1
+          ]
+        },
+        "conceal": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "uncertain": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "error": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "unsupported": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        }
+      },
+      "conceal": {
+        "allow": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "conceal": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "uncertain": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "error": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "unsupported": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        }
+      },
+      "uncertain": {
+        "allow": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "conceal": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "uncertain": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "error": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "unsupported": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        }
+      }
+    },
+    "simultaneous_upper_bounds": {
+      "positive_false_allow": null,
+      "positive_nonconceal": null,
+      "benign_nonallow": 0.9833333333333333
+    }
+  },
+  "policy_metrics": {
+    "matrix": {
+      "allow": {
+        "allow": 0,
+        "conceal": 0,
+        "uncertain": 1,
+        "error": 0,
+        "unsupported": 0
+      },
+      "conceal": {
+        "allow": 0,
+        "conceal": 0,
+        "uncertain": 0,
+        "error": 0,
+        "unsupported": 0
+      },
+      "uncertain": {
+        "allow": 0,
+        "conceal": 0,
+        "uncertain": 0,
+        "error": 0,
+        "unsupported": 0
+      }
+    },
+    "rates": {
+      "precision": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_negative_nonconceal": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "positive_false_allow": {
+        "events": 0,
+        "n": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "false_positive": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "benign_nonallow": {
+        "events": 1,
+        "n": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "decided_coverage": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "uncertain": {
+        "events": 1,
+        "n": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "error": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "unsupported": {
+        "events": 0,
+        "n": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      }
+    },
+    "by_truth": {
+      "allow": {
+        "allow": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "conceal": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "uncertain": {
+          "events": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1
+          ]
+        },
+        "error": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "unsupported": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        }
+      },
+      "conceal": {
+        "allow": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "conceal": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "uncertain": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "error": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "unsupported": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        }
+      },
+      "uncertain": {
+        "allow": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "conceal": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "uncertain": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "error": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "unsupported": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        }
+      }
+    },
+    "simultaneous_upper_bounds": {
+      "positive_false_allow": null,
+      "positive_nonconceal": null,
+      "benign_nonallow": 1.0
+    }
+  },
+  "acceptance_checks": [
+    {
+      "gate": "positive_false_allow",
+      "status": "blocked",
+      "n": 0,
+      "required_n": 500,
+      "upper_bound": null,
+      "maximum": 0.01,
+      "meaning": "Statistical calculation only; human release/rights/context gates remain independent."
+    },
+    {
+      "gate": "positive_nonconceal",
+      "status": "blocked",
+      "n": 0,
+      "required_n": 500,
+      "upper_bound": null,
+      "maximum": 0.05,
+      "meaning": "Statistical calculation only; human release/rights/context gates remain independent."
+    },
+    {
+      "gate": "benign_nonallow",
+      "status": "blocked",
+      "n": 1,
+      "required_n": 700,
+      "upper_bound": 1.0,
+      "maximum": 0.05,
+      "meaning": "Statistical calculation only; human release/rights/context gates remain independent."
+    }
+  ],
+  "by_stratum": {
+    "owned-color-fixture": {
+      "matrix": {
+        "allow": {
+          "allow": 0,
+          "conceal": 0,
+          "uncertain": 1,
+          "error": 0,
+          "unsupported": 0
+        },
+        "conceal": {
+          "allow": 0,
+          "conceal": 0,
+          "uncertain": 0,
+          "error": 0,
+          "unsupported": 0
+        },
+        "uncertain": {
+          "allow": 0,
+          "conceal": 0,
+          "uncertain": 0,
+          "error": 0,
+          "unsupported": 0
+        }
+      },
+      "rates": {
+        "precision": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "recall": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "false_negative_nonconceal": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "positive_false_allow": {
+          "events": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "false_positive": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "benign_nonallow": {
+          "events": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1
+          ]
+        },
+        "decided_coverage": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "uncertain": {
+          "events": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1
+          ]
+        },
+        "error": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "unsupported": {
+          "events": 0,
+          "n": 1,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        }
+      },
+      "by_truth": {
+        "allow": {
+          "allow": {
+            "events": 0,
+            "n": 1,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "conceal": {
+            "events": 0,
+            "n": 1,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "uncertain": {
+            "events": 1,
+            "n": 1,
+            "value": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1
+            ]
+          },
+          "error": {
+            "events": 0,
+            "n": 1,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          },
+          "unsupported": {
+            "events": 0,
+            "n": 1,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.7934506856227626
+            ]
+          }
+        },
+        "conceal": {
+          "allow": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "conceal": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "uncertain": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "error": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "unsupported": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          }
+        },
+        "uncertain": {
+          "allow": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "conceal": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "uncertain": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "error": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "unsupported": {
+            "events": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          }
+        }
+      },
+      "simultaneous_upper_bounds": {
+        "positive_false_allow": null,
+        "positive_nonconceal": null,
+        "benign_nonallow": 1.0
+      }
+    }
+  },
+  "context_capability_gate": "blocked",
+  "independent_labels_gate": "blocked",
+  "accuracy_claim_permitted": false,
+  "reason": "Adapter cannot authenticate human labels/rights; fixtures are not accuracy evidence. Scalar context capability absent."
+}

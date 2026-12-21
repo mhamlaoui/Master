@@ -1,0 +1,9 @@
+node_modules/
+target/
+.venv/
+dist/
+work/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+native-config.json

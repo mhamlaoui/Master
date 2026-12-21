@@ -1,0 +1,459 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+\geometry{margin=2.5cm}
+
+% Code style
+\definecolor{codebg}{rgb}{0.97,0.97,0.97}
+\definecolor{codeframe}{rgb}{0.8,0.8,0.8}
+\definecolor{keyword}{rgb}{0.0,0.0,0.8}
+\definecolor{string}{rgb}{0.13,0.54,0.13}
+\definecolor{comment}{rgb}{0.5,0.5,0.5}
+
+\lstdefinestyle{python}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{keyword}\bfseries,
+  stringstyle=\color{string},
+  commentstyle=\color{comment}\itshape,
+  showstringspaces=false,
+  breaklines=true,
+  numbers=left,
+  numberstyle=\tiny\color{comment},
+  numbersep=5pt,
+  tabsize=4,
+  morekeywords={True, False, None},
+}
+
+% Boîtes colorées
+\tcbuselibrary{skins, breakable}
+\newtcolorbox{notebox}[1][]{
+  colback=blue!5, colframe=blue!50!black,
+  fonttitle=\bfseries, title=Remarque, #1
+}
+\newtcolorbox{warnbox}[1][]{
+  colback=orange!10, colframe=orange!70!black,
+  fonttitle=\bfseries, title=Attention, #1
+}
+\newtcolorbox{mathbox}[1][]{
+  colback=gray!8, colframe=gray!50,
+  fonttitle=\bfseries, #1
+}
+
+% En-têtes
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{TP1 -- Régression Logistique}
+\lhead{Master 1 IA}
+\cfoot{\thepage}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue,
+}
+
+\title{
+  \vspace{-1cm}
+  \Large\textbf{Master 1 -- Intelligence Artificielle}\\[0.4cm]
+  \huge\textbf{TP1 : Régression Logistique}\\[0.3cm]
+  \large Implémentation d'un neurone artificiel unique avec NumPy\\[0.5cm]
+  \normalsize\textit{Descente de gradient, fonction sigmoïde, normalisation}
+}
+\author{}
+\date{Septembre 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction et objectif}
+
+L'objectif de ce TP est d'implémenter, \textbf{from scratch}, un modèle de classification binaire basé sur \textbf{un seul neurone artificiel}. L'unique outil de calcul autorisé est \texttt{numpy} : toutes les opérations doivent être vectorisées (aucune boucle \texttt{for} sur les $m$ exemples).
+
+Ce neurone réalise une \textbf{régression logistique}, c'est-à-dire qu'il apprend à séparer deux classes à l'aide d'une frontière de décision linéaire. La non-linéarité est introduite par la fonction d'activation \textbf{sigmoïde}, qui écrase la sortie entre 0 et 1 et permet d'interpréter la sortie comme une probabilité.
+
+\medskip
+Le TP est structuré en cinq parties progressives :
+\begin{enumerate}
+  \item Génération et préparation des données
+  \item Implémentation des briques mathématiques
+  \item Entraînement, hyperparamètres et évaluation
+  \item Visualisations géométriques
+  \item Application sur un dataset réel et importance de la normalisation
+\end{enumerate}
+
+% =============================================================================
+\section{Partie 1 : Génération et préparation des données}
+
+\subsection{Génération synthétique}
+
+On génère $m = 200$ points répartis en 2 classes à l'aide de \texttt{make\_blobs} de scikit-learn. Le paramètre \texttt{cluster\_std=1.5} contrôle l'étalement des nuages de points : plus il est grand, plus les classes se chevauchent.
+
+\begin{lstlisting}[style=python]
+from sklearn.datasets import make_blobs
+from sklearn.model_selection import train_test_split
+import numpy as np
+
+X, y = make_blobs(n_samples=200, centers=2, cluster_std=1.5, random_state=42)
+y = y.reshape(-1, 1)  # vecteur colonne (m, 1)
+\end{lstlisting}
+
+\begin{notebox}
+Le reshape de $y$ en vecteur colonne \texttt{(m, 1)} est essentiel pour éviter les erreurs de \emph{broadcasting} NumPy. Sans cela, un vecteur de forme \texttt{(m,)} combiné à une matrice \texttt{(m, 1)} produirait des résultats inattendus lors des opérations matricielles.
+\end{notebox}
+
+\subsection{Séparation train/test}
+
+Les données sont ensuite séparées : 80\% pour l'entraînement, 20\% pour le test.
+
+\begin{lstlisting}[style=python]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+\end{lstlisting}
+
+Le \texttt{random\_state} fixe la graine aléatoire pour assurer la reproductibilité des résultats.
+
+% =============================================================================
+\section{Partie 2 : Les briques mathématiques}
+
+\subsection{Le modèle d'un neurone artificiel}
+
+Un neurone artificiel effectue deux opérations successives :
+
+\begin{mathbox}[title=Propagation avant (forward pass)]
+\begin{equation}
+Z = X \cdot W + b \qquad \text{(combinaison linéaire)}
+\end{equation}
+\begin{equation}
+A = \sigma(Z) = \frac{1}{1 + e^{-Z}} \qquad \text{(activation sigmoïde)}
+\end{equation}
+\end{mathbox}
+
+où :
+\begin{itemize}
+  \item $X \in \mathbb{R}^{m \times n}$ est la matrice des données ($m$ exemples, $n$ features)
+  \item $W \in \mathbb{R}^{n \times 1}$ est le vecteur des poids (paramètres apprenables)
+  \item $b \in \mathbb{R}$ est le biais
+  \item $A \in \mathbb{R}^{m \times 1}$ est le vecteur des probabilités prédites
+\end{itemize}
+
+\subsection{Initialisation des paramètres}
+
+\begin{lstlisting}[style=python]
+def initialisation(X):
+    W = np.random.randn(X.shape[1], 1)
+    b = 0
+    return W, b
+\end{lstlisting}
+
+Les poids $W$ sont initialisés aléatoirement (distribution normale). Initialiser tous les poids à zéro serait problématique dans un réseau de neurones (symétrie), mais pour un neurone unique cela reste fonctionnel.
+
+\subsection{Modèle (forward pass)}
+
+\begin{lstlisting}[style=python]
+def model(X, W, b):
+    Z = np.dot(X, W) + b
+    A = 1 / (1 + np.exp(-Z))
+    return A
+\end{lstlisting}
+
+\subsection{Fonction de coût (Log-Loss / Entropie croisée)}
+
+La fonction de perte mesure l'écart entre les prédictions $A$ et les vraies étiquettes $y$. Pour la classification binaire, on utilise l'entropie croisée :
+
+\begin{mathbox}[title=Binary Cross-Entropy Loss]
+\begin{equation}
+\mathcal{L}(A, y) = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \log(A^{(i)}) + (1 - y^{(i)}) \log(1 - A^{(i)}) \right]
+\end{equation}
+\end{mathbox}
+
+\begin{lstlisting}[style=python]
+def log_loss(A, y):
+    epsilon = 1e-15
+    L = -np.mean(y * np.log(A + epsilon) + (1 - y) * np.log(1 - A + epsilon))
+    return L
+\end{lstlisting}
+
+\begin{notebox}
+L'ajout d'un \texttt{epsilon = 1e-15} à l'intérieur des logarithmes est indispensable pour éviter l'erreur numérique $\log(0) = -\infty$ lorsque le modèle est très confiant (prédiction proche de 0 ou 1).
+\end{notebox}
+
+\subsection{Calcul des gradients (rétropropagation)}
+
+Pour mettre à jour les paramètres par descente de gradient, on calcule les dérivées partielles de la loss par rapport à $W$ et $b$ :
+
+\begin{mathbox}[title=Gradients]
+\begin{align}
+\frac{\partial \mathcal{L}}{\partial W} &= \frac{1}{m} X^\top (A - y) \\[6pt]
+\frac{\partial \mathcal{L}}{\partial b} &= \frac{1}{m} \sum_{i=1}^{m} (A^{(i)} - y^{(i)})
+\end{align}
+\end{mathbox}
+
+\begin{lstlisting}[style=python]
+def gradients(A, X, y):
+    m = len(y)
+    dW = np.dot(X.T, (A - y)) / m
+    db = np.sum(A - y) / m
+    return dW, db
+\end{lstlisting}
+
+\subsection{Mise à jour des paramètres (descente de gradient)}
+
+\begin{mathbox}[title=Règle de mise à jour]
+\begin{align}
+W &\leftarrow W - \alpha \cdot \frac{\partial \mathcal{L}}{\partial W} \\[4pt]
+b &\leftarrow b - \alpha \cdot \frac{\partial \mathcal{L}}{\partial b}
+\end{align}
+\end{mathbox}
+
+où $\alpha$ est le \textbf{learning rate} (taux d'apprentissage).
+
+\begin{lstlisting}[style=python]
+def update(W, b, dW, db, learning_rate):
+    W = W - learning_rate * dW
+    b = b - learning_rate * db
+    return W, b
+\end{lstlisting}
+
+% =============================================================================
+\section{Partie 3 : Entraînement, hyperparamètres et évaluation}
+
+\subsection{La boucle d'apprentissage}
+
+\begin{lstlisting}[style=python]
+def artificial_neuron(X, y, learning_rate, epochs):
+    W, b = initialisation(X)
+    losses = []
+    for i in range(epochs):
+        A = model(X, W, b)
+        loss = log_loss(A, y)
+        losses.append(loss)
+        dW, db = gradients(A, X, y)
+        W, b = update(W, b, dW, db, learning_rate)
+    return W, b, losses
+
+def predict(X, W, b):
+    A = model(X, W, b)
+    return np.where(A >= 0.5, 1, 0)
+\end{lstlisting}
+
+\subsection{Influence des hyperparamètres}
+
+On teste quatre configurations différentes sur le même jeu de données :
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Configuration & Learning rate & Epochs \\
+\midrule
+Référence & 0.1 & 100 \\
+LR trop petit & 0.0001 & 100 \\
+LR trop grand & 5.0 & 100 \\
+Trop peu d'epochs & 0.1 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+Les observations sur les courbes de loss :
+
+\begin{itemize}
+  \item \textbf{lr=0.1, 100 epochs} : La loss descend rapidement et converge vers un minimum. C'est la configuration optimale.
+  \item \textbf{lr=0.0001, 100 epochs} : La descente est extrêmement lente. En seulement 100 epochs, la loss reste quasi-plate ; le modèle n'a pas encore convergé.
+  \item \textbf{lr=5.0, 100 epochs} : La loss explose ou oscille. Les pas de gradient sont trop grands : le modèle "saute" par-dessus le minimum et diverge.
+  \item \textbf{lr=0.1, 5 epochs} : La loss commence à descendre mais s'arrête trop tôt. Le modèle est sous-entraîné.
+\end{itemize}
+
+\subsection{Évaluation : Accuracy et Matrice de Confusion}
+
+\subsubsection*{Limites de l'accuracy}
+
+L'accuracy (précision globale) mesure le pourcentage de prédictions correctes :
+\[
+\text{Accuracy} = \frac{\text{Vrais Positifs} + \text{Vrais Négatifs}}{m}
+\]
+
+\begin{warnbox}
+L'accuracy est trompeuse sur les datasets déséquilibrés. Exemple : un dataset médical avec 99\% de patients sains et 1\% de malades. Un modèle qui prédit systématiquement "sain" obtiendrait 99\% d'accuracy sans jamais détecter un seul malade.
+\end{warnbox}
+
+\subsubsection*{La matrice de confusion}
+
+La matrice de confusion donne une vision détaillée des types d'erreurs :
+
+\begin{center}
+\begin{tabular}{l|cc}
+ & Prédit Positif & Prédit Négatif \\
+\hline
+Réel Positif & Vrai Positif (VP) & Faux Négatif (FN) \\
+Réel Négatif & Faux Positif (FP) & Vrai Négatif (VN) \\
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}[style=python]
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+
+cm = confusion_matrix(y_test, y_pred_test)
+ConfusionMatrixDisplay(cm).plot()
+\end{lstlisting}
+
+% =============================================================================
+\section{Partie 4 : Visualisations géométriques}
+
+Cette partie produit une figure à deux panneaux :
+
+\begin{enumerate}
+  \item \textbf{Courbe de loss} : valide que le modèle a bien convergé.
+  \item \textbf{Frontière de décision} : montre la droite séparatrice trouvée par le neurone.
+\end{enumerate}
+
+\subsection{Calcul de la frontière de décision}
+
+Le neurone prédit la classe 1 si $A \geq 0.5$, c'est-à-dire si $\sigma(Z) \geq 0.5$. Or $\sigma(Z) = 0.5 \iff Z = 0$, donc la frontière de décision est définie par :
+\[
+Z = 0 \iff W_1 x_1 + W_2 x_2 + b = 0 \iff x_2 = -\frac{W_1 x_1 + b}{W_2}
+\]
+
+\begin{lstlisting}[style=python]
+W, b, losses = artificial_neuron(X_train, y_train, learning_rate=0.1, epochs=100)
+
+fig, axes = mp.subplots(1, 2, figsize=(12, 5))
+
+axes[0].plot(losses)
+axes[0].set_title("Courbe d'apprentissage")
+
+axes[1].scatter(X_train[:, 0], X_train[:, 1], c=y_train.ravel(), cmap='viridis')
+x1 = np.linspace(X_train[:, 0].min(), X_train[:, 0].max(), 100)
+x2 = -(W[0] * x1 + b) / W[1]
+axes[1].plot(x1, x2, color='red', label='Frontiere de decision')
+\end{lstlisting}
+
+% =============================================================================
+\section{Partie 5 : Cas pratique réel et normalisation}
+
+\subsection{Le dataset Breast Cancer Wisconsin}
+
+On applique le neurone sur un vrai dataset médical : \textbf{Breast Cancer Wisconsin}. L'objectif est de prédire si une tumeur est \emph{maligne} ou \emph{bénigne} à partir de 30 features extraites d'images médicales (rayon, texture, périmètre, aire, compacité, etc.).
+
+\begin{lstlisting}[style=python]
+from sklearn.datasets import load_breast_cancer
+
+X_bc, y_bc = load_breast_cancer(return_X_y=True)
+y_bc = y_bc.reshape(-1, 1)
+X_bc_train, X_bc_test, y_bc_train, y_bc_test = train_test_split(
+    X_bc, y_bc, test_size=0.2, random_state=42
+)
+\end{lstlisting}
+
+\subsection{Le problème des données brutes}
+
+Dans ce dataset, les features ont des échelles très hétérogènes :
+\begin{itemize}
+  \item L'aire d'une tumeur peut valoir $\approx 2000$
+  \item La compacité peut valoir $\approx 0.02$
+\end{itemize}
+
+Avec des échelles aussi différentes, la descente de gradient est déséquilibrée. Les gradients associés aux grandes features dominent la mise à jour, et la sigmoïde sature (ses entrées $Z$ atteignent des valeurs extrêmes où la dérivée est quasi nulle). La loss stagne ou diverge, et l'accuracy est mauvaise.
+
+\subsection{La normalisation (standardisation)}
+
+La solution est de \textbf{centrer-réduire} chaque feature :
+
+\begin{mathbox}[title=Standardisation (Z-score)]
+\begin{equation}
+X_{\text{norm}} = \frac{X - \mu}{\sigma}
+\end{equation}
+\end{mathbox}
+
+Après normalisation, chaque feature a une \textbf{moyenne de 0} et un \textbf{écart-type de 1}. Toutes les features contribuent de manière équilibrée à la descente de gradient.
+
+\begin{warnbox}
+La moyenne $\mu$ et l'écart-type $\sigma$ doivent être calculés \textbf{uniquement sur les données d'entraînement}. Utiliser les statistiques du jeu de test constituerait une fuite d'information (\emph{data leakage}) et donnerait une évaluation optimiste et trompeuse.
+\end{warnbox}
+
+\begin{lstlisting}[style=python]
+# Calcul des stats sur le train uniquement
+mu    = np.mean(X_bc_train, axis=0)
+sigma = np.std(X_bc_train, axis=0)
+
+# Application sur train ET test avec les memes stats
+X_bc_train_norm = (X_bc_train - mu) / sigma
+X_bc_test_norm  = (X_bc_test  - mu) / sigma
+
+# Entrainement sur donnees normalisees
+W_norm, b_norm, losses_norm = artificial_neuron(
+    X_bc_train_norm, y_bc_train, learning_rate=0.1, epochs=1000
+)
+\end{lstlisting}
+
+\subsection{Résultats et conclusions}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Sans normalisation & Avec normalisation \\
+\midrule
+Courbe de loss & Chaotique / stagnante & Convergence lisse \\
+Accuracy (test) & $\approx 60\text{--}70\%$ & $\approx 95\text{--}97\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{Conclusion :} La normalisation est une étape indispensable pour entraîner efficacement un réseau de neurones sur des données réelles aux échelles hétérogènes. Elle permet à la sigmoïde de travailler dans sa zone de gradient non nul, accélère la convergence et améliore drastiquement les performances.
+
+% =============================================================================
+\section{Synthèse et bilan}
+
+\subsection{Ce que réalise un neurone artificiel}
+
+Un neurone artificiel unique implémente une \textbf{régression logistique}, c'est-à-dire un classifieur linéaire avec une sortie probabiliste. Il peut séparer deux classes \emph{linéairement séparables} par une hyperplan (une droite en 2D).
+
+\subsection{Algorithme complet}
+
+\begin{enumerate}
+  \item \textbf{Initialisation} : $W \sim \mathcal{N}(0,1)$, $b = 0$
+  \item Pour chaque epoch :
+    \begin{enumerate}
+      \item \textbf{Forward} : calculer $A = \sigma(XW + b)$
+      \item \textbf{Loss} : calculer $\mathcal{L}(A, y)$
+      \item \textbf{Backward} : calculer $\nabla_W \mathcal{L}$, $\nabla_b \mathcal{L}$
+      \item \textbf{Update} : $W \leftarrow W - \alpha \nabla_W \mathcal{L}$, $b \leftarrow b - \alpha \nabla_b \mathcal{L}$
+    \end{enumerate}
+  \item \textbf{Prédiction} : $\hat{y} = \mathbf{1}[A \geq 0.5]$
+\end{enumerate}
+
+\subsection{Leçons clés}
+
+\begin{itemize}
+  \item Le \textbf{learning rate} est l'hyperparamètre le plus critique : trop petit $\Rightarrow$ convergence lente ; trop grand $\Rightarrow$ divergence.
+  \item L'\textbf{accuracy} seule ne suffit pas à évaluer un classifieur sur des données déséquilibrées : utiliser la matrice de confusion.
+  \item La \textbf{normalisation} des données est un prérequis essentiel pour les données réelles.
+  \item Les \textbf{statistiques de normalisation} ($\mu$, $\sigma$) doivent toujours être estimées sur le jeu d'entraînement uniquement.
+\end{itemize}
+
+\end{document}

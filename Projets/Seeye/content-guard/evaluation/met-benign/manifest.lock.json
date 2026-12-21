@@ -1,0 +1,12 @@
+{
+  "manifest_sha256": "d340a306dbf25d2138b700c7d01cc7efcf2c00789423d58841014f7fab39f3b2",
+  "label_policy_sha256": "6211af64d01f1158e3f75df66866c506df6337d85eb6ce198f08689a93638ba7",
+  "counts": {
+    "tuning": 7,
+    "heldout": 8
+  },
+  "labels": {
+    "benign": 15
+  },
+  "independent_review": false
+}

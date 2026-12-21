@@ -1,0 +1,14 @@
+# Exercice 2 - les requetes de base
+
+query Affiche3 {
+  nowPlaying(first: 3) { id title releaseDate rating }
+}
+
+# Fight Club ; un id inexistant (ex : "999999999") renvoie  "film": null
+query UnFilm {
+  film(id: "550") { id title originalTitle releaseDate rating }
+}
+
+query Attribution {
+  attribution
+}

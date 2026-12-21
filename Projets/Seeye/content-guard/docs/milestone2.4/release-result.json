@@ -1,0 +1,86 @@
+{
+  "schema": "seeye-release24-v1",
+  "gates": [
+    {
+      "gate": "mock bounded integration",
+      "status": "passed",
+      "evidence": "docs\\milestone2.4\\bounded-mock-1791928936256.json",
+      "sha256": "1273cb97486b0f34386c0b61ad8f2c123f5c0a336c5ef22dee0e69b51c363976"
+    },
+    {
+      "gate": "real bounded integration",
+      "status": "passed",
+      "evidence": "docs\\milestone2.4\\bounded-real-1791928875773.json",
+      "sha256": "b1e37f4483467dda1d7cfa3773fe37bfddcdba4bed01544454e1f1f0bd7bbe3b"
+    },
+    {
+      "gate": "sampled rendering",
+      "status": "passed",
+      "evidence": "docs\\milestone2.4\\bounded-mock-1791928936256-pixels.json",
+      "sha256": "3e4924cb5d24707cee6ac53685e9bb6a2dbedcfd055a4c2b206784eed16554cf"
+    },
+    {
+      "gate": "real sampled rendering",
+      "status": "passed",
+      "evidence": "docs\\milestone2.4\\bounded-real-1791928875773-pixels.json",
+      "sha256": "117e15eac5a7b8f55757888353bd5645cda4f647d3e3a3e9edb89aab0f5700c3"
+    },
+    {
+      "gate": "stale and corrupted replies",
+      "status": "passed",
+      "evidence": "docs\\milestone2.4\\bounded-stale-1791929201041.json",
+      "sha256": "f092a9eb13f0e1cbb3899a5432cdb6331902507b567f5736d873123f318776a4"
+    },
+    {
+      "gate": "adapter and release unit checks",
+      "status": "passed",
+      "evidence": "docs\\milestone2.4\\unit-1791929425080.json",
+      "sha256": "9f1beb50202e6b53717b238cbc8818d76348825a630df3d7a13303f04ebc636e"
+    },
+    {
+      "gate": "worker isolation regression",
+      "status": "passed",
+      "evidence": "docs\\milestone2.4\\isolation-1791929045199.json",
+      "sha256": "6c8fa42d00d12f8555decd3d745c1b7c1a6d0b72e480d4667ba636f2e55f1422"
+    },
+    {
+      "gate": "attempt accounting and unresolved failures",
+      "status": "failed",
+      "evidence": "docs\\milestone2.4\\attempts.json",
+      "sha256": "dbf4e04ba21bb35f3a045e125a9282f99acb1ab680a2a67eecc021dfdb2027e4"
+    },
+    {
+      "gate": "positive corpus and difficult benign strata",
+      "status": "blocked",
+      "reason": "No newly admitted rights/age/consent documented corpus meeting the locked plan."
+    },
+    {
+      "gate": "independent human labels",
+      "status": "blocked",
+      "reason": "No two-reviewer/adjudicator release or verified rights-custodian evidence."
+    },
+    {
+      "gate": "policy contextual capability",
+      "status": "blocked",
+      "reason": "Scalar model abstains; activity, nonsexual nudity, art and medical distinctions unsupported."
+    },
+    {
+      "gate": "untouched-test acceptance",
+      "status": "blocked",
+      "reason": "No approved independent test release; historical artwork holdout remains consumed and unchanged."
+    },
+    {
+      "gate": "pilot owner and acquisition permission",
+      "status": "blocked",
+      "reason": "No named live origin or signed scoped permission."
+    },
+    {
+      "gate": "human launch approval",
+      "status": "blocked",
+      "reason": "No explicit approval; this command never enables browsing."
+    }
+  ],
+  "decision": "NO-GO",
+  "live_enabled": false,
+  "external_gate_resolution": "Requires actual source documents and independent review; not a CLI override or fixture substitution."
+}

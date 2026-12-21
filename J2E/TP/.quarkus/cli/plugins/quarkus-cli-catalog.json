@@ -1,0 +1,13 @@
+{
+  "version" : "v1",
+  "lastUpdate" : "02/10/2026 12:18:16",
+  "plugins" : {
+    "tls" : {
+      "name" : "tls",
+      "type" : "extension",
+      "location" : "io.quarkus:quarkus-tls-registry-cli:3.40.1@fatjar",
+      "description" : null,
+      "inProjectCatalog" : false
+    }
+  }
+}

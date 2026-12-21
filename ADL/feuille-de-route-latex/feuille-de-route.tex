@@ -1,0 +1,139 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,french]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[top=1.4cm,bottom=1.7cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,enumitem,tabularx,array,booktabs,titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{B51621}
+\colorlet{tint}{accent!7}
+\frenchsetup{StandardItemLabels=true}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\setlist[itemize]{label=\textcolor{accent}{\small\textbullet},leftmargin=1.2em,topsep=2pt,itemsep=1.5pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize Feuille de route -- Système multiagent socratique}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\footskip}{18pt}
+% Titres d'articles en anglais (typographie anglaise).
+\babelhyphenation[french]{LangChain LangGraph SocraSynth multiagent expérimentation}
+\newcommand{\en}[1]{\foreignlanguage{english}{#1}}
+\newcommand{\semestre}[1]{\rowcolor{tint}\multicolumn{3}{@{\hspace{4pt}}l}{\textcolor{accent}{\textbf{#1}}}\\}
+% Noms des deux membres du groupe.
+\newcommand{\membreA}{Hamlaoui Mohamed Ilias}
+\newcommand{\membreB}{Aziz Sghair}
+\begin{document}
+\begin{minipage}[c]{0.28\textwidth}
+\includegraphics[width=\linewidth]{logo-unilim.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.68\textwidth}
+\raggedleft{\LARGE\bfseries\color{accent} Feuille de route}\par
+\vspace{4pt}{\large Système multiagent d'aide à l'esprit critique}\par
+\vspace{1pt}\small Débat socratique entre deux agents fondés sur des LLM, avec LangChain
+\end{minipage}
+\vspace{8pt}
+\hrule
+\vspace{5pt}
+{\small\textbf{Groupe :} \membreA{}, \membreB{} \quad
+\textbf{Année :} 2026--2027\\
+\textbf{Encadrant :} Karim Tamine (\href{mailto:karim.tamine@unilim.fr}{karim.tamine@unilim.fr})}
+
+\section{Spécification fonctionnelle}
+\textbf{Contexte.} Les débats publics sur les grandes questions de société (énergie, climat, justice sociale) opposent souvent des positions sans que les termes soient définis ni les objections examinées. Le projet vise à concevoir un outil d'aide à l'esprit critique reposant sur un système multiagent fondé sur de grands modèles de langage (LLM)~\cite{guo2024}, capable d'animer un \og débat politique de qualité \fg{}. Les échanges s'appuient sur la méthode socratique~\cite{platon} : demande de définitions, mise au jour des présupposés, mise à l'épreuve d'une thèse par le questionnement et le contre-exemple (\emph{elenchos}), reconnaissance de ce qui reste incertain. Chang a déjà transposé cette démarche au guidage des LLM~\cite{chang2023}. Le sujet propose notamment les questions \og Quelle politique sociale à l'aune de la rareté des énergies fossiles ? \fg{} et \og Comment concilier politique sociale et politique pour minimiser les effets du dérèglement climatique ? \fg{}.
+
+\textbf{Objectif.} Deux agents, l'un spécialiste des politiques sociales, l'autre de l'écologie, débattent d'une question jusqu'à aboutir à un consensus argumenté. Au-delà de la conclusion, le système doit rendre le raisonnement lisible : définitions retenues, objections, concessions de part et d'autre. Le consensus obtenu constitue un compromis, assorti de ses désaccords résiduels, et non une recommandation politique.
+
+\textbf{Fonctionnement visé.} Le système reprend le principe de SocraSynth~\cite{socrasynth}, article indiqué par l'encadrant : un modérateur fixe d'abord un niveau de contradiction (\en{contentiousness}) élevé, puis l'abaisse progressivement afin de conduire les agents de la confrontation à la conciliation. Le système comprend trois composants :
+\begin{itemize}
+\item deux agents débatteurs, qui défendent leur perspective, interrogent leur interlocuteur à la manière de Socrate et reconnaissent les arguments valides ;
+\item un modérateur, qui distribue la parole, règle la contradiction, décide de la fin du débat et rédige la synthèse ;
+\item un évaluateur, LLM extérieur au débat, qui note chaque argument à l'aide de la fonction CRIT~\cite{chang2023} : identification de la thèse et des raisons avancées, notation de leur validité et de la fiabilité des sources ou, à défaut, des justifications, de 1 à 10, recherche de contre-arguments, puis calcul d'un score global $\Gamma$.
+\end{itemize}
+\textbf{Questions de recherche.} Le prototype sert de support à trois questions :
+\begin{itemize}[leftmargin=2.7em,labelwidth=2.2em,labelsep=0.5em,align=left]
+\item[\textcolor{accent}{\textbf{QR1}}] un débat socratique entre deux agents aux expertises opposées permet-il un examen plus complet et plus équilibré qu'un LLM seul~\cite{du2024,liang2024} ?
+\item[\textcolor{accent}{\textbf{QR2}}] l'abaissement progressif de la contradiction mène-t-il à un consensus argumenté ou à un accord de complaisance~\cite{sharma2024} ?
+\item[\textcolor{accent}{\textbf{QR3}}] les scores CRIT attribués par un LLM concordent-ils avec l'évaluation d'annotateurs humains~\cite{zheng2023} ?
+\end{itemize}
+\textbf{Sorties et périmètre.} Le système restitue la transcription du débat, les scores CRIT et une synthèse (définitions, arguments et concessions de chaque agent, compromis, désaccords résiduels). L'entraînement de modèles et la vérification exhaustive des faits sont hors périmètre ; le système ne se substitue pas au jugement de l'utilisateur.
+
+\section{Contraintes techniques et choix}
+Le sujet impose un système multiagent à base de LLM, la méthode socratique et le framework LangChain. Les autres choix, présentés ci-dessous, restent à confirmer à l'issue des essais du S1.
+\begin{itemize}
+\item \textbf{Langage.} Python, langage de référence de LangChain et de l'écosystème des LLM.
+\item \textbf{Orchestration.} LangChain assure l'accès aux modèles et la gestion des prompts ; LangGraph, issu du même écosystème, structure le débat sous forme de graphe d'états. Chaque agent y correspond à un nœud, les transitions gèrent les tours de parole et l'arrêt, et un état partagé conserve l'historique, la phase et le niveau de contradiction.
+\item \textbf{Modèles} \emph{(à confirmer)}\textbf{.} LLM pré-entraînés, utilisés sans réentraînement. L'accès aux modèles se ferait a priori par API (par exemple Mistral AI), sous réserve de validation avec l'encadrant (coût, conditions d'utilisation des données) ; la version du modèle sera fixée afin de faciliter la reproductibilité des essais. Des modèles à poids ouverts exécutés localement avec Ollama restent une solution de repli, gratuite et sans transmission de données à un tiers.
+\item \textbf{Évaluation.} Fonction CRIT~\cite{chang2023,socrasynth}, suggérée par l'encadrant, appliquée par un LLM distinct des débatteurs.
+\item \textbf{Traçabilité.} Journalisation de chaque débat au format JSON (modèle, prompts, paramètres, scores).
+\end{itemize}
+
+\newpage
+\section{Principales étapes envisagées}
+Le projet suit une démarche de recherche : le premier semestre aboutit à un mémoire (problématique, état de l'art, méthodologie, étude préliminaire), le second porte sur l'implémentation et l'expérimentation.
+
+Principales difficultés anticipées :
+\begin{itemize}
+\item la tenue des rôles : un LLM tend à répondre plutôt qu'à questionner, alors que chaque agent doit tenir son rôle ;
+\item la complaisance : les LLM tendent à se ranger à l'avis de leur interlocuteur, d'où la nécessité de distinguer un consensus argumenté d'un accord prématuré, en s'appuyant sur les scores CRIT et les concessions justifiées ;
+\item la fiabilité : affirmations inventées (hallucinations), y compris des sources fictives, et biais d'opinion propres aux modèles~\cite{santurkar2023}. Les débatteurs devront expliciter leurs justifications, et le critère de crédibilité de CRIT sera adapté lorsqu'aucune source vérifiable n'est fournie ;
+\item la dynamique du débat : moment du passage à la conciliation, détection du consensus (par exemple par stabilisation des scores CRIT), limitation des répétitions et maîtrise du coût.
+\end{itemize}
+
+{\small
+\begin{tabularx}{\textwidth}{@{\hspace{4pt}}>{\raggedright\arraybackslash}p{2.6cm}>{\centering\arraybackslash}p{1.15cm}@{\hspace{8pt}}X@{}}
+\toprule
+\textbf{Phase} & \textbf{Durée} & \textbf{Travaux prévus} \\
+\midrule
+\semestre{S1 -- Mémoire de recherche \normalfont\textcolor{black}{(environ 10 semaines, de fin octobre à mi-janvier)}}
+Problématique & 1 sem. & Cadrage du sujet avec l'encadrant et formulation des questions de recherche. \\
+État de l'art & 3 sem. & Méthode socratique et argumentation, débat entre agents LLM, SocraSynth et CRIT, évaluation et biais des LLM. \\
+Méthodologie & 2 sem. & Architecture (agents, modérateur, phases, critère de consensus) et protocole expérimental : sujets, comparaison avec un LLM seul à nombre d'appels égal, scores CRIT et grille humaine. \\
+Étude préliminaire & 2 sem. & Premier prototype (deux agents et CRIT) et comparaison de deux ou trois modèles. \\
+Mémoire & 2 sem. & Rédaction du mémoire du S1. \\
+\semestre{S2 -- Implémentation et expérimentation \normalfont\textcolor{black}{(environ 18 semaines, de mi-janvier à fin mai)}}
+Implémentation & 7 sem. & Système complet sous LangGraph (agents, modérateur, phases, mémoire, détection du consensus), évaluateur CRIT et interface, avec tests. \\
+Expérimentation & 4 sem. & Protocole appliqué à plusieurs sujets ; recueil des scores CRIT et des notes humaines. \\
+Analyse & 3 sem. & Réponses aux questions de recherche et discussion des limites. \\
+Livraison & 4 sem. & Documentation, procédure d'installation, rapport du S2 et préparation de la soutenance. \\
+\bottomrule
+\end{tabularx}}
+
+{\footnotesize\emph{Durées estimées hors vacances, à ajuster au calendrier officiel ; la rédaction se poursuit tout au long de chaque semestre.}}
+
+\section{Répartition des tâches}
+{\small
+\begin{tabularx}{\textwidth}{@{\hspace{4pt}}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Membre} & \textbf{S1 -- Mémoire de recherche} & \textbf{S2 -- Implémentation et expérimentation} \\
+\midrule
+\membreA{} \newline \footnotesize\emph{agents et dialogue} & État de l'art sur la méthode socratique, SocraSynth et le débat multiagent ; architecture ; premier prototype. & Développement des agents, du modérateur et du graphe LangGraph ; détection du consensus ; analyse de QR2. \\
+\membreB{} \newline \footnotesize\emph{CRIT et évaluation} & État de l'art sur CRIT et l'évaluation des LLM ; comparaison des modèles ; protocole expérimental. & Évaluateur CRIT, modèles et interface ; expérimentation ; analyse de QR1 et QR3. \\
+\bottomrule
+\end{tabularx}}
+
+La problématique, la rédaction du mémoire et du rapport, la relecture croisée du code et la préparation de la soutenance relèvent d'un travail commun. Un chef de projet reste à désigner, et la répartition évoluera selon l'avancement.
+
+\section{Suivi et livrables}
+Le suivi repose sur une réunion hebdomadaire avec l'encadrant et un journal de bord. Les livrables sont le mémoire du S1 (environ 10 pages par étudiant), le rapport du S2 (environ 15 pages par étudiant), une archive (code, manuels d'installation et d'utilisation, description de l'architecture) et la soutenance (15 à 30 minutes, avec démonstration).
+
+{\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\bibitem{platon} Platon, \emph{Ménon}, trad. M.~Canto-Sperber, Paris, GF Flammarion ; \emph{Théétète}, trad. M.~Narcy, Paris, GF Flammarion.
+\bibitem{guo2024} T.~Guo \emph{et al.}, \og \en{Large Language Model Based Multi-agents: A Survey of Progress and Challenges} \fg{}, \emph{IJCAI}, 2024.
+\bibitem{chang2023} E.~Y.~Chang, \og \en{Prompting Large Language Models With the Socratic Method} \fg{}, \en{arXiv:2303.08769}, 2023.
+\bibitem{socrasynth} E.~Y.~Chang, \og \en{SocraSynth: Multi-LLM Reasoning with Conditional Statistics} \fg{}, \en{arXiv:2402.06634}, 2024.
+\bibitem{du2024} Y.~Du \emph{et al.}, \og \en{Improving Factuality and Reasoning in Language Models through Multiagent Debate} \fg{}, \emph{ICML}, 2024.
+\bibitem{liang2024} T.~Liang \emph{et al.}, \og \en{Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate} \fg{}, \emph{EMNLP}, 2024.
+\bibitem{sharma2024} M.~Sharma \emph{et al.}, \og \en{Towards Understanding Sycophancy in Language Models} \fg{}, \emph{ICLR}, 2024.
+\bibitem{santurkar2023} S.~Santurkar \emph{et al.}, \og \en{Whose Opinions Do Language Models Reflect?} \fg{}, \emph{ICML}, 2023.
+\bibitem{zheng2023} L.~Zheng \emph{et al.}, \og \en{Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena} \fg{}, \emph{NeurIPS (Datasets and Benchmarks)}, 2023.
+\end{thebibliography}}
+\end{document}

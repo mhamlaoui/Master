@@ -1,0 +1,525 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+
+\geometry{margin=2.5cm}
+
+\definecolor{darkblue}{RGB}{0,50,120}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{mygreen}{RGB}{0,120,50}
+\definecolor{myred}{RGB}{160,0,0}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    urlcolor=darkblue,
+    citecolor=darkblue
+}
+
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{defbox}[1]{
+    colback=blue!5!white,
+    colframe=darkblue,
+    title=\textbf{Définition — #1},
+    fonttitle=\bfseries,
+    breakable
+}
+
+\newtcolorbox{keybox}[1]{
+    colback=mygreen!5!white,
+    colframe=mygreen,
+    title=\textbf{Point clé — #1},
+    fonttitle=\bfseries,
+    breakable
+}
+
+\newtcolorbox{warnbox}[1]{
+    colback=orange!8!white,
+    colframe=orange!80!black,
+    title=\textbf{Attention — #1},
+    fonttitle=\bfseries,
+    breakable
+}
+
+\lstset{
+    backgroundcolor=\color{lightgray},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!50},
+    language=Python,
+    keywordstyle=\color{darkblue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{myred},
+    showstringspaces=false
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textit{M1 Informatique — Cryptis}}
+\fancyhead[R]{\textit{Attaques par Canaux Auxiliaires}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\large\bfseries\color{darkblue}}{}{0em}{\thesection\quad}[\vspace{-0.3em}\rule{\linewidth}{0.5pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{darkblue!80}}{}{0em}{\thesubsection\quad}
+
+\title{
+    \vspace{2cm}
+    {\Huge\bfseries\color{darkblue} Attaques par Canaux Auxiliaires}\\[0.5em]
+    {\large\color{gray} SPA, DPA, CPA et Machine Learning}\\[1em]
+    {\normalsize Projet ADL — M1 Informatique Cryptis}\\
+    {\normalsize Université de Limoges}
+    \vspace{1cm}
+}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Ce document est une leçon de référence pour le projet ADL portant sur les attaques par canaux auxiliaires (\textit{Side-Channel Attacks}, SCA) couplées au machine learning. Il couvre les modèles de fuite physique (poids de Hamming, distance de Hamming), les attaques non profilées (SPA, DPA, CPA) et les attaques profilées (template attacks, machine learning), avec l'AES comme algorithme cible. Les sources principales sont les articles fondateurs : Kocher, Jaffe et Jun (CRYPTO'99) pour la DPA, et Brier, Clavier et Olivier (CHES 2004) pour la CPA.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Pourquoi les canaux auxiliaires existent}
+% ============================================================
+
+Un algorithme cryptographique peut être mathématiquement inattaquable (AES-128 avec une bonne clé) et pourtant être cassé en quelques milliers de mesures. La raison est simple : son \textbf{implémentation physique fuit de l'information}.
+
+Quand un microprocesseur manipule des données secrètes~:
+\begin{itemize}
+    \item il consomme du courant proportionnel aux transitions de ses transistors,
+    \item il émet des rayonnements électromagnétiques,
+    \item son temps d'exécution peut dépendre des données traitées.
+\end{itemize}
+
+Ces fuites sont corrélées aux données secrètes. Un attaquant qui peut les mesurer peut donc extraire la clé, \textbf{sans jamais attaquer l'algorithme mathématiquement}.
+
+\begin{keybox}{Hypothèse fondamentale}
+La consommation de courant d'un circuit CMOS est principalement due aux transitions de bits sur les bus et dans les registres. Elle dépend donc des données manipulées.
+\end{keybox}
+
+La chaîne d'attaque se décompose toujours en deux phases~:
+\begin{enumerate}
+    \item \textbf{Acquisition} : mesurer des traces de consommation (ou EM) pendant l'exécution de l'algorithme avec des données connues (textes clairs ou chiffrés connus).
+    \item \textbf{Analyse} : exploiter statistiquement ces traces pour retrouver la clé secrète.
+\end{enumerate}
+
+% ============================================================
+\section{Modèles de fuite}
+% ============================================================
+
+Avant d'attaquer, il faut un \textbf{modèle} qui permet de prédire la consommation à partir d'une hypothèse de valeur intermédiaire. C'est le lien entre le domaine cryptographique et le domaine physique.
+
+\subsection{Poids de Hamming (Hamming Weight)}
+
+\begin{defbox}{Poids de Hamming}
+Le poids de Hamming d'un mot binaire $D = \sum_{j=0}^{m-1} d_j 2^j$ est le nombre de bits à 1~:
+$$HW(D) = \sum_{j=0}^{m-1} d_j$$
+\end{defbox}
+
+\textbf{Interprétation physique} : chaque bit à 1 transitant sur un bus de données consomme de l'énergie (charge/décharge de capacités). Sur un octet ($m=8$) avec bits uniformément distribués, la moyenne est $\mu_H = 4$ et la variance est $\sigma_H^2 = 2$.
+
+Ce modèle suppose implicitement que l'état précédent du bus était $0$.
+
+\subsection{Distance de Hamming (Hamming Distance)}
+
+\begin{defbox}{Distance de Hamming}
+La distance de Hamming entre un mot $D$ et un état de référence $R$ est~:
+$$HD(D, R) = HW(D \oplus R)$$
+C'est le nombre de bits qui \textbf{changent} lors de la transition de $R$ vers $D$.
+\end{defbox}
+
+\textbf{Motivation physique} (Brier et al., 2004) : dans la technologie CMOS, la consommation dépend du nombre de bits qui basculent. Ce n'est pas simplement les bits à 1, mais les \textit{transitions} depuis l'état précédent. L'état de référence $R$ est inconnu mais constant.
+
+\textbf{Le modèle de consommation général} (Brier, Clavier, Olivier) :
+$$W = a \cdot H(D \oplus R) + b$$
+où~:
+\begin{itemize}
+    \item $W$ est la puissance consommée mesurée,
+    \item $a$ est un gain scalaire (positif),
+    \item $H(D \oplus R)$ est la distance de Hamming par rapport à l'état de référence $R$,
+    \item $b$ capture le bruit, les offsets et les contributions indépendantes des données.
+\end{itemize}
+
+\begin{keybox}{Relation entre les deux modèles}
+Le poids de Hamming est le cas particulier de la distance de Hamming avec $R = 0$. La distance de Hamming est le modèle \textbf{plus général et plus réaliste}, validé expérimentalement sur de nombreuses puces.
+\end{keybox}
+
+% ============================================================
+\section{SPA — Simple Power Analysis}
+% ============================================================
+
+\subsection{Principe}
+
+La SPA consiste à \textbf{interpréter directement une seule trace} de consommation. On observe la séquence d'instructions exécutées par le dispositif.
+
+Depuis le papier de Kocher, Jaffe et Jun (1999) : sur une trace DES complète, on distingue à l'œil les 16 rounds. Sur un zoom, on voit les rotations des registres C et D du key schedule. À résolution encore plus élevée, on distingue cycle d'horloge par cycle d'horloge, et notamment si un saut conditionnel a été pris ou non.
+
+\subsection{Cas d'usage typiques}
+
+\begin{itemize}
+    \item \textbf{Branchements conditionnels sur des bits de clé} : si le chemin d'exécution dépend d'un bit secret, les deux chemins ont des profils de consommation différents, directement observables.
+
+    \item \textbf{Exponentiation modulaire} (RSA) : l'algorithme classique \textit{square-and-multiply} effectue une multiplication supplémentaire pour chaque bit de l'exposant à 1. La séquence square/multiply révèle l'exposant bit à bit depuis la trace.
+
+    \item \textbf{DES key schedule} : les rotations des registres 28 bits impliquent des branchements conditionnels pour gérer le bit sortant. Les traces pour un bit "1" et un bit "0" diffèrent.
+
+    \item \textbf{Comparaisons de chaînes} : la sortie anticipée sur mismatch laisse une signature temporelle caractéristique.
+\end{itemize}
+
+\subsection{Limites}
+
+\begin{warnbox}{Limites de la SPA}
+\begin{itemize}
+    \item Requiert que le chemin d'exécution \textbf{diverge} selon les données secrètes.
+    \item AES implémenté correctement a un chemin d'exécution \textbf{constant} (mêmes instructions, même séquence) $\Rightarrow$ SPA inefficace.
+    \item Très sensible au bruit (une seule trace).
+\end{itemize}
+\end{warnbox}
+
+\subsection{Contre-mesures SPA}
+
+\begin{itemize}
+    \item Code à chemin d'exécution constant (\textit{constant-time code}).
+    \item Élimination de tous les branchements conditionnels dépendant de données secrètes.
+    \item Utilisation d'algorithmes d'exponentiation à fenêtre fixe (RSA).
+\end{itemize}
+
+% ============================================================
+\section{DPA — Differential Power Analysis}
+% ============================================================
+
+\textit{Référence : Kocher, Jaffe, Jun — Differential Power Analysis, CRYPTO 1999.}
+
+\subsection{Idée fondamentale}
+
+Là où la SPA utilise une trace, la DPA en utilise des \textbf{milliers}. Le bruit dans les mesures diminue en $1/\sqrt{m}$ lorsqu'on moyenne $m$ traces. En divisant les traces en deux groupes selon une prédiction sur un bit intermédiaire, on fait émerger un signal corrélé à la clé.
+
+\subsection{Protocole DPA sur DES}
+
+\paragraph{Étape 1 — Acquisition.} Collecter $m$ paires (texte chiffré $C_i$, trace $T_i[1..k]$). Le texte clair n'est \textbf{pas} nécessaire.
+
+\paragraph{Étape 2 — Fonction de sélection.} Pour un bit $b$ de la valeur intermédiaire en sortie de S-box et un candidat $K_s$ de 6 bits, définir~:
+$$D(C, b, K_s) = \text{bit } b \text{ de la sortie S-box}\left( (C \text{ tronqué}) \oplus K_s \right) \in \{0, 1\}$$
+
+\paragraph{Étape 3 — Trace différentielle.} Calculer la différence des moyennes~:
+\begin{equation}
+\Delta_D[j] = \frac{\sum_{i=1}^{m} D(C_i,b,K_s)\,T_i[j]}{\sum_{i=1}^{m} D(C_i,b,K_s)} - \frac{\sum_{i=1}^{m}(1-D(C_i,b,K_s))\,T_i[j]}{\sum_{i=1}^{m}(1-D(C_i,b,K_s))}
+\label{eq:dpa}
+\end{equation}
+
+\paragraph{Interprétation.}
+\begin{itemize}
+    \item Si $K_s$ est \textbf{incorrect} : $D$ est décorrélé du bit réellement manipulé $\Rightarrow$ les deux groupes sont aléatoires $\Rightarrow \Delta_D[j] \to 0$ (trace plate).
+    \item Si $K_s$ est \textbf{correct} : $D$ est corrélé au bit réel $\Rightarrow$ un pic apparaît à l'instant $j$ où ce bit est traité par le circuit.
+\end{itemize}
+
+\paragraph{Résultat.} La sous-clé correcte se distingue par des pics non nuls dans sa trace différentielle. En analysant les 8 S-box du premier (ou dernier) round DES, on récupère 48 bits de sous-clé. Les 8 bits restants s'obtiennent par force brute.
+
+\begin{keybox}{Propriété statistique clé}
+Pour un candidat $K_s$ incorrect, les composantes non corrélées diminuent comme $1/\sqrt{m}$, faisant converger $\Delta_D[j]$ vers 0. Pour le bon $K_s$, le signal reste non nul.
+\end{keybox}
+
+\subsection{Application à l'AES}
+
+Pour l'AES, on cible la valeur intermédiaire après le premier AddRoundKey + SubBytes~:
+$$v_i = \text{SBox}(p_i \oplus k)$$
+où $p_i$ est un byte de plaintext connu et $k$ un byte de clé inconnu (8 bits, donc 256 candidats).
+
+La DPA sur AES fonctionne donc byte par byte : 16 attaques indépendantes pour récupérer la clé complète de 128 bits.
+
+\subsection{Limites de la DPA}
+
+Les auteurs du papier CPA identifient trois problèmes pratiques réels~:
+
+\begin{enumerate}
+    \item \textbf{Ghost peaks (pics fantômes)} : des sous-clés incorrectes génèrent aussi des pics DPA, car les sorties de S-box pour deux clés différentes peuvent être partiellement corrélées (jusqu'à 56/64 valeurs identiques dans leur exemple).
+    \item \textbf{Exploitation d'un seul bit} : la DPA n'utilise qu'un bit de la valeur intermédiaire sur les 8 disponibles, perdant 7/8 de l'information.
+    \item \textbf{Hypothèses incorrectes sur les bits voisins} : DPA suppose que les bits non ciblés dans le même mot sont indépendants du bit cible, ce qui est faux en pratique (notamment avec la compression de S-box).
+\end{enumerate}
+
+% ============================================================
+\section{CPA — Correlation Power Analysis}
+% ============================================================
+
+\textit{Référence : Brier, Clavier, Olivier — CPA with a Leakage Model, CHES 2004.}
+
+\subsection{Amélioration fondamentale}
+
+Au lieu d'un bit de sélection binaire (DPA), la CPA utilise \textbf{directement la distance de Hamming} comme prédiction quantitative. On exploite l'information de \textbf{tout le mot}, et on s'appuie sur le coefficient de corrélation de Pearson.
+
+\subsection{Protocole CPA sur AES}
+
+\paragraph{Pour chaque candidat de sous-clé $k \in [0, 255]$ :}
+
+\begin{enumerate}
+    \item Pour chaque trace $i$, calculer la valeur intermédiaire ciblée~:
+    $$v_i = \text{SBox}(p_i \oplus k)$$
+
+    \item Calculer la prédiction de consommation via le modèle HW~:
+    $$h_i = HW(v_i)$$
+
+    \item Calculer le \textbf{coefficient de corrélation de Pearson} entre les prédictions $(h_i)$ et les mesures $(W_i[t])$ à chaque instant $t$~:
+    \begin{equation}
+    \hat{\rho}(k, t) = \frac{N\displaystyle\sum_{i=1}^{N} W_i[t]\,h_i - \displaystyle\sum_{i=1}^{N} W_i[t] \cdot \displaystyle\sum_{i=1}^{N} h_i}{\sqrt{N\displaystyle\sum_{i=1}^{N} W_i[t]^2 - \left(\displaystyle\sum_{i=1}^{N} W_i[t]\right)^2}\cdot\sqrt{N\displaystyle\sum_{i=1}^{N} h_i^2 - \left(\displaystyle\sum_{i=1}^{N} h_i\right)^2}}
+    \label{eq:cpa}
+    \end{equation}
+
+    \item La bonne sous-clé est celle qui \textbf{maximise $|\hat{\rho}(k,t)|$} sur tous les instants $t$.
+\end{enumerate}
+
+\subsection{Comparaison DPA / CPA}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Critère} & \textbf{DPA} & \textbf{CPA} \\
+\midrule
+Modèle de fuite & 1 bit $\in \{0,1\}$ & Hamming distance (continu) \\
+Information exploitée & Partielle (1/8 du mot) & Complète (8 bits) \\
+Ghost peaks & Oui, problème sérieux & Non \\
+Nombre de traces nécessaires & Plus élevé & Plus faible \\
+Fondement statistique & Différence de moyennes & Corrélation de Pearson \\
+Sensibilité au bruit & Faible & Meilleure \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}{Optimalité de la CPA}
+Le papier de Brier et al. montre que la maximisation de $\hat{\rho}_{WH}$ est équivalente à une procédure de maximum de vraisemblance pour le modèle linéaire $W = aH(D \oplus R) + b$. C'est donc l'estimateur optimal dans ce cadre.
+\end{keybox}
+
+\subsection{Implémentation Python (squelette)}
+
+\begin{lstlisting}[caption={CPA sur l'AES — squelette Python}]
+import numpy as np
+
+SBOX = [  # Table de substitution AES
+    0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5,
+    # ... (256 valeurs)
+]
+
+def hw(x):
+    """Poids de Hamming d'un octet."""
+    return bin(x).count('1')
+
+def cpa_attack(traces, plaintexts, byte_index=0):
+    """
+    traces     : (N, T) array de float - N traces de T points
+    plaintexts : (N, 16) array de uint8 - N textes clairs
+    byte_index : indice du byte de cle attaque (0..15)
+    Retourne   : (256,) array - correlation max pour chaque candidat
+    """
+    N, T = traces.shape
+    best_corr = np.zeros(256)
+
+    for k in range(256):
+        # Hypotheses de valeur intermediaire
+        hyp = np.array([hw(SBOX[plaintexts[i, byte_index] ^ k])
+                        for i in range(N)], dtype=float)
+
+        # Correlation de Pearson vectorisee sur tous les instants
+        # hyp shape: (N,), traces shape: (N, T)
+        h_centered = hyp - hyp.mean()
+        t_centered = traces - traces.mean(axis=0)
+
+        num = (h_centered[:, None] * t_centered).sum(axis=0)  # (T,)
+        denom = (np.sqrt((h_centered**2).sum()) *
+                 np.sqrt((t_centered**2).sum(axis=0)))         # (T,)
+
+        corr = np.abs(num / (denom + 1e-12))  # (T,)
+        best_corr[k] = corr.max()
+
+    return best_corr
+
+# La cle correcte est :
+# key_byte = np.argmax(best_corr)
+\end{lstlisting}
+
+% ============================================================
+\section{Attaques profilées vs non-profilées}
+% ============================================================
+
+\subsection{La distinction centrale du projet}
+
+\begin{center}
+\begin{tabular}{lp{5cm}p{5cm}}
+\toprule
+ & \textbf{Non-profilées} & \textbf{Profilées} \\
+\midrule
+Exemples & SPA, DPA, CPA & Template attacks, ML \\
+Accès au dispositif & Cible uniquement & Dispositif de référence + cible \\
+Modèle de fuite & Imposé (HW, HD) & Appris depuis les données \\
+Phase d'entraînement & Non & Oui \\
+Efficacité & Bonne & Optimale \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Template Attacks}
+
+Introduites par Chari et al. (2002), les template attacks sont les premières attaques profilées.
+
+\paragraph{Phase d'entraînement.} Sur un dispositif de référence avec une clé connue~:
+\begin{itemize}
+    \item Pour chaque valeur possible $v$ de la variable intermédiaire (256 valeurs pour un byte AES), collecter plusieurs centaines de traces.
+    \item Estimer pour chaque classe $v$ un \textbf{template} : une distribution gaussienne multivariée $\mathcal{N}(\mu_v, \Sigma_v)$ sur les points d'intérêt de la trace.
+\end{itemize}
+
+\paragraph{Phase d'attaque.} Sur la cible inconnue, pour une trace $t$ observée~:
+$$\hat{v} = \arg\max_v \; p(t \mid v) = \arg\max_v \; \mathcal{N}(t ; \mu_v, \Sigma_v)$$
+
+C'est un classificateur par maximum de vraisemblance, \textbf{optimal} dans un cadre gaussien.
+
+\subsection{Machine Learning comme généralisation}
+
+Le ML remplace le modèle gaussien par un classifieur entraîné directement depuis les données, sans hypothèse sur la forme de la distribution.
+
+\paragraph{Modèles couramment utilisés (référence : dataset ASCAD).}
+\begin{itemize}
+    \item \textbf{MLP} (Multi-Layer Perceptron) : bon point de départ, efficace quand les traces sont alignées.
+    \item \textbf{CNN} (Réseau de neurones convolutionnel) : robuste aux décalages temporels dans les traces (contre-mesures de désynchronisation).
+    \item \textbf{SVM, Random Forest} : classifieurs classiques, utiles pour la comparaison.
+\end{itemize}
+
+\paragraph{Avantage clé.} Le ML apprend automatiquement les \textbf{points d'intérêt} dans la trace (les features pertinentes), sans qu'on ait à les sélectionner manuellement comme dans les template attacks.
+
+% ============================================================
+\section{Schéma récapitulatif : l'attaque CPA sur AES}
+% ============================================================
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{
+\vspace{0.3cm}
+\textbf{AES 1\textsuperscript{er} round — valeur intermédiaire ciblée :}
+\vspace{0.3cm}
+
+\hspace{1cm} $p$ (plaintext connu) $\oplus$ $k$ (byte de clé inconnu) $\longrightarrow$ \textbf{SBox}$(p \oplus k)$ $\longrightarrow \cdots$
+
+\vspace{0.3cm}
+\textbf{Modèle de consommation :}
+
+\hspace{1cm} $W \approx a \cdot HW(\text{SBox}(p \oplus k)) + b$
+
+\vspace{0.3cm}
+\textbf{Attaque CPA :}
+
+\hspace{1cm} $\hat{k} = \displaystyle\arg\max_{k \in [0..255]} \; \max_{t} \; |\hat{\rho}(W[\cdot, t],\; HW(\text{SBox}(p \oplus k)))|$
+
+\vspace{0.3cm}
+\textbf{Clé complète (128 bits) :}
+
+\hspace{1cm} Répéter 16 fois, un byte de clé à la fois (16 attaques indépendantes de 256 candidats).
+\vspace{0.3cm}
+}}
+\end{center}
+
+% ============================================================
+\section{Contre-mesures}
+% ============================================================
+
+\subsection{Contre-mesures matérielles}
+
+\begin{itemize}
+    \item \textbf{Réduction du signal} : câblage différentiel, code à chemin constant, équilibrage des poids de Hamming, blindage physique.
+    \item \textbf{Ajout de bruit} : sources de courant parasites, décorrélation de la consommation.
+\end{itemize}
+
+\begin{warnbox}{Limite fondamentale}
+Aucune réduction de signal ne peut le ramener à zéro : un attaquant avec un nombre suffisant de traces pourra toujours appliquer la DPA ou la CPA sur le signal résiduel.
+\end{warnbox}
+
+\subsection{Contre-mesures logicielles}
+
+\begin{itemize}
+    \item \textbf{Masquage (Masking)} : XOR-er toutes les valeurs intermédiaires avec une valeur aléatoire $r$ renouvelée à chaque chiffrement. La valeur manipulée devient $v \oplus r$, décorrelée de $v$. Les attaques d'ordre supérieur (HO-DPA) peuvent néanmoins contourner cette contre-mesure.
+
+    \item \textbf{Désynchronisation (Shuffling)} : introduire des délais aléatoires ou permuter l'ordre des opérations pour désaligner les traces. Le CNN est particulièrement robuste à cette contre-mesure.
+\end{itemize}
+
+\subsection{Impact sur le machine learning}
+
+L'étude de l'impact des contre-mesures est explicitement demandée dans le projet. Les CNN résistent mieux à la désynchronisation que les MLP grâce à l'invariance temporelle des convolutions. Le masquage nécessite des attaques d'ordre supérieur, reproduites en ML par l'utilisation de combinaisons de points comme features.
+
+% ============================================================
+\section{Dataset ASCAD et feuille de route du projet}
+% ============================================================
+
+\subsection{Le dataset ASCAD}
+
+L'ANSSI (\textit{Agence Nationale de la Sécurité des Systèmes d'Information}) a publié le dataset \textbf{ASCAD} (\textit{ANSSI Side-Channel Attack Database})~:
+\begin{itemize}
+    \item Traces de consommation d'AES-128 sur un microcontrôleur ATMega8515.
+    \item Variables intermédiaires connues (pour la phase d'entraînement).
+    \item Format HDF5, chargeable directement avec Python (\texttt{h5py}).
+    \item Benchmark standard pour comparer DPA/CPA classiques et attaques ML.
+\end{itemize}
+
+\subsection{Feuille de route}
+
+\begin{center}
+\begin{tabular}{clp{5cm}}
+\toprule
+\textbf{Étape} & \textbf{Tâche} & \textbf{Validation} \\
+\midrule
+1 & SPA visuelle sur une trace AES & Identifier les rounds à l'œil \\
+2 & DPA sur AES (ASCAD) & Pic différentiel sur la bonne clé \\
+3 & CPA sur AES & Meilleur SNR que DPA, moins de traces \\
+4 & Template attack & Phase train/attaque, modèle gaussien \\
+5 & MLP sur ASCAD & Accuracy de classification \\
+6 & CNN sur ASCAD & Robustesse aux contremesures \\
+7 & Comparaison & NTD / Guessing Entropy \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Métriques de comparaison}
+
+\begin{itemize}
+    \item \textbf{NTD} (\textit{Number of Traces to Disclosure}) : nombre de traces nécessaires pour retrouver la clé avec probabilité $> 0.9$.
+    \item \textbf{Guessing Entropy} : rang moyen de la clé correcte dans le classement des candidats, en fonction du nombre de traces utilisées. La bonne clé doit être en rang 1.
+\end{itemize}
+
+% ============================================================
+\section{Références}
+% ============================================================
+
+\begin{enumerate}
+    \item Paul Kocher, Joshua Jaffe, Benjamin Jun. \textit{Differential Power Analysis}. CRYPTO 1999, LNCS 1666, pp. 388--397. Springer-Verlag, 1999.
+
+    \item Eric Brier, Christophe Clavier, Francis Olivier. \textit{Correlation Power Analysis with a Leakage Model}. CHES 2004, LNCS 3156. Gemplus Card International, 2004.
+
+    \item Suresh Chari, Josyula R. Rao, Pankaj Rohatgi. \textit{Template Attacks}. CHES 2002, LNCS 2523, pp. 13--28. Springer, 2003.
+
+    \item Emmanuel Prouff, Matthieu Rivain. \textit{Masking against Side-Channel Attacks: A Formal Security Proof}. EUROCRYPT 2013.
+
+    \item ANSSI. \textit{ASCAD: ANSSI SCA Database}. Dataset public disponible sur le dépôt GitHub de l'ANSSI.
+
+    \item Houssem Maghrebi, Thibault Portigliatti, Emmanuel Prouff. \textit{Breaking Cryptographic Implementations Using Deep Learning Techniques}. SPACE 2016.
+\end{enumerate}
+
+\end{document}

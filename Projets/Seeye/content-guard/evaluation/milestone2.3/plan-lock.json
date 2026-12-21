@@ -1,0 +1,18 @@
+{
+  "version": "2.3",
+  "declared_date": "2026-10-13",
+  "status": "proposed-not-human-approved",
+  "pilot_enabled": false,
+  "sha256": {
+    "docs/milestone2.3/data-options.md": "83a973d910aa32b856e3e7a930c8979943a86f34a4b89035d49aa96892f8f4fa",
+    "docs/milestone2.3/pilot-spec.md": "34eedc7550dfc6319609edb9b5226e56332fa1d990b57f86ff4abbe25daa8321",
+    "docs/milestone2.3/preserved-baseline.json": "4b875eb957b62a1a5f8857738f9655eb4177c18db722d74cb3b3c0e191cbc78e",
+    "evaluation/milestone2.3/adjudication-template.csv": "9ff01c9b95de0edd8db720543e55707101d23f5577f0719ccf809a85baefe7b5",
+    "evaluation/milestone2.3/content-policy.md": "7b136475e0ef32fbd3935a0db8a0f7871821eacacb01808585b2ed6ec22f9523",
+    "evaluation/milestone2.3/evaluation-plan.md": "4d51791bb96ed497e51161d880bcce656c1cfb6b2b0e098512b6b7b79a38c212",
+    "evaluation/milestone2.3/labeling-workflow.md": "540eebe917af88d9accbd003f234515244376543409b64711a965dea117123c6",
+    "evaluation/milestone2.3/review-template.csv": "692d73117319b3886260982f7d1cfb0ea9cdcf1edc885cd3f85bc25dd286f3e7",
+    "evaluation/milestone2.3/rights-template.csv": "0a839b950e0de81ceb6427f1c0eb83a11d6a0570dc5a9527bbf062aaa2b1fdb1",
+    "scripts/audit-readiness23.py": "29d12378ca835dadb2d28cd77e143d2af1a1707c5ec7c0a982f5495bb7a83004"
+  }
+}

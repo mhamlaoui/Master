@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="fr" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.111.3">
+    <meta name="description" content="">
+<meta name="author" content="P-F Bonnefoi">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    
+    <title> :: Site pédagogique P-F. Bonnefoi</title>
+    
+<script async src="https://www.googletagmanager.com/gtag/js?id="></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', '');
+</script>
+
+
+    
+    <link href="/css/nucleus.css?1794315496" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1794315496" rel="stylesheet">
+    <link href="/css/hybrid.css?1794315496" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1794315496" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1794315496" rel="stylesheet">
+    <link href="/css/auto-complete.css?1794315496" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1794315496" rel="stylesheet">
+    <link href="/css/theme.css?1794315496" rel="stylesheet">
+    <link href="/css/tabs.css?1794315496" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1794315496" rel="stylesheet">
+    
+    <link href="/css/theme-pfb.css?1794315496" rel="stylesheet">
+    
+    <link href="/css/columns.css?1794315496" rel="stylesheet"><link href="/css/tag-liste.css?1794315496" rel="stylesheet">
+    <script src="/js/jquery-3.3.1.min.js?1794315496"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+        :not(pre) > code + span.copy-to-clipboard {
+            display: none;
+        }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/">
+    <nav id="sidebar" class="">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href='/'>
+   <svg id="grav-logo"    
+   viewBox="0 0 161 50"
+   style="width:100%; height:100%;" 
+                       version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:1.41421;">
+       <g
+     id="text165"
+     transform="scale(0.96879897,1.0322059)"
+     aria-label="P-FB">
+    <g
+       id="g320">
+      <g
+         transform="translate(-24.766509,-96.955809)"
+         id="g363">
+        <g
+           transform="matrix(2.1767513,0,0,2.0430366,-151.5252,-209.31305)"
+           id="g43">
+          <path
+             d="m 98.891214,154.46643 c -0.410898,-0.82127 -1.158346,-0.31776 -1.567127,-0.29845 -0.07382,0.004 -0.142346,-5.3e-4 -0.213254,-0.008 v -1.80155 c 0,-1.20915 -0.820473,-2.1426 -2.189956,-2.33945 0,0 -0.479425,-0.11033 -1.486959,-0.11033 -1.007797,0 -1.487487,0.11033 -1.487487,0.11033 -1.369483,0.19712 -2.189692,1.1303 -2.189692,2.33945 v 1.49595 c 0.257704,0.0701 0.515938,0.13785 0.734748,0.19738 0.311679,0.0847 0.803011,0.2286 0.789517,0.30427 -0.01746,0.0984 -0.09737,0.14235 -0.194204,0.14235 -0.01217,0 -0.02434,-0.001 -0.03678,-0.003 -0.06667,-0.0119 -1.379538,-0.25188 -2.162969,-0.47546 -0.329406,-0.059 -0.675481,-0.0235 -0.910431,0.44689 -0.214048,0.42756 0.116416,1.01097 0.347662,1.22078 0.304006,0.2757 0.695854,0.51065 1.129771,0.61066 l 0.02858,-0.57891 c 1.008062,0.20955 2.279385,0.33444 3.66104,0.33444 1.659202,0 3.158595,-0.17992 4.234391,-0.47043 l 0.03545,0.7149 c 0.433917,-0.10001 0.825765,-0.33496 1.130036,-0.61066 0.231246,-0.20955 0.561181,-0.79295 0.347662,-1.22052 z"
+             id="path10"
+             style="stroke-width:0.264583" />
+          <path
+             d="m 93.683156,165.54824 c 0,0 0.151871,-0.62283 0.516467,-0.9017 -0.06059,-0.0135 -0.765705,-1.07368 -0.765705,-1.07368 l -0.770731,1.07368 c 0.227013,0.10715 0.649817,0.79798 0.561181,1.70921 -0.01005,0.10239 -0.03784,0.17515 -0.07858,0.17806 -0.01217,7.9e-4 -0.02434,-0.005 -0.03651,-0.0172 -0.05159,-0.0505 -0.07382,-0.19394 -0.05556,-0.30559 0.0291,-0.1741 0.04048,-0.38021 0.04419,-0.5162 -0.207434,0.33919 -0.694796,1.26259 -0.811213,2.6281 -0.01455,0.17092 1.144852,1.96321 1.144852,1.96321 0,0 1.172369,-1.79202 1.157817,-1.96321 -0.144198,-1.74651 -0.906198,-2.77468 -0.906198,-2.77468 z"
+             id="path12"
+             style="stroke-width:0.264583" />
+          <path
+             d="m 105.13935,168.86347 c -1.20624,-3.82164 -8.304742,-4.11004 -8.304742,-4.11004 l -3.396456,6.51536 -3.396456,-6.51536 c 0,0 -7.098242,0.2884 -8.304477,4.11004 0,0 -0.592932,3.20781 -0.748771,4.57279 h 12.317148 0.265377 12.316887 c -0.15531,-1.36498 -0.74851,-4.57279 -0.74851,-4.57279 z"
+             id="path14"
+             style="stroke-width:0.264583" />
+        </g>
+        <path
+           id="path255"
+           d="m 89.571905,137.79036 h -9.394982 v -34.78622 h 9.102093 q 6.804039,0 10.093409,2.77119 3.875145,3.26684 3.875145,9.07956 0,6.33091 -4.122974,9.44004 -2.816242,2.09528 -8.088246,2.09528 h -1.464445 z m 0,-19.21803 0.428068,0.0225 q 1.712275,0 2.726122,-1.03638 1.013847,-1.05891 1.013847,-2.88383 0,-1.8024 -0.991317,-2.92889 -0.991317,-1.14903 -2.523352,-1.14903 h -0.653368 z" />
+        <path
+           id="path257"
+           d="m 115.99952,128.75586 h -11.31003 v -6.96175 h 11.31003 z" />
+        <path
+           id="path259"
+           d="m 127.87279,137.79036 h -9.39498 v -34.78622 h 16.60456 v 8.17837 h -7.20958 v 5.06923 h 6.71392 v 7.86295 h -6.71392 z" />
+        <path
+           id="path261"
+           d="m 138.75475,137.79036 v -34.78622 h 10.92701 q 6.12815,0 9.07957,2.7036 2.99648,2.77118 2.99648,7.16451 0,6.53369 -6.48862,7.0744 3.69491,0.54072 5.40718,2.43324 1.73481,1.89251 1.73481,5.45224 0,4.48346 -2.90637,7.20958 -2.88383,2.74865 -7.59258,2.74865 z m 9.39498,-7.54753 q 0.27036,0.0225 0.47313,0.0451 0.20277,0 0.33795,0 1.75733,0 2.79371,-0.92372 1.0589,-0.92373 1.0589,-2.4783 0,-1.55456 -1.0589,-2.43323 -1.03638,-0.87867 -2.8613,-0.87867 h -0.74349 z m 0,-13.72073 h 0.63084 q 1.68974,0 2.65853,-0.78854 0.99132,-0.78855 0.99132,-2.20794 0,-3.01901 -3.3119,-3.01901 -0.15771,0 -0.40554,0.0225 -0.2253,0 -0.56325,0.0225 z" />
+      </g>
+    </g>
+  </g>
+</svg>
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Rechercher...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/js/lunr.min.js?1794315496"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1794315496"></script>
+<script type="text/javascript">
+    
+        var baseurl = "https:\/\/p-fb.net\/";
+    
+</script>
+<script type="text/javascript" src="/js/search.js?1794315496"></script>
+
+    
+  </div>
+  
+    <section id="homelinks">
+      <ul>
+        <li>
+            <a class="padding" href='/'><i class='fas fa-home'></i> Accueil</a>
+        </li>
+      </ul>
+    </section>
+  
+
+    <div class="highlightable">
+    <ul class="topics">
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3IL/" title="3IL" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><img src="/icones/favicon_3il.png">&nbsp;<a href="/3IL/">
+          3IL
+          
+        </a></div>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3IL/ASRC1/" title="ASRC1" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><a href="/3IL/ASRC1/"><div class="semestre">S2</div>&nbsp;
+          ASRC1
+          
+        </a></div>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3IL/ASRC2/" title="ASRC2" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><a href="/3IL/ASRC2/"><div class="semestre">S2</div>&nbsp;
+          ASRC2
+          
+        </a></div>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/IAE/" title="IAE" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><img src="/icones/favicon_iae.png">&nbsp;<a href="/IAE/">
+          IAE
+          
+        </a></div>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/IAE/MCCA2/" title="Audit Risques Informatiques" class="dd-item ">
+        <div style="display: flex;align-items: center"><a href="/IAE/MCCA2/"><div class="semestre">S1</div>&nbsp;
+        Audit Risques Informatiques<font style="color: orange">&nbsp;(M2)</font>
+        
+          </a></div>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/IAE/L3gestion/" title="Cultures Numériques" class="dd-item ">
+        <div style="display: flex;align-items: center"><a href="/IAE/L3gestion/"><div class="semestre">S1</div>&nbsp;
+        Cultures Numériques<font style="color: orange">&nbsp;(L3)</font>
+        
+          </a></div>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/INSA/" title="INSA CVL" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><img src="/icones/favicon_insa.png">&nbsp;<a href="/INSA/">
+          INSA CVL
+          
+        </a></div>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/INSA/STI-5A/" title="STI-5A" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><a href="/INSA/STI-5A/"><div class="semestre">S1</div>&nbsp;
+          STI-5A
+          
+        </a></div>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/INSA/STI-4A/" title="STI-4A" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><a href="/INSA/STI-4A/"><div class="semestre">S2</div>&nbsp;
+          STI-4A
+          
+        </a></div>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/licence3/" title="Licence 3" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><img src="/icones/favicon_fst.png">&nbsp;<a href="/licence3/">
+          Licence 3
+          
+        </a></div>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/licence3/prog_concurrente/" title="Programmation Concurrente" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><a href="/licence3/prog_concurrente/"><div class="semestre">S1</div>&nbsp;
+          Programmation Concurrente
+          
+        </a></div>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+          
+            
+            
+          
+            
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/master1/" title="Master 1" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><img src="/icones/favicon_fst.png">&nbsp;<a href="/master1/">
+          Master 1
+          
+        </a></div>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/master1/admin_reseaux/" title="Administration Réseaux" class="dd-item ">
+        <div style="display: flex;align-items: center"><a href="/master1/admin_reseaux/"><div class="semestre">S1</div>&nbsp;
+        Administration Réseaux
+        
+          </a></div>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/master1/parapp/" title="Parallélisme et Application" class="dd-item ">
+        <div style="display: flex;align-items: center"><a href="/master1/parapp/"><div class="semestre">S1</div>&nbsp;
+        Parallélisme et Application
+        
+          </a></div>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/master1/proto_prog/" title="Protocoles et Programmation Réseaux" class="dd-item ">
+        <div style="display: flex;align-items: center"><a href="/master1/proto_prog/"><div class="semestre">S1</div>&nbsp;
+        Protocoles et Programmation Réseaux
+        
+          </a></div>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/master1/res_sys/" title="Réseau et Système" class="dd-item ">
+        <div style="display: flex;align-items: center"><a href="/master1/res_sys/"><div class="semestre">S1</div>&nbsp;
+        Réseau et Système<font style="color: orange">&nbsp;(math)</font>
+        
+          </a></div>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/master1/sys_embarques/" title="Systèmes Embarqués" class="dd-item ">
+        <div style="display: flex;align-items: center"><a href="/master1/sys_embarques/"><div class="semestre">S1</div>&nbsp;
+        Systèmes Embarqués
+        
+          </a></div>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+          
+            
+            
+          
+            
+            
+          
+            
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/tmc/" title="Master 2/TMC" class="dd-item
+        
+        
+        
+        ">
+      <div style="display: flex;align-items: center"><img src="/icones/favicon_fst.png">&nbsp;<a href="/tmc/"><div class="semestre">S1</div>&nbsp;
+          Master 2/TMC
+          
+        </a></div>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+  
+ 
+
+          
+        
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>Autres</h3>
+        <ul>
+          
+              <li>
+                  <a class="padding" href="https://p-fb.net/blog"><i class='fas fa-sticky-note'></i> Blog</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://p-fb.net/tags"><i class='fas fa-tags'></i> Tags</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://p-fb.net/GSM"><i class='fas fa-video'></i> Démo GSM</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://p-fb.net/photos"><i class='fas fa-camera'></i> Photos</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://p-fb.net/photos2"><i class='fas fa-camera'></i> Méditerranée</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="footer">
+      <div class="js-toggle-wrapper">
+    <div class="js-toggle">
+        <div class="js-toggle-track">
+            <div class="js-toggle-track-check">
+                <img src="data:image/png;base64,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" role="presentation" style="pointer-events: none;" width="16" height="16">
+            </div>
+            <div class="js-toggle-track-x">
+                <img src="data:image/png;base64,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" role="presentation" style="pointer-events: none;" width="16" height="16">
+            </div>
+        </div>
+        <div class="js-toggle-thumb"></div>
+        <input class="js-toggle-screenreader-only" type="checkbox" aria-label="Switch between Dark and Light mode">
+    </div>
+</div>
+<style>
+
+ 
+
+.js-toggle-wrapper {
+    display: table;
+    margin: 0 auto;
+}
+
+.js-toggle {
+    touch-action: pan-x;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .js-toggle-screenreader-only {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+  
+  .js-toggle-track {
+    width: 50px;
+    height: 24px;
+    padding: 0;
+    border-radius: 30px;
+    background-color: hsl(222, 14%, 7%);
+    transition: all 0.2s ease;
+  }
+  
+  .js-toggle-track-check {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    left: 5px;
+    top: 0px;
+    bottom: 0px;
+    margin-top: auto;
+    margin-bottom: auto;
+    line-height: 0;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  
+  .js-toggle--checked .js-toggle-track-check {
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+  
+  .js-toggle-track-x {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    right: 5px;
+    top: 0px;
+    bottom: 0px;
+    margin-top: auto;
+    margin-bottom: auto;
+    line-height: 0;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+  
+  .js-toggle--checked .js-toggle-track-x {
+    opacity: 0;
+  }
+  
+  .js-toggle-thumb {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #fafafa;
+    box-sizing: border-box;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0ms;
+    transform: translateX(0);
+  }
+  
+  .js-toggle--checked .js-toggle-thumb {
+    transform: translateX(26px);
+    border-color: #19ab27;
+  }
+  
+  .js-toggle--focus .js-toggle-thumb {
+    box-shadow: 0px 0px 2px 3px rgb(255, 167, 196);
+  }
+  
+  .js-toggle:active .js-toggle-thumb {
+    box-shadow: 0px 0px 5px 5px rgb(255, 167, 196);
+  }
+</style>
+<link disabled id="dark-mode-theme" rel="stylesheet" href="/css/dark.css">
+<script>
+    var body = document.body;
+	var switcher = document.getElementsByClassName('js-toggle')[0];
+    var darkTheme = document.getElementById("dark-mode-theme");
+
+	
+	switcher.addEventListener("click", function() {
+        this.classList.toggle('js-toggle--checked');
+        this.classList.add('js-toggle--focus');
+		
+		if (this.classList.contains('js-toggle--checked')) {
+			body.classList.add('dark-mode');
+            
+			
+			localStorage.setItem('darkMode', 'true');
+		} else {
+			body.classList.remove('dark-mode');
+            
+			setTimeout(function() {
+				localStorage.removeItem('darkMode');
+			}, 100);
+		}
+	})
+
+	
+	if (localStorage.getItem('darkMode')) {
+		
+        switcher.classList.add('js-toggle--checked');
+        body.classList.add('dark-mode');
+        
+	}
+
+</script>
+
+<p>P-FB 2004-2023</p>
+<p>Theme built with <a href="https://github.com/matcornic/hugo-theme-learn"><i class="fas fa-heart"></i></a> from <a href="https://getgrav.org">Grav</a> and <a href="https://gohugo.io/">Hugo</a></p>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="bodycontent">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+
+        
+
+<span id="sidebar-toggle-span">
+<a href="#" id="sidebar-toggle" data-sidebar-toggle=""><i class="fas fa-bars"></i> navigation</a>
+</span>
+
+ 
+<h3 id="i-classfas-fa-globei-site-pédagogique-de-p-f-bonnefoi"><i class="fas fa-globe"></i> Site pédagogique de P-F. Bonnefoi</h3>
+
+
+<div class="tab-panel">
+    <div class="tab-nav">
+    
+        <button
+          data-tab-item="à propos"
+          data-tab-group="intro"
+          class="tab-nav-button btn active"
+          onclick="switchTab('intro','à propos')"
+         >à propos</button>
+    
+        <button
+          data-tab-item="Bonne foi"
+          data-tab-group="intro"
+          class="tab-nav-button btn "
+          onclick="switchTab('intro','Bonne foi')"
+         >Bonne foi</button>
+    
+        <button
+          data-tab-item="Logo ?"
+          data-tab-group="intro"
+          class="tab-nav-button btn "
+          onclick="switchTab('intro','Logo ?')"
+         >Logo ?</button>
+    
+    </div>
+    <div class="tab-content">
+        
+        <div data-tab-item="à propos" data-tab-group="intro" class="tab-item active">
+            <h3 id="i-classfas-fa-university-aria-hiddentruei-la-récompense-dun-enseignant-est-la-réussite-de-ses-étudiants"><i class="fas fa-university" aria-hidden="true"></i> La récompense d&rsquo;un enseignant est la réussite de ses étudiants.</h3>
+<figure style="float:left">
+<a href="/PFBonnefoi.png" data-featherlight="image">
+<img src="/PFBonnefoi_hub872b439caedce51c4e5580ed17cbf70_432683_200x0_resize_box_3.png">
+</a>
+</figure>
+<p>Bienvenue sur mon site où vous trouverez mes supports de cours, TD et TP.</p>
+<p>L&rsquo;adresse est <code>p-fb.net</code>, ce qui correspond uniquement à mes initiales.</p>
+<p>L&rsquo;ancienne adresse était <strong>libpfb.so</strong>, c-à-d la bibliothèque partagée de P-F. B («.so», &ldquo;<em>shared object</em>&rdquo;).</p>
+<p><em>L&rsquo;adresse originale du site était ishtar.msi.unilim.fr.</em></p>
+<p>Des statistiques &ldquo;<em>Google Analytics</em>&rdquo; d&rsquo;accès au site sont disponibles sur cette page.</p>
+<p>L&rsquo;adresse pour m&rsquo;écrire est <a href="mailto:bonnefoi@unilim.fr">bonnefoi@unilim.fr</a></p>
+<p><i class="fab fa-linkedin"></i>
+ <a href="https://www.linkedin.com/in/pfbonnefoi/">linkedin/pfbonnefoi</a></p>
+<p><i class="fab fa-mastodon"></i>
+ <a href="https://mastodon.social/@pefclic">mastodon/@pefclic</a></p>
+
+        </div>
+        <div style="clear:both"></div>
+        
+        <div data-tab-item="Bonne foi" data-tab-group="intro" class="tab-item ">
+            <h3 id="magritte">Magritte</h3>
+<figure style="float:left">
+<a href="/Magritte_La-bonne-foi.jpg" data-featherlight="image">
+<img src="/Magritte_La-bonne-foi_hud6057c91cfdab0162ab4d9e97b2cffea_31438_200x0_resize_q75_box.jpg">
+</a>
+</figure>
+<p>Une œuvre d&rsquo;un artiste que j&rsquo;apprécie beaucoup: La bonne foi (1964-1965)</p>
+
+        </div>
+        <div style="clear:both"></div>
+        
+        <div data-tab-item="Logo ?" data-tab-group="intro" class="tab-item ">
+            <figure style="float:left">
+<a href="/csm_noun.png" data-featherlight="image">
+<img src="/csm_noun_hu8a5e848a385c94cda73ead38cbaa8f09_5722_200x0_resize_box_3.png">
+</a>
+</figure>
+<p>Le logo est une création d&rsquo;Andrew Cameron pour le Noun Project.</p>
+<p>Il évoque la sécurité avec le &ldquo;<em>black hat</em>&rdquo;, fait référence à Magritte, et en plus, correspond à ma signature :</p>
+<p>Mrs. Peel, we&rsquo;re needed&hellip;
+The Avengers</p>
+<p><em>inspiré de la série britannique &ldquo;Chapeau melon et bottes de cuir&rdquo;</em></p>
+
+        </div>
+        <div style="clear:both"></div>
+        
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div style="--fa: '&#xf249';--titre:'Modifications'" class="mynotices note"  ><div>
+<p>
+<ul>
+
+
+
+
+<li>
+  <span class="date">10/11/2026</span>
+  <a href="/master1/admin_reseaux/">Administration Réseaux </a>
+</li>
+
+
+
+
+
+
+<li>
+  <span class="date">08/11/2026</span>
+  <a href="/master1/proto_prog/">Protocoles et Programmation Réseaux </a>
+</li>
+
+
+
+
+<li>
+  <span class="date">04/11/2026</span>
+  <a href="/3IL/ASRC2/">ASRC2 </a>
+</li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+</p>
+
+</div></div>
+
+	
+  
+        
+        </div>
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+        
+                    
+                        
+            
+            
+        
+                    
+            
+        
+
+        
+
+
+	 
+	 
+    </div>
+
+    </section>
+
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1794315496"></script>
+    <script src="/js/perfect-scrollbar.min.js?1794315496"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1794315496"></script>
+    <script src="/js/jquery.sticky.js?1794315496"></script>
+    <script src="/js/featherlight.min.js?1794315496"></script>
+    <script src="/js/highlight.pack.js?1794315496"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1794315496"></script>
+    <script src="/js/learn.js?1794315496"></script>
+    <script src="/js/hugo-learn.js?1794315496"></script>
+    
+    
+
+  </body>
+</html>
+

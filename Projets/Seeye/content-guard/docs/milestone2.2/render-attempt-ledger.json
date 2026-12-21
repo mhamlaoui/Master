@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "baseline",
+    "png_count": 236,
+    "evidence_json": false,
+    "note": "Initial harness aborted waiting for a blue allow precondition. PNGs retained; no completed evidence JSON from this early harness version. Not counted as a completed run."
+  },
+  {
+    "tag": "diagnostic",
+    "png_count": 2616,
+    "evidence_json": true,
+    "note": "Pre-fix complete capture: 3 exposure failures. Cleanup encountered an unhandled late CDP ack; the owned native-registration receipt was inspected and used to remove the two temporary keys. Ack closure handling fixed."
+  },
+  {
+    "tag": "fixed",
+    "png_count": 389,
+    "evidence_json": true,
+    "note": "Partial post-fix run stopped at an unavailable blue-image setup precondition. Error and completed case records retained. Not counted as a full pass."
+  },
+  {
+    "tag": "fixed-final",
+    "png_count": 2724,
+    "evidence_json": true,
+    "note": "Script-created initial images. 40 cases complete; zero setup retries. Receive-time analysis falsely attributed three pre-ACTIVE frames to resume; compositor-time analysis retained alongside it."
+  },
+  {
+    "tag": "parser-final",
+    "png_count": 2434,
+    "evidence_json": true,
+    "note": "Final parser-created/genuinely lazy images. 40 cases complete; zero setup retries; no observed active exposure."
+  }
+]

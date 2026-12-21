@@ -1,0 +1,810 @@
+\documentclass[12pt,a4paper]{article}
+
+% ── Encodage & langue ────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ── Mise en page ─────────────────────────────────────────────────────────────
+\usepackage[top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{parskip}          % espace entre paragraphes, pas d'indentation
+\setlength{\parskip}{6pt}
+
+% ── Polices & couleurs ───────────────────────────────────────────────────────
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{mainblue}{RGB}{0,70,140}
+\definecolor{secblue}{RGB}{30,110,180}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{codegray}{RGB}{240,240,240}
+\definecolor{darkred}{RGB}{160,20,20}
+\definecolor{darkgreen}{RGB}{20,120,20}
+\definecolor{amber}{RGB}{180,100,0}
+
+% ── Titres personnalisés ─────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{mainblue}}{}{0em}{}[{\color{mainblue}\hrule height 1.5pt}]
+\titleformat{\subsection}{\large\bfseries\color{secblue}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{darkred}}{}{0em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+\titlespacing{\subsubsection}{0pt}{8pt}{2pt}
+
+% ── Tableaux ─────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\renewcommand{\arraystretch}{1.35}
+
+% ── Code / hexadécimal ───────────────────────────────────────────────────────
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codegray},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=flexible,
+  keepspaces=true,
+}
+\lstdefinestyle{python}{
+  language=Python,
+  keywordstyle=\bfseries\color{mainblue},
+  stringstyle=\color{darkgreen},
+  commentstyle=\itshape\color{amber},
+  numberstyle=\tiny\color{gray},
+  numbers=left,
+  numbersep=8pt,
+  showstringspaces=false,
+}
+\lstdefinestyle{hex}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{lightgray},
+}
+
+% ── Boîtes colorées ──────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbset{
+  boxrule=0.5pt,
+  arc=4pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+\newtcolorbox{notebox}{colback=blue!5!white, colframe=mainblue, title=\textbf{Note}}
+\newtcolorbox{warnbox}{colback=red!5!white, colframe=darkred, title=\textbf{Erreur}}
+\newtcolorbox{answerbox}{colback=green!4!white, colframe=darkgreen}
+\newtcolorbox{formulebox}{colback=amber!8!white, colframe=amber}
+
+% ── Divers ───────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=mainblue,
+  urlcolor=secblue,
+  pdftitle={Correction - Protocoles & Prog. Réseau - Décembre 2022},
+  pdfauthor={Correction détaillée},
+}
+
+% ── En-tête / Pied de page ───────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{mainblue}{\textbf{Protocoles \& Prog. Réseau --- Correction décembre 2022}}}
+\fancyhead[R]{\small\textcolor{gray}{Master 1\textsuperscript{ère} année}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Page de titre ────────────────────────────────────────────────────────────
+\title{
+  \vspace{-1cm}
+  {\Large\color{mainblue}\textbf{Université de Limoges}}\\[4pt]
+  {\normalsize Master 1\textsuperscript{ère} année --- Protocoles \& Programmation Réseau}\\[12pt]
+  \color{mainblue}\rule{\linewidth}{1.5pt}\\[8pt]
+  {\LARGE\bfseries Correction Détaillée}\\
+  {\large Examen Décembre 2022}\\[6pt]
+  \color{mainblue}\rule{\linewidth}{1.5pt}
+}
+\author{}
+\date{}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-1.5cm}
+
+\begin{tcolorbox}[colback=mainblue!8!white, colframe=mainblue]
+Ce document présente la correction complète et détaillée de l'examen.
+Chaque raisonnement est expliqué pas à pas, en partant du principe que les notions
+ne sont pas encore maîtrisées.
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Exercice 1 --- Audit réseau \& Analyse de trafic (7 pts)}
+% =============================================================================
+
+\subsection{Préambule : comment lire un dump hexadécimal}
+
+Un dump de trame capturé (par exemple avec Wireshark ou \texttt{tcpdump}) se présente ainsi :
+
+\begin{lstlisting}[style=hex]
+OFFSET   OCTETS EN HEXADECIMAL (16 par ligne)             ASCII
+0000     24 11 45 AB 39 A5  4C 6D 58 23 68 A8  08 00  45 00  $.E.9.LmX#h...E.
+\end{lstlisting}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item L'\textbf{offset} (colonne de gauche) est exprimé en \textbf{hexadécimal}. \texttt{0010} = 16 en décimal, \texttt{0020} = 32, etc.
+  \item Chaque paire de chiffres hexadécimaux représente \textbf{1 octet} (\texttt{00} = 0, \texttt{FF} = 255).
+  \item Les protocoles réseau s'empilent en couches (modèle OSI) : Ethernet $\to$ IP $\to$ TCP/UDP $\to$ données.
+\end{itemize}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Décodage complet --- Trame 1}
+
+\begin{lstlisting}[style=hex]
+0000  24 11 45 AB 39 A5  4C 6D 58 23 68 A8  08 00  45 00
+0010  00 28  AA 8E  00 00  3F  06  6B D8  C1 32 B9 11  C9 11
+0020  22 14  00 16  4F E2  00 00 00 00  00 00 00 01  50  14
+0030  00 00  FA 6D  00 00
+\end{lstlisting}
+
+\subsubsection{En-tête Ethernet (octets 0--13, 14 octets au total)}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Champ} & \textbf{Octets bruts} & \textbf{Valeur} & \textbf{Rôle} \\
+\midrule
+MAC destination & \texttt{24 11 45 AB 39 A5} & \texttt{24:11:45:AB:39:A5} & Qui reçoit la trame \\
+MAC source      & \texttt{4C 6D 58 23 68 A8} & \texttt{4C:6D:58:23:68:A8} & Qui envoie la trame \\
+EtherType       & \texttt{08 00}             & \textbf{IPv4} & Protocole encapsulé \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{En-tête IP (octets 14--33, 20 octets)}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{llllX}
+\toprule
+\textbf{Champ} & \textbf{Octets} & \textbf{Valeur} & \textbf{Explication} \\
+\midrule
+Version + IHL & \texttt{45} & Version=4, IHL=5 & IHL$\times$4 = 20 octets d'en-tête \\
+Longueur totale & \texttt{00 28} & \textbf{40 octets} & Taille totale du datagramme IP \\
+Identification  & \texttt{AA 8E} & --- & Identifiant du paquet \\
+Flags + Offset  & \texttt{00 00} & Flags=0, Offset=0 & Pas de fragmentation \\
+TTL             & \texttt{3F}    & \textbf{63} & Time To Live \\
+Protocole       & \texttt{06}    & \textbf{TCP (6)} & Protocole encapsulé \\
+IP source       & \texttt{C1 32 B9 11} & \textbf{193.50.185.17} & C1=193, 32=50, B9=185, 11=17 \\
+IP destination  & \texttt{C9 11 22 14} & \textbf{201.17.34.20}  & C9=201, 11=17, 22=34, 14=20 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection{En-tête TCP (octets 34--53, 20 octets)}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{llllX}
+\toprule
+\textbf{Champ} & \textbf{Octets} & \textbf{Valeur} & \textbf{Explication} \\
+\midrule
+Port source       & \texttt{00 16} & \textbf{22 = SSH} & Port du serveur SSH \\
+Port destination  & \texttt{4F E2} & \textbf{20450}    & Port éphémère du client \\
+Numéro de séquence & \texttt{00 00 00 00} & 0 & --- \\
+Numéro d'acquittement & \texttt{00 00 00 01} & 1 & Acquitte le SYN du client (seq=0) \\
+Data offset & \texttt{50} & 5$\times$4 = 20 octets & Taille en-tête TCP \\
+Flags & \texttt{14} & \textbf{ACK + RST} & Voir détail ci-dessous \\
+Fenêtre & \texttt{00 00} & 0 & --- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Décodage des flags TCP} \texttt{0x14} = \texttt{0001 0100} :
+
+\begin{lstlisting}[style=hex]
+Bit :  CWR  ECE  URG  ACK  PSH  RST  SYN  FIN
+Val :   0    0    0    1    0    1    0    0
+\end{lstlisting}
+
+\begin{answerbox}
+\textbf{Flags = ACK + RST} : le serveur SSH réinitialise (rejette) la connexion TCP.
+Données applicatives = 40 - 20 (IP) - 20 (TCP) = \textbf{0 octet}. Normal pour un RST.
+\end{answerbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Décodage complet --- Trame 2}
+
+\begin{lstlisting}[style=hex]
+0000  01 56 BC AB 10 20  4C 6D 58 23 68 A8  08 00  45 00
+0010  00 28  64 62  00 00  3E  06  86 E8  A4 51 01 19  C9 11
+0020  23 0A  01 BB  28 10  00 00 00 00  00 00 00 01  50  12
+0030  00 00  F4 80  00 00
+\end{lstlisting}
+
+\subsubsection{En-tête Ethernet}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Champ} & \textbf{Valeur} & \textbf{Remarque} \\
+\midrule
+MAC destination & \texttt{01:56:BC:AB:10:20} & Destinataire sur le LAN \\
+MAC source      & \texttt{4C:6D:58:23:68:A8} & \textbf{Identique à la Trame 1 !} \\
+EtherType       & \texttt{08 00} = IPv4 & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{En-tête IP}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Champ} & \textbf{Valeur} & \textbf{Remarque} \\
+\midrule
+Longueur totale & 40 octets & --- \\
+TTL             & \texttt{3E} = \textbf{62} & Un saut de moins que Trame 1 \\
+Protocole       & TCP & --- \\
+IP source       & \texttt{A4 51 01 19} = \textbf{164.81.1.25} & Serveur HTTPS \\
+IP destination  & \texttt{C9 11 23 0A} = \textbf{201.17.35.10} & Client local \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{En-tête TCP}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Champ} & \textbf{Valeur} & \textbf{Remarque} \\
+\midrule
+Port source      & \texttt{01 BB} = \textbf{443 = HTTPS} & Serveur HTTPS \\
+Port destination & \texttt{28 10} = \textbf{10256} & Port éphémère du client \\
+Flags            & \texttt{12} = \textbf{SYN + ACK} & 2\textsuperscript{e} étape du 3-way handshake \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Décodage des flags} \texttt{0x12} = \texttt{0001 0010} :
+
+\begin{lstlisting}[style=hex]
+Bit :  CWR  ECE  URG  ACK  PSH  RST  SYN  FIN
+Val :   0    0    0    1    0    0    1    0
+\end{lstlisting}
+
+\begin{answerbox}
+\textbf{Flags = SYN + ACK} : le serveur HTTPS répond au SYN du client. C'est la 2\textsuperscript{e} étape du \emph{3-way handshake} TCP (SYN $\to$ \textbf{SYN-ACK} $\to$ ACK).
+\end{answerbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question a --- Ce qu'on apprend de ces deux trames (6 pts)}
+
+\subsubsection{La MAC source est identique : même équipement physique}
+
+La MAC source \texttt{4C:6D:58:23:68:A8} est \textbf{identique dans les deux trames}, bien que les adresses IP sources soient différentes (193.50.185.17 et 164.81.1.25).
+
+Quand un \textbf{routeur} transmet un paquet, il met sa propre adresse MAC comme source Ethernet, mais \textbf{conserve} les adresses IP originales. On est donc en présence d'un \textbf{routeur/passerelle} qui reçoit des paquets extérieurs et les relaie vers le réseau local.
+
+\subsubsection{Deux clients distincts sur le réseau local}
+
+Chaque trame va vers une adresse MAC différente, donc vers \textbf{deux machines locales distinctes} :
+\begin{itemize}[leftmargin=1.5em]
+  \item \texttt{24:11:45:AB:39:A5} $\leftrightarrow$ IP \textbf{201.17.34.20}
+  \item \texttt{01:56:BC:AB:10:20} $\leftrightarrow$ IP \textbf{201.17.35.10}
+\end{itemize}
+
+\subsubsection{Le TTL révèle la distance au routeur local}
+
+La valeur initiale de TTL est généralement 64 (Linux), 128 (Windows).
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Trame} & \textbf{TTL observé} & \textbf{TTL initial supposé} & \textbf{Sauts traversés} \\
+\midrule
+1 & 63 & 64 & \textbf{1} (le routeur local) \\
+2 & 62 & 64 & \textbf{2} (un routeur intermédiaire + local) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le serveur 193.50.185.17 est directement derrière le routeur local (1 saut). Le serveur 164.81.1.25 est un saut plus éloigné.
+
+\begin{notebox}
+193.50.185.x correspond au sous-réseau de l'Université de Limoges (visible dans l'exercice 3 : le FAI est à 193.50.185.254/24). Le serveur SSH est très probablement \textbf{sur le réseau de l'université}.
+\end{notebox}
+
+\subsubsection{Les services utilisés}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Trame 1 --- Port 22 (SSH), flags RST+ACK} : Le serveur SSH \textbf{193.50.185.17} rejette une tentative de connexion provenant du client local \textbf{201.17.34.20}. Le client avait envoyé un SYN (seq=0) ; le serveur répond RST+ACK (ack=1 = seq+1 du SYN). La connexion SSH est \textbf{refusée}.
+
+  \item \textbf{Trame 2 --- Port 443 (HTTPS), flags SYN+ACK} : Le serveur HTTPS \textbf{164.81.1.25} répond favorablement au SYN du client local \textbf{201.17.35.10}. Une connexion HTTPS est \textbf{en cours d'établissement}.
+\end{itemize}
+
+\subsubsection{Bilan}
+
+\begin{tcolorbox}[colback=mainblue!6!white, colframe=mainblue, title=\textbf{Synthèse --- Question a}]
+\begin{itemize}[leftmargin=1.5em]
+  \item Il existe un \textbf{routeur/passerelle} (MAC \texttt{4C:6D:58:23:68:A8}) sur le réseau local.
+  \item Le réseau local utilise des \textbf{adresses IP publiques} (201.17.x.x), typique d'un réseau universitaire.
+  \item Deux machines locales communiquent avec l'extérieur :
+    \begin{itemize}
+      \item \textbf{201.17.34.20} a tenté une connexion SSH vers un serveur universitaire $\to$ \textbf{refusée}
+      \item \textbf{201.17.35.10} établit une connexion HTTPS vers un serveur externe $\to$ \textbf{en cours}
+    \end{itemize}
+  \item Les serveurs sont respectivement à 1 et 2 sauts du réseau local.
+\end{itemize}
+\end{tcolorbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question b --- Sur quelle machine la capture a-t-elle eu lieu ? (1 pt)}
+
+\begin{answerbox}
+La capture a été effectuée sur la machine de MAC \texttt{4C:6D:58:23:68:A8}, c'est-à-dire le \textbf{routeur/passerelle} du réseau local.
+\end{answerbox}
+
+\textbf{Justification :} Les deux trames ont des MAC destinations \textbf{différentes} (\texttt{24:11:45:AB:39:A5} et \texttt{01:56:BC:AB:10:20}). Dans un réseau commuté (switch), chaque machine ne voit que les trames qui lui sont directement adressées. Aucune des machines destinataires ne peut donc voir les deux trames à la fois. En revanche, le routeur qui \textbf{émet} les deux trames les voit forcément toutes les deux. La capture a donc logiquement été effectuée \textbf{sur le routeur lui-même}.
+
+\newpage
+% =============================================================================
+\section{Exercice 2 --- Programmation réseau (3 pts)}
+% =============================================================================
+
+\subsection{Description : ce que fait le programme}
+
+Ce programme est un \textbf{serveur relais TCP bidirectionnel} (proxy transparent) :
+
+\begin{enumerate}[leftmargin=2em]
+  \item Il écoute les connexions entrantes sur le port \textbf{6800}.
+  \item Quand un client se connecte, il crée un \textbf{processus fils} via \texttt{os.fork()}.
+  \item Ce fils ouvre une 2\textsuperscript{e} connexion TCP vers un service cible sur le port \textbf{6789} (en local).
+  \item Le fils se duplique à nouveau (\texttt{os.fork()}) pour gérer les deux sens simultanément :
+    \begin{itemize}
+      \item \textbf{Processus A} : lit les données du client $\to$ les envoie au service cible
+      \item \textbf{Processus B} : lit les réponses du service cible $\to$ les renvoie au client
+    \end{itemize}
+  \item Le \textbf{processus parent} reboucle pour accepter de nouvelles connexions.
+\end{enumerate}
+
+\begin{center}
+\begin{tcolorbox}[colback=gray!8, colframe=gray, width=0.75\textwidth]
+\texttt{Client $\longleftrightarrow$ [port 6800] \textbf{RELAIS} [port 6789] $\longleftrightarrow$ Service cible}
+\end{tcolorbox}
+\end{center}
+
+\subsection{Programme original (avec erreurs)}
+
+\begin{lstlisting}[style=python, caption={Programme original --- 5 erreurs}]
+#!/usr/bin/python
+import os, socket, sys
+
+adresse_hote = ''
+numero_port = 6800
+tsap_relais = ('', 6789)
+ma_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP)
+ma_socket.bind(adresse_hote, numero_port)    # ERREUR 1
+
+while 1:                                      # ERREUR 2 (manque listen)
+    (nouvelle_connexion, depuis) = ma_socket.accept()
+    pid = os.fork                             # ERREUR 3
+    if (not pid):
+        socket_relais = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        socket_relais.connect(tsap_relais)
+        pid2 = os.fork()
+        if pid2:
+            while 1:
+                donnees = ma_socket.recv(1024)  # ERREUR 4
+                socket_relais.send(donnees)
+            nouvelle_connexion.close()
+            socket_relais.close()
+            sys.exit()
+        else:
+            while 1:
+                donnees = socket_relais.recv(1024)
+                nouvelle_connexion.sendall(donnees)
+            socket_relais.close()
+            nouvelle_connexion.close()
+            sys.exit()
+    ma_socket.close()                         # ERREUR 5
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Identification et correction des erreurs}
+
+\begin{warnbox}[title=\textbf{Erreur 1 --- Ligne 8 : \texttt{bind()} attend un tuple}]
+\textbf{Code incorrect :} \quad \texttt{ma\_socket.bind(adresse\_hote, numero\_port)}\\[4pt]
+\textbf{Code correct :} \quad \texttt{ma\_socket.bind((adresse\_hote, numero\_port))}\\[4pt]
+En Python, \texttt{bind()} prend \textbf{un seul argument} : un tuple \texttt{(adresse, port)}.
+Les doubles parenthèses ne sont pas stylistiques, elles créent le tuple.
+\end{warnbox}
+
+\begin{warnbox}[title=\textbf{Erreur 2 --- Ligne manquante : \texttt{listen()} absent avant \texttt{accept()}}]
+\textbf{Code à ajouter après le bind :}\\[4pt]
+\texttt{ma\_socket.listen(5)}\\[4pt]
+Sans \texttt{listen()}, la socket ne passe pas en mode ``attente de connexions''.
+L'appel à \texttt{accept()} échouerait immédiatement. Le paramètre \texttt{5} est la taille
+de la file d'attente de connexions en attente (backlog).
+\end{warnbox}
+
+\begin{warnbox}[title=\textbf{Erreur 3 --- Ligne 12 : \texttt{os.fork} sans parenthèses}]
+\textbf{Code incorrect :} \quad \texttt{pid = os.fork}\\[4pt]
+\textbf{Code correct :} \quad \texttt{pid = os.fork()}\\[4pt]
+Sans \texttt{()}, Python n'appelle \textbf{pas} la fonction : il assigne simplement l'objet
+fonction à \texttt{pid}. La variable \texttt{pid} n'est jamais 0 (un objet fonction est
+\emph{truthy}), donc la condition \texttt{if not pid} est toujours fausse.
+Le fork ne se produit \textbf{jamais}.
+\end{warnbox}
+
+\begin{warnbox}[title=\textbf{Erreur 4 --- Ligne 19 : mauvaise socket pour \texttt{recv()}}]
+\textbf{Code incorrect :} \quad \texttt{donnees = ma\_socket.recv(1024)}\\[4pt]
+\textbf{Code correct :} \quad \texttt{donnees = nouvelle\_connexion.recv(1024)}\\[4pt]
+\texttt{ma\_socket} est la socket \textbf{d'écoute} (server socket).
+Les données du client transitent sur \texttt{nouvelle\_connexion}, retournée par \texttt{accept()}.
+Faire un \texttt{recv()} sur la socket d'écoute est une erreur.
+\end{warnbox}
+
+\begin{warnbox}[title=\textbf{Erreur 5 --- Ligne 31 : \texttt{ma\_socket.close()} au mauvais endroit}]
+Dans le processus \textbf{parent} (pid $\neq$ 0), \texttt{if not pid} est faux, donc le parent
+tombe sur \texttt{ma\_socket.close()} \textbf{à chaque itération de la boucle}
+et ferme le socket serveur. Le serveur ne peut plus accepter de nouvelles connexions.\\[4pt]
+\textbf{Correction :} Déplacer \texttt{ma\_socket.close()} \textbf{à l'intérieur du bloc enfant}
+(l'enfant n'a pas besoin de la socket serveur) et fermer \texttt{nouvelle\_connexion} dans le parent.
+\end{warnbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Programme corrigé}
+
+\begin{lstlisting}[style=python, caption={Programme corrigé --- 5 erreurs réparées}]
+#!/usr/bin/python
+import os, socket, sys
+
+adresse_hote = ''
+numero_port = 6800
+tsap_relais = ('', 6789)
+ma_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP)
+ma_socket.bind((adresse_hote, numero_port))   # CORR. 1 : tuple
+ma_socket.listen(5)                            # CORR. 2 : listen() ajoute
+
+while 1:
+    (nouvelle_connexion, depuis) = ma_socket.accept()
+    pid = os.fork()                            # CORR. 3 : parentheses
+    if (not pid):                              # dans l'enfant (pid == 0)
+        ma_socket.close()                      # CORR. 5 : fermer serveur dans enfant
+        socket_relais = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        socket_relais.connect(tsap_relais)
+        pid2 = os.fork()
+        if pid2:                               # parent du 2e fork
+            while 1:
+                donnees = nouvelle_connexion.recv(1024)  # CORR. 4 : bonne socket
+                socket_relais.send(donnees)
+            nouvelle_connexion.close()
+            socket_relais.close()
+            sys.exit()
+        else:                                  # enfant du 2e fork
+            while 1:
+                donnees = socket_relais.recv(1024)
+                nouvelle_connexion.sendall(donnees)
+            socket_relais.close()
+            nouvelle_connexion.close()
+            sys.exit()
+    nouvelle_connexion.close()                 # CORR. 5 : parent ferme sa copie
+\end{lstlisting}
+
+\newpage
+% =============================================================================
+\section{Exercice 3 --- Tables de routage (7 pts)}
+% =============================================================================
+
+\subsection{Rappel de la topologie}
+
+Les 4 routeurs forment un \textbf{carré} (anneau) interconnecté par des réseaux \texttt{192.168.x.0/24}.
+Chaque routeur possède aussi un réseau \textbf{Res} en \texttt{/26}. L'accès à Internet se fait
+\textbf{uniquement} via RouteurC (eth2 $\to$ FAI à 193.50.185.254).
+
+\begin{center}
+\begin{tabular}{c}
+\texttt{Res2 --- [RouteurA] ---(192.168.10.0/24)--- [RouteurB] --- Res4}\\
+\texttt{\phantom{Res2 --- }|                                    |}\\
+\texttt{\phantom{Re}(192.168.20.0/24)              (192.168.40.0/24)}\\
+\texttt{\phantom{Res2 --- }|                                    |}\\
+\texttt{Res3 --- [RouteurC] ---(192.168.30.0/24)--- [RouteurD] --- Res1}\\
+\texttt{\phantom{Res2 --- }|}\\
+\texttt{\phantom{Res2 --}Internet (via FAI 193.50.185.254)}\\
+\end{tabular}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question a --- Adresses des réseaux Res1 à Res4 (1 pt)}
+
+Un masque \textbf{/26} = 255.255.255.192. Chaque bloc couvre \textbf{64 adresses}.
+Les 4 blocs de 115.217.63.0/24 en /26 sont : .0--63, .64--127, .128--191, .192--255.
+
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Réseau} & \textbf{Routeur} & \textbf{Interface} & \textbf{IP interface} & \textbf{Adresse réseau} \\
+\midrule
+Res1 & RouteurD & eth0 & 115.217.63.62/26  & \textbf{115.217.63.0/26} \\
+Res2 & RouteurA & eth2 & 115.217.63.126/26 & \textbf{115.217.63.64/26} \\
+Res3 & RouteurC & eth1 & 115.217.63.190/26 & \textbf{115.217.63.128/26} \\
+Res4 & RouteurB & eth2 & 115.217.63.254/26 & \textbf{115.217.63.192/26} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question b --- Tables de routage avec répartition de charge (3 pts)}
+
+\textbf{Principe retenu :}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Res1 $\to$ Res2} : chemin \textbf{D $\to$ B $\to$ A} (via 192.168.40 puis 192.168.10)
+  \item \textbf{Res2 $\to$ Res1} : chemin \textbf{A $\to$ C $\to$ D} (via 192.168.20 puis 192.168.30)
+\end{itemize}
+
+Les deux chemins sont \textbf{disjoints}, ce qui répartit la charge sur deux liens physiques différents.
+\textbf{Internet} : tout passe par RouteurC (seul connecté au FAI).
+
+\subsubsection{Table de routage --- RouteurA}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{Xllll}
+\toprule
+\textbf{Destination} & \textbf{Masque} & \textbf{Passerelle} & \textbf{Interface} & \textbf{Note} \\
+\midrule
+115.217.63.64.0  & /26 & direct          & eth2 & Res2 (direct) \\
+192.168.10.0     & /24 & direct          & eth0 & Lien A--B \\
+192.168.20.0     & /24 & direct          & eth1 & Lien A--C \\
+\textbf{115.217.63.0} & \textbf{/26} & \textbf{192.168.20.253} & \textbf{eth1} & \textbf{Res1 via C$\to$D} \\
+115.217.63.128.0 & /26 & 192.168.20.253  & eth1 & Res3 via C \\
+115.217.63.192.0 & /26 & 192.168.10.253  & eth0 & Res4 via B \\
+192.168.30.0     & /24 & 192.168.20.253  & eth1 & Lien C--D \\
+192.168.40.0     & /24 & 192.168.10.253  & eth0 & Lien B--D \\
+\textbf{0.0.0.0} & \textbf{/0}  & \textbf{192.168.20.253} & \textbf{eth1} & \textbf{Internet via C} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection{Table de routage --- RouteurC}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{Xllll}
+\toprule
+\textbf{Destination} & \textbf{Masque} & \textbf{Passerelle} & \textbf{Interface} & \textbf{Note} \\
+\midrule
+192.168.20.0     & /24 & direct          & eth0 & Lien A--C \\
+115.217.63.128.0 & /26 & direct          & eth1 & Res3 (direct) \\
+193.50.185.0     & /24 & direct          & eth2 & Lien Internet \\
+192.168.30.0     & /24 & direct          & eth3 & Lien C--D \\
+\textbf{115.217.63.0} & \textbf{/26} & \textbf{192.168.30.253} & \textbf{eth3} & \textbf{Res1 via D} \\
+115.217.63.64.0  & /26 & 192.168.20.254  & eth0 & Res2 via A \\
+115.217.63.192.0 & /26 & 192.168.30.253  & eth3 & Res4 via D$\to$B \\
+192.168.10.0     & /24 & 192.168.20.254  & eth0 & Lien A--B \\
+192.168.40.0     & /24 & 192.168.30.253  & eth3 & Lien B--D \\
+\textbf{0.0.0.0} & \textbf{/0}  & \textbf{193.50.185.254} & \textbf{eth2} & \textbf{Internet via FAI} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection{Table de routage --- RouteurD}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{Xllll}
+\toprule
+\textbf{Destination} & \textbf{Masque} & \textbf{Passerelle} & \textbf{Interface} & \textbf{Note} \\
+\midrule
+115.217.63.0     & /26 & direct          & eth0 & Res1 (direct) \\
+192.168.40.0     & /24 & direct          & eth1 & Lien B--D \\
+192.168.30.0     & /24 & direct          & eth2 & Lien C--D \\
+\textbf{115.217.63.64.0} & \textbf{/26} & \textbf{192.168.40.254} & \textbf{eth1} & \textbf{Res2 via B$\to$A} \\
+115.217.63.128.0 & /26 & 192.168.30.254  & eth2 & Res3 via C \\
+115.217.63.192.0 & /26 & 192.168.40.254  & eth1 & Res4 via B \\
+192.168.10.0     & /24 & 192.168.40.254  & eth1 & Lien A--B \\
+192.168.20.0     & /24 & 192.168.30.254  & eth2 & Lien A--C \\
+\textbf{0.0.0.0} & \textbf{/0}  & \textbf{192.168.30.254} & \textbf{eth2} & \textbf{Internet via C} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection{Table de routage --- RouteurB}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{Xllll}
+\toprule
+\textbf{Destination} & \textbf{Masque} & \textbf{Passerelle} & \textbf{Interface} & \textbf{Note} \\
+\midrule
+192.168.10.0     & /24 & direct          & eth0 & Lien A--B \\
+192.168.40.0     & /24 & direct          & eth1 & Lien B--D \\
+115.217.63.192.0 & /26 & direct          & eth2 & Res4 (direct) \\
+115.217.63.0     & /26 & 192.168.40.253  & eth1 & Res1 via D \\
+\textbf{115.217.63.64.0} & \textbf{/26} & \textbf{192.168.10.254} & \textbf{eth0} & \textbf{Res2 via A} \\
+115.217.63.128.0 & /26 & 192.168.10.254  & eth0 & Res3 via A$\to$C \\
+192.168.20.0     & /24 & 192.168.10.254  & eth0 & Lien A--C \\
+192.168.30.0     & /24 & 192.168.40.253  & eth1 & Lien C--D \\
+0.0.0.0          & /0  & 192.168.10.254  & eth0 & Internet via A$\to$C \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{answerbox}
+\textbf{Vérification des chemins :}\\
+Res1 $\to$ Res2 : Res1 $\to$ RouteurD (eth1) $\to$ RouteurB (192.168.40.254) $\to$ RouteurA (192.168.10.254) $\to$ Res2 \checkmark\\
+Res2 $\to$ Res1 : Res2 $\to$ RouteurA (eth1) $\to$ RouteurC (192.168.20.253) $\to$ RouteurD (192.168.30.253) $\to$ Res1 \checkmark\\
+Les deux chemins sont bien \textbf{distincts}.
+\end{answerbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question c --- Machine M (115.217.63.10) joignable depuis Res2 par le même chemin (2 pts)}
+
+\textbf{Situation actuelle :}
+\begin{itemize}[leftmargin=1.5em]
+  \item M $\to$ Res2 : chemin \textbf{D $\to$ B $\to$ A} (défini en b)
+  \item Res2 $\to$ M : chemin \textbf{A $\to$ C $\to$ D} (route générale Res1)
+\end{itemize}
+
+\textbf{Objectif :} Res2 $\to$ M emprunte \textbf{A $\to$ B $\to$ D} (inverse du chemin M$\to$Res2).
+
+\begin{answerbox}
+\textbf{Oui, c'est possible.} On ajoute une \textbf{route hôte /32} pour M sur RouteurA.
+\end{answerbox}
+
+\textbf{Principe du longest prefix match :} quand plusieurs routes correspondent à une destination,
+le routeur choisit celle avec le masque le \textbf{plus long}. Une route \texttt{/32}
+(hôte unique) est plus spécifique qu'une route \texttt{/26} (sous-réseau) et prend la priorité.
+
+\textbf{Modification à apporter à RouteurA} (ajouter une ligne) :
+
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Destination} & \textbf{Masque} & \textbf{Passerelle} & \textbf{Interface} & \textbf{Note} \\
+\midrule
+\textbf{115.217.63.10} & \textbf{/32} & \textbf{192.168.10.253} & \textbf{eth0} & \textbf{M uniquement, via B$\to$D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Pour les \textbf{autres machines de Res1}, la route générale \texttt{115.217.63.0/26} via RouteurC (eth1)
+s'applique toujours (chemin A$\to$C$\to$D). Aucune modification sur RouteurB ni RouteurD n'est nécessaire.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question d --- Empêcher Res4 d'accéder à Internet (1 pt)}
+
+\begin{answerbox}
+\textbf{Oui.} Il suffit de \textbf{supprimer la route par défaut (0.0.0.0/0) de RouteurB}.
+\end{answerbox}
+
+\textbf{Pourquoi cela fonctionne :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Les machines de Res4 ont RouteurB comme seule passerelle.
+  \item Sans route par défaut sur RouteurB, les paquets à destination d'adresses Internet sont \textbf{abandonnés} par RouteurB.
+\end{itemize}
+
+\textbf{Pourquoi cela n'impacte pas les autres Res :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Res1 accède à Internet via RouteurD $\to$ RouteurC (sans passer par RouteurB).
+  \item Res2 accède à Internet via RouteurA $\to$ RouteurC (sans passer par RouteurB).
+  \item Res3 est directement connecté à RouteurC.
+\end{itemize}
+
+RouteurB est le \textbf{seul point de sortie} de Res4. En supprimant sa route par défaut,
+on coupe l'accès à Internet de Res4 uniquement.
+
+\newpage
+% =============================================================================
+\section{Exercice 4 --- Fragmentation (3 pts)}
+% =============================================================================
+
+\subsection{Rappels fondamentaux}
+
+\begin{formulebox}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{MTU} : taille maximale d'un datagramme IP sur un réseau (en-tête IP inclus).
+  \item \textbf{En-tête IP standard} : \textbf{20 octets} (sans options).
+  \item \textbf{En-tête UDP} : \textbf{8 octets} (ports src/dst 2+2, longueur 2, checksum 2).
+  \item \textbf{Fragment offset} : exprimé en \textbf{multiples de 8 octets}. La taille des données de chaque fragment (sauf le dernier) doit être un \textbf{multiple de 8}.
+  \item Chaque fragment reçoit son propre en-tête IP de 20 octets.
+\end{itemize}
+\end{formulebox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question a --- Taille maximale des données UDP dans le réseau A (1 pt)}
+
+\begin{align*}
+\text{Données UDP max} &= \text{MTU}_A - \text{En-tête IP} - \text{En-tête UDP} \\
+                       &= 1500 - 20 - 8 \\
+                       &= \mathbf{1472 \text{ octets}}
+\end{align*}
+
+\begin{answerbox}
+La taille maximale des données applicatives dans un paquet UDP sur le réseau A est \textbf{1472 octets}.
+\end{answerbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Question b --- Fragmentation dans le réseau B (2 pts)}
+
+\subsubsection{Structure du paquet UDP de taille maximale}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{En-tête IP} & \textbf{En-tête UDP} & \textbf{Données UDP} \\
+20 octets & 8 octets & 1472 octets \\
+\hline
+\multicolumn{3}{|c|}{$\underbrace{\hspace{10cm}}_{\text{Datagramme IP total : 1500 octets}}$} \\
+\hline
+\multicolumn{3}{|c|}{$\underbrace{\hspace{8cm}}_{\text{Charge utile IP : 1480 octets}}$} \\
+\hline
+\end{tabular}
+\end{center}
+
+Ce datagramme de \textbf{1500 octets} doit traverser le réseau B dont la \textbf{MTU = 1000 octets}.
+
+\subsubsection{Calcul}
+
+\begin{align*}
+\text{Espace données par fragment} &= \text{MTU}_B - \text{En-tête IP fragment} \\
+                                   &= 1000 - 20 = 980 \text{ octets} \\[6pt]
+\text{Mais doit être multiple de 8} &\Rightarrow \left\lfloor \frac{980}{8} \right\rfloor \times 8 = 122 \times 8 = \mathbf{976 \text{ octets}}
+\end{align*}
+
+Total à fragmenter : \textbf{1480 octets} (en-tête UDP + données).
+
+\subsubsection{Fragment 1}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Données transportées} & 976 octets (en-tête UDP [8] + 968 octets de données UDP) \\
+\textbf{Taille totale (IP)} & $20 + 976 = \mathbf{996 \text{ octets}} \leq 1000$ \checkmark \\
+\textbf{Offset} & $0 / 8 = \mathbf{0}$ \\
+\textbf{Flag MF} & \textbf{1} (d'autres fragments suivent) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Fragment 2}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Données restantes} & $1480 - 976 = 504$ octets \\
+\textbf{Taille totale (IP)} & $20 + 504 = \mathbf{524 \text{ octets}} \leq 1000$ \checkmark \\
+\textbf{Offset} & $976 / 8 = \mathbf{122}$ \\
+\textbf{Flag MF} & \textbf{0} (dernier fragment) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Tableau récapitulatif}
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Fragment} & \textbf{Données (octets)} & \textbf{Taille totale IP} & \textbf{Offset} & \textbf{MF} \\
+\midrule
+1 & 976 & \textbf{996 octets} & \textbf{0} & 1 \\
+2 & 504 & \textbf{524 octets} & \textbf{122} & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Vérification :} $976 + 504 = 1480$ octets \checkmark (toute la charge utile originale est transmise)
+
+\begin{notebox}
+\textbf{Comment le destinataire réassemble-t-il ?} Il utilise le champ \emph{Identification}
+(identique dans les deux fragments), les offsets et le flag MF pour reconstituer le datagramme
+original de 1500 octets dans le bon ordre.
+\end{notebox}
+
+\end{document}

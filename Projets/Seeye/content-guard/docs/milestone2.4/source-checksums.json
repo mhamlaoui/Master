@@ -1,0 +1,20 @@
+{
+  "apps/extension/background.ts": "34c5c164e1217527f88df21097f3632d45200ce11a7e0b5a60598a6caa3d8093",
+  "apps/extension/content.ts": "67781edc571825f3816839b0bcea4c3dcb459be5f588fb62a30e701e38f2aaf2",
+  "apps/extension/bounded.ts": "da8c4d78f1e731764a755621b79d35f55df34e43692d9e59294ec9edc54b1ce5",
+  "apps/extension/bounded-manifest.ts": "4dacb6cdad5b0ee99aa8062f9423537ba91175b79a83ff3417db392bd804318c",
+  "scripts/fixtures.mjs": "5c03d57101589c230171aa002832e44b06e1415dde6775e26a223257b148b048",
+  "scripts/browser-harness.mjs": "2cfe68540395ae1ca93eb21b3719b7098397af48c9c4fa1998b8f317f119b218",
+  "scripts/demo.mjs": "a395d4288504b6b85c995f1db9a765025d73fc29fe15bca3024939b242486fe9",
+  "scripts/evaluate23.py": "e6309364bc4abbea6b449d9a5b63fe770315fd266f57e33e81bef5a07a011001",
+  "scripts/release24.py": "bf8720847133f18cfd326dd43c405c3d970cd8ff63ee1fa855e43fd13b714088",
+  "scripts/check24.py": "70ce552630500167e292403fb255be14936e809375e3ba455c06ccce95314003",
+  "scripts/analyze-bounded.py": "73721c010f1c1ea9c764896d3404588c1e2f0f3a33153db178e448900843a1eb",
+  "tests/test_policy23.py": "d52ea43e0efbe2bd76df6d8d80885db6f34941c8743c6354ca275ea27ba4c4aa",
+  "tests/test_release24.py": "459feac6f0fe677580277cb6d265b4e84d996a52db71835375c814629df9b386",
+  "tests/integration/bounded.mjs": "f5ce83b1f212583612651400a79d3ddde537d84192de4f8c7569acbccf1d08c8",
+  "tests/integration/bounded-stale.mjs": "42f83774499130bc7bf3c644ded72e5db5ad6c227c5e80a59f7f6f42b977774a",
+  "tests/fixtures/bounded.html": "650310b91f1edfac51cc81dd094d0eb323b1f5dc8b45ca705d306d9afb9a2502",
+  "tests/fixtures/bounded.js": "a003fc40acb99e31a70824b4e83d48ccc549544510341543d0f663814a98a542",
+  "package.json": "44b9fc16472e851e1164fc8816c829c3ec1ec1e7a1171cc4f91e8187d52c9254"
+}

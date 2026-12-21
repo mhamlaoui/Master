@@ -1,0 +1,58 @@
+code: IA
+name: Intelligence artificielle
+color: "#b91c1c"
+order: 8
+description: Histoire de l’IA et familles d’apprentissage, perceptron (score, activations, frontière, portes logiques), couche cachée et XOR, fonctions de perte et descente de gradient, règle du perceptron, neurone sigmoïde et régressions, réseaux de neurones et rétropropagation, k plus proches voisins, Naïve Bayes, k-moyennes, arbres de décision (ID3, CART) et forêts aléatoires ; corrigés complets des TD 1 à 6 (perceptron, régressions, k-NN, Naïve Bayes, k-moyennes, MLP) ; TP de machine learning (MNIST, anti-spam, scikit-learn, DBSCAN).
+exam: "Les TD sont des calculs à la main : score z puis activation, une mise à jour (règle du perceptron ou descente de gradient), une rétropropagation sur un petit réseau, des distances k-NN avant et après normalisation, des scores Naïve Bayes avec lissage de Laplace, des itérations de k-means. Poser les paramètres, calculer ligne par ligne, vérifier en recalculant avec les nouveaux paramètres."
+chapters:
+  - id: histoire
+    title: Histoire de l’IA et méthodes d’apprentissage
+    summary: Test de Turing, Logic Theorist, perceptron de Rosenblatt, ELIZA, Shakey, premier hiver, systèmes experts et MYCIN, rétropropagation, CNN, ImageNet, AlphaGo, Transformers ; apprentissage supervisé, non supervisé et par renforcement.
+  - id: perceptron
+    title: Le perceptron
+    summary: Entrées, poids, biais, score z, fonctions d’activation (Heaviside, sigmoïde, tanh, ReLU), frontière de décision et distance, portes logiques ET, OU, NAND, NOR, NON, impossibilité du XOR.
+  - id: couche-cachee
+    title: Couche cachée et XOR
+    summary: Réseau OU + NAND puis ET, lecture géométrique, forme matricielle, piège de l’activation oubliée, XNOR, porte majorité, comptage des paramètres.
+  - id: apprentissage
+    title: Pertes, gradient et règle du perceptron
+    summary: Erreur quadratique et entropie croisée, coût sur un lot, descente de gradient et rôle de α, convergence et divergence, batch, SGD et mini-batch, règle du perceptron, apprentissage de la porte ET, théorème de convergence.
+  - id: regression
+    title: Neurone sigmoïde et régressions (TD 1, TD 2, TP 1)
+    summary: Gradient ŷ − y avec la sigmoïde et l’entropie croisée, comparaison avec l’erreur quadratique, régression linéaire 1D et 2D, régression logistique, TP NumPy, normalisation et fuite de données.
+  - id: reseaux
+    title: Réseaux de neurones et rétropropagation
+    summary: MLP, propagation avant, pourquoi la non-linéarité, rétropropagation des δ, exemple 2-2-1 chiffré, choix de l’architecture, softmax, métriques (accuracy, précision, rappel, F1), surapprentissage, régularisation, évanouissement du gradient.
+  - id: knn
+    title: k plus proches voisins
+    summary: Distance euclidienne, sélection, vote ou moyenne, rôle de k (sur et sous-apprentissage), normalisation min-max et centrée réduite, malédiction de la dimension, TD diagnostic de tumeurs.
+  - id: bayes
+    title: Classification naïve bayésienne
+    summary: Théorème de Bayes, hypothèse d’indépendance conditionnelle, règle de décision, scores et normalisation, TD SNCF, Bayes multinomial, probabilité nulle et lissage de Laplace, passage au logarithme.
+  - id: kmeans
+    title: k-moyennes (clustering)
+    summary: Affectation et mise à jour, convergence, sensibilité à l’initialisation, k-means++, inertie, K = 1 et K = m, méthode du coude, TD segmentation et entrepôts.
+  - id: arbres
+    title: Arbres de décision, bagging et forêts aléatoires
+    summary: Vocabulaire des arbres, construction descendante, entropie et gain d’information, ID3 déroulé sur le TD (admis / non admis), élagage CART par α(p), instabilité, bagging et forêts aléatoires.
+  - id: td1
+    title: TD 1 — Le perceptron (corrigé complet)
+    summary: Sortie d’un neurone (seuil et sigmoïde), mise à jour par la règle du perceptron avec vérification, rétropropagation sur un neurone sigmoïde, réseau à deux couches 2-1-1 avec tous les gradients et une application numérique.
+  - id: td2
+    title: TD 2 — Régressions (corrigé complet)
+    summary: Une itération de descente de gradient en régression linéaire 1D (salaires) et 2D (appartements), puis en régression logistique (embauche) avec frontière de décision.
+  - id: td3
+    title: TD 3 — k plus proches voisins (corrigé complet)
+    summary: Diagnostic de tumeurs, distances brutes et classes pour k = 1 et k = 3, biais d’échelle, normalisation min-max et changement d’avis, k impair.
+  - id: td4
+    title: TD 4 — Naïve Bayes (corrigé complet)
+    summary: Retard SNCF (a priori, vraisemblances, scores, normalisation), filtre anti-phishing, probabilité nulle, lissage de Laplace, hypothèse naïve et passage au logarithme.
+  - id: td5
+    title: TD 5 — k-moyennes (corrigé complet)
+    summary: Segmentation de 4 clients itération par itération, critère d’arrêt, sensibilité à l’initialisation ; nombre d’entrepôts, K = 1 et K = 6, méthode du coude et vérification géométrique.
+  - id: td6
+    title: TD 6 — Réseau MLP 2-2-1 (corrigé complet)
+    summary: Schéma, propagation avant, les 9 gradients par rétropropagation (sortie identité, erreur quadratique), formules de mise à jour, forme matricielle et application numérique complète.
+  - id: tp-ml
+    title: TP de machine learning (neurone, MNIST, anti-spam, scikit-learn)
+    summary: Protocole 80/20, neurone sur deux nuages de points, régression softmax en NumPy sur MNIST et sur les spams, couche cachée ReLU et initialisation de He, TP 2 complet avec Keras (M1, M2 sur les spams ; Bayes naïf M3 et réseau M4 sur les maladies cardiaques, comparés sur la base de test), normalisation, one-hot, pièges de pandas, comparatif scikit-learn, validation croisée, DBSCAN.

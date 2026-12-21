@@ -1,0 +1,51 @@
+code: CC
+name: Calculabilité & Complexité
+teacher: F. Arnault
+color: "#0e7490"
+order: 2
+description: Méthodes de démonstration, dénombrabilité et diagonale de Cantor, langages, machines de Turing et machines à registres, décidabilité et problème de l’arrêt, fonctions calculables et castor affairé, notations de Landau, classes P et NP, réductions et NP-complétude ; TD 1 à 4 corrigés (machines de Turing, machines à registres, énumérateurs).
+exam: "Annales de décembre 2023, décembre 2025 et juin 2026 (session 2). Ce qui tombe à chaque fois : une machine de Turing pour un langage du type aⁿbᵏⁿ ou un langage « de lecture » + « est-il décidable ? », une machine à registres arithmétique avec preuve par invariant, un exercice de preuve sur RE, dénombrabilité ou indécidabilité, ou une réduction NP (CLIQUE). Les questions s’enchaînent : la question k + 1 utilise presque toujours la question k."
+chapters:
+  - id: demonstration
+    title: Comment on fait une démonstration
+    summary: La méthode « on a / on veut », le choix de la technique, construction, absurde, équivalence, récurrence et invariant, diagonale, réduction, vocabulaire et pièges.
+  - id: denombrabilite
+    title: Dénombrabilité
+    summary: Injections et surjections, Z, unions, N × N et la fonction de Cantor, Q, mots et programmes ; suites binaires, théorème de Cantor, R et irrationnels ; existence de fonctions non calculables.
+  - id: langages
+    title: Alphabets, mots et langages
+    summary: Alphabet, mot vide, étoile de Kleene, langages classiques, prouver une égalité, une différence ou une inclusion de langages.
+  - id: turing
+    title: Machines de Turing
+    summary: Le modèle, l’incrémenteur et le testeur de parité, la méthode de conception, aⁿb²ⁿ et ses variantes, palindromes, facteurs 01, machines qui calculent, plusieurs bandes, thèse de Church-Turing, non-déterminisme.
+  - id: registres
+    title: Machines à registres
+    summary: Sommets R+ et R−, motifs de transfert, copie, restauration, multiplication, parité ; addition, n(n+1)/2, 2ⁿ, produit et division ; preuve par invariant ; simulation par une machine de Turing.
+  - id: decidabilite
+    title: Décidable et reconnaissable
+    summary: Classes R et RE, recherche entrelacée, clôture par union et intersection, R = RE ∩ co-RE, langage diagonal, machine universelle, problème de l’arrêt, théorème de Rice.
+  - id: calculabilite
+    title: Fonctions calculables
+    summary: Fonctions partielles, calculabilité et graphe, énumérateurs, castor affairé et sa non-calculabilité, problème de correspondance de Post.
+  - id: complexite
+    title: Complexité, P et NP
+    summary: Notations de Landau, taille des données, classe P, problèmes de décision, classe NP et témoins, machines non déterministes, co-NP, la question P = NP.
+  - id: npcomplet
+    title: Réductions et NP-complétude
+    summary: Réduction polynomiale, NP-complétude, théorème de Cook, 2-SAT dans P, 3-SAT, réduction de 3-SAT à CLIQUE, ensemble indépendant et couverture par sommets.
+  - id: annales
+    title: Annales 2023, 2025 et 2026 commentées
+    summary: Facteurs 01 et cliques (2023), aⁿb²ⁿ, n(n+1)/2, clôtures RE et castor affairé (2025), aⁿb²ⁿ, 2ⁿ et correspondance de Post (2026).
+  - id: td1
+    title: TD 1 — Dénombrabilité et langages
+    summary: Sous-ensembles d’un dénombrable, Z, union, intersection et produit (fonction de Cantor), unions dénombrables et Q, suites binaires et diagonale, R et irrationnels, théorème de Cantor, trois langages sur {a, b}, mots, langages et programmes.
+  - id: td2
+    title: TD 2 — Machines de Turing
+    summary: Multiplier par 2, quotient et reste par 2, copier un mot sur {a} puis {a, b}, étudier une machine (aⁿb²ⁿ), reconnaître aⁿbⁿ, addition binaire, dénombrabilité des machines et langages non acceptés.
+  - id: td3
+    title: TD 3 — Machines à registres
+    summary: Soustraction, échange, double, quotient et reste par 2, produit par boucles imbriquées avec sauvegarde, division euclidienne, simulation par une machine de Turing à deux bandes.
+  - id: td4
+    title: TD 4 — Décidable, reconnaissable, calculable
+    summary: Graphe d’une fonction totale (calculable ⇔ décidable), graphe d’une fonction partielle (calculable ⇔ reconnaissable) et recherche entrelacée, ordre militaire, machine successeur, énumérateurs ordonnés ou non.
+

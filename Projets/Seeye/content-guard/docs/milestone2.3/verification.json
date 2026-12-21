@@ -1,0 +1,7 @@
+{
+  "audit_replay_identical": true,
+  "protected_output_rejected": true,
+  "new_document_local_links_valid": true,
+  "runtime_browser_model_tests_rerun": false,
+  "reason": "No runtime or lifecycle changes; historical evidence preserved."
+}

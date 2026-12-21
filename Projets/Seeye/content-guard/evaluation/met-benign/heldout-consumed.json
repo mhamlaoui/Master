@@ -1,0 +1,5 @@
+{
+  "policy_sha256": "82e10dee4158214167aa2ff1c2fdc30f30d0bb4ff23f5f01bfeaf4c4edce100a",
+  "manifest_sha256": "d340a306dbf25d2138b700c7d01cc7efcf2c00789423d58841014f7fab39f3b2",
+  "note": "Created before scoring; failed runs also consume this exploratory holdout. Never retune against it."
+}

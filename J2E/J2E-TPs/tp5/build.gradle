@@ -1,0 +1,42 @@
+plugins {
+    id 'io.quarkus'
+}
+
+dependencies {
+    implementation enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}")
+    implementation 'io.quarkus:quarkus-arc'
+
+    // --- Repris du TP3 (les endpoints REST cohabitent avec GraphQL) ---
+    implementation 'io.quarkus:quarkus-rest'
+    implementation 'io.quarkus:quarkus-rest-jackson'
+    implementation 'uk.co.conoregan:themoviedbapi:3.1.0'
+    implementation 'io.quarkus:quarkus-hibernate-orm-panache'
+    implementation 'io.quarkus:quarkus-jdbc-h2'
+
+    // --- TP5 Exercice 1 ---
+    implementation 'io.quarkus:quarkus-smallrye-graphql'
+    implementation 'io.quarkus:quarkus-hibernate-validator'
+    implementation 'io.quarkus:quarkus-cache'
+
+    // --- TP5 Exercice 8 (ManagedExecutor : appels TMDB en parallele) ---
+    implementation 'io.quarkus:quarkus-smallrye-context-propagation'
+}
+
+// ---------------------------------------------------------------------------
+// TP5 : la cle TMDB est rangee dans tp5/tmdb-key.env  (ligne : TMDB_API_KEY=votre_cle)
+// On lit ce fichier et on transmet ses variables a "quarkusDev"
+// (equivalent a definir une variable d'environnement TMDB_API_KEY).
+// ---------------------------------------------------------------------------
+def lireFichierEnv(File fichier) {
+    if (!fichier.exists()) return [:]
+    fichier.readLines()
+           .findAll { it.contains('=') && !it.trim().startsWith('#') }
+           .collectEntries { ligne ->
+               def i = ligne.indexOf('=')
+               [(ligne.substring(0, i).trim()): ligne.substring(i + 1).trim()]
+           }
+}
+
+tasks.named('quarkusDev') {
+    environmentVariables = lireFichierEnv(file('tmdb-key.env'))
+}

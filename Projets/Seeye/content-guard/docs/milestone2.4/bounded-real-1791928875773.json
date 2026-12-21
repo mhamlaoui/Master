@@ -1,0 +1,666 @@
+{
+  "tag": "bounded-real-1791928875773",
+  "mode": "real",
+  "checks": [
+    "initial-paused",
+    "resume",
+    "cached-reload",
+    "source-replacement",
+    "dom-replacement",
+    "same-source-invalidation",
+    "lazy-scroll",
+    "changed-bytes-same-url",
+    "restore-owned-bytes",
+    "navigation",
+    "pause-clears-display",
+    "resume-again",
+    "cancel-obsolete-source",
+    "pause-inflight"
+  ],
+  "cases": [
+    {
+      "name": "initial-paused",
+      "start_ms": 1791928877405,
+      "end_ms": 1791928877844,
+      "elapsed_ms": 439.50419999999986
+    },
+    {
+      "name": "resume",
+      "start_ms": 1791928877844,
+      "end_ms": 1791928885101,
+      "elapsed_ms": 7256.167200000001
+    },
+    {
+      "name": "cached-reload",
+      "start_ms": 1791928885156,
+      "end_ms": 1791928885620,
+      "elapsed_ms": 464.59230000000025
+    },
+    {
+      "name": "source-replacement",
+      "start_ms": 1791928885621,
+      "end_ms": 1791928886130,
+      "elapsed_ms": 509.39190000000053
+    },
+    {
+      "name": "dom-replacement",
+      "start_ms": 1791928886130,
+      "end_ms": 1791928886600,
+      "elapsed_ms": 470.21090000000004
+    },
+    {
+      "name": "same-source-invalidation",
+      "start_ms": 1791928886600,
+      "end_ms": 1791928887142,
+      "elapsed_ms": 541.8274999999994
+    },
+    {
+      "name": "lazy-scroll",
+      "start_ms": 1791928887142,
+      "end_ms": 1791928887687,
+      "elapsed_ms": 544.7721000000001
+    },
+    {
+      "name": "changed-bytes-same-url",
+      "start_ms": 1791928887700,
+      "end_ms": 1791928888083,
+      "elapsed_ms": 382.40099999999984
+    },
+    {
+      "name": "restore-owned-bytes",
+      "start_ms": 1791928888083,
+      "end_ms": 1791928888518,
+      "elapsed_ms": 435.34349999999904
+    },
+    {
+      "name": "navigation",
+      "start_ms": 1791928888518,
+      "end_ms": 1791928888994,
+      "elapsed_ms": 475.51730000000134
+    },
+    {
+      "name": "pause-clears-display",
+      "start_ms": 1791928888994,
+      "end_ms": 1791928889695,
+      "elapsed_ms": 700.9085999999988
+    },
+    {
+      "name": "resume-again",
+      "start_ms": 1791928889695,
+      "end_ms": 1791928897912,
+      "elapsed_ms": 8217.7382
+    },
+    {
+      "name": "cancel-obsolete-source",
+      "start_ms": 1791928897912,
+      "end_ms": 1791928900869,
+      "elapsed_ms": 2956.6540999999997
+    },
+    {
+      "name": "pause-inflight",
+      "start_ms": 1791928900869,
+      "end_ms": 1791928901517,
+      "elapsed_ms": 647.8467999999993
+    }
+  ],
+  "frames": 1469,
+  "metrics": [
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": true,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 110.9242,
+        "checksum_ms": 33.63960000569932,
+        "decode_ms": 2.210400009062141,
+        "decoder_init_ms": 485.38890000781976,
+        "import_ms": 865.5191000143532,
+        "inference_ms": 97.4788999883458,
+        "isolation_setup_ms": 5.2409,
+        "job_assign_resume_ms": 0.32130000000000003,
+        "lock_wait_ms": 0.0971,
+        "model_load_ms": 223.4333999804221,
+        "numpy_import_ms": 425.69930001627654,
+        "ort_import_ms": 328.27259998884983,
+        "os_process_create_ms": 22.2146,
+        "phase_decoder_plugins_at_ms": 1289.1463999999999,
+        "phase_model_checksum_at_ms": 1032.0247,
+        "phase_model_load_at_ms": 1065.618,
+        "phase_numpy_import_at_ms": 166.4957,
+        "phase_onnxruntime_import_at_ms": 592.182,
+        "phase_pillow_import_at_ms": 920.5151000000001,
+        "pillow_import_ms": 111.5472000092268,
+        "preprocess_ms": 8.35469999583438,
+        "process_create_ms": 28.171499999999998,
+        "python_ready_ms": 1607.9819000151474,
+        "readiness_wait_ms": 1774.6098,
+        "worker_cpu_ms": 78.125,
+        "worker_total_ms": 108.51039999397472,
+        "queue_ms": 2.2999999821186066,
+        "readiness_ms": 1807.5,
+        "acquisition_ms": 77.5,
+        "native_ms": 115.5,
+        "pipeline_ms": 2002.7999999821186
+      },
+      "metrics": {
+        "cpu_ms": 1359.375,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.03640628606081009
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 122.2916,
+        "decode_ms": 1.0105999826919287,
+        "import_ms": 0,
+        "inference_ms": 110.47069999040104,
+        "model_load_ms": 0,
+        "preprocess_ms": 9.629600011976436,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 109.375,
+        "worker_total_ms": 121.26259997603483,
+        "queue_ms": 1999.5,
+        "readiness_ms": 0,
+        "acquisition_ms": 17.299999982118607,
+        "native_ms": 126,
+        "pipeline_ms": 2142.899999976158
+      },
+      "metrics": {
+        "cpu_ms": 1468.75,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 90.2069,
+        "decode_ms": 1.0105999826919287,
+        "import_ms": 0,
+        "inference_ms": 84.66550000593998,
+        "model_load_ms": 0,
+        "preprocess_ms": 3.6477000103332102,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 62.5,
+        "worker_total_ms": 89.50939998612739,
+        "queue_ms": 0.20000001788139343,
+        "readiness_ms": 0,
+        "acquisition_ms": 29,
+        "native_ms": 97.5,
+        "pipeline_ms": 126.80000001192093
+      },
+      "metrics": {
+        "cpu_ms": 1531.25,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.03640628606081009
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 92.61229999999999,
+        "decode_ms": 0.7905999955255538,
+        "import_ms": 0,
+        "inference_ms": 83.07459999923594,
+        "model_load_ms": 0,
+        "preprocess_ms": 7.971399987582117,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 91.95430000545456,
+        "queue_ms": 120.59999999403954,
+        "readiness_ms": 0,
+        "acquisition_ms": 8.800000011920929,
+        "native_ms": 96.69999998807907,
+        "pipeline_ms": 226.09999999403954
+      },
+      "metrics": {
+        "cpu_ms": 1578.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.03640628606081009
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 150.3992,
+        "decode_ms": 0.8498999814037234,
+        "import_ms": 0,
+        "inference_ms": 136.45409999298863,
+        "model_load_ms": 0,
+        "preprocess_ms": 7.85700001870282,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 125,
+        "worker_total_ms": 149.55170001485385,
+        "queue_ms": 0.20000001788139343,
+        "readiness_ms": 0,
+        "acquisition_ms": 13.699999988079071,
+        "native_ms": 157.30000001192093,
+        "pipeline_ms": 172.2000000178814
+      },
+      "metrics": {
+        "cpu_ms": 1703.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 147.4676,
+        "decode_ms": 0.460899987956509,
+        "import_ms": 0,
+        "inference_ms": 139.2422000062652,
+        "model_load_ms": 0,
+        "preprocess_ms": 4.640300001483411,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 109.375,
+        "worker_total_ms": 144.5153999957256,
+        "queue_ms": 0.30000001192092896,
+        "readiness_ms": 0,
+        "acquisition_ms": 20,
+        "native_ms": 163.2999999821186,
+        "pipeline_ms": 183.59999999403954
+      },
+      "metrics": {
+        "cpu_ms": 1812.5,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 136.64419999999998,
+        "decode_ms": 0.4881999921053648,
+        "import_ms": 0,
+        "inference_ms": 129.1203000000678,
+        "model_load_ms": 0,
+        "preprocess_ms": 6.002900016028434,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 93.75,
+        "worker_total_ms": 135.75060002040118,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 21.599999994039536,
+        "native_ms": 142.5,
+        "pipeline_ms": 168.5
+      },
+      "metrics": {
+        "cpu_ms": 1906.25,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 168.6561,
+        "decode_ms": 0.8709999965503812,
+        "import_ms": 0,
+        "inference_ms": 159.44849999505095,
+        "model_load_ms": 0,
+        "preprocess_ms": 5.229700007475913,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 109.375,
+        "worker_total_ms": 165.7050999929197,
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 48.900000005960464,
+        "native_ms": 187.2999999821186,
+        "pipeline_ms": 236.2999999821186
+      },
+      "metrics": {
+        "cpu_ms": 2015.625,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 122.9976,
+        "decode_ms": 0.6686999986413866,
+        "import_ms": 0,
+        "inference_ms": 115.40069998591208,
+        "model_load_ms": 0,
+        "preprocess_ms": 6.000599998515099,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 109.375,
+        "worker_total_ms": 122.21809997572564,
+        "queue_ms": 0.30000001192092896,
+        "readiness_ms": 5,
+        "acquisition_ms": 18.30000001192093,
+        "native_ms": 138.69999998807907,
+        "pipeline_ms": 162.5
+      },
+      "metrics": {
+        "cpu_ms": 2125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 140.6255,
+        "decode_ms": 0.7989000005181879,
+        "import_ms": 0,
+        "inference_ms": 130.1703999924939,
+        "model_load_ms": 0,
+        "preprocess_ms": 8.48670001141727,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 78.125,
+        "worker_total_ms": 139.5922000228893,
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 19,
+        "native_ms": 144.39999997615814,
+        "pipeline_ms": 163.39999997615814
+      },
+      "metrics": {
+        "cpu_ms": 2203.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.03640628606081009
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 137.6744,
+        "decode_ms": 0.880700012203306,
+        "import_ms": 0,
+        "inference_ms": 126.95929998881184,
+        "model_load_ms": 0,
+        "preprocess_ms": 7.547699991846457,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 125,
+        "worker_total_ms": 135.63689999864437,
+        "queue_ms": 161.80000001192093,
+        "readiness_ms": 0,
+        "acquisition_ms": 31.69999998807907,
+        "native_ms": 144.5,
+        "pipeline_ms": 338
+      },
+      "metrics": {
+        "cpu_ms": 2328.125,
+        "exit_code": 259,
+        "peak_commit_bytes": 95363072,
+        "peak_working_set_bytes": 116428800,
+        "pid": 14800,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": true,
+      "model_output": {
+        "status": "allow",
+        "score": 0.03640628606081009
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 91.9484,
+        "checksum_ms": 83.19199999095872,
+        "decode_ms": 1.721200009342283,
+        "decoder_init_ms": 364.93609999888577,
+        "import_ms": 1313.2607000006828,
+        "inference_ms": 76.6330000187736,
+        "isolation_setup_ms": 6.9025,
+        "job_assign_resume_ms": 0.1314,
+        "lock_wait_ms": 0.0876,
+        "model_load_ms": 375.5366999830585,
+        "numpy_import_ms": 652.4448999844026,
+        "ort_import_ms": 466.9429000059608,
+        "os_process_create_ms": 38.7851,
+        "phase_decoder_plugins_at_ms": 2069.1839,
+        "phase_model_checksum_at_ms": 1611.5512999999999,
+        "phase_model_load_at_ms": 1693.9823999999999,
+        "phase_numpy_import_at_ms": 297.2861,
+        "phase_onnxruntime_import_at_ms": 949.645,
+        "phase_pillow_import_at_ms": 1416.96,
+        "pillow_import_ms": 193.87290001031943,
+        "preprocess_ms": 9.864199993899092,
+        "process_create_ms": 46.1936,
+        "python_ready_ms": 2136.9262999796774,
+        "readiness_wait_ms": 2434.2513,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 88.60260000801645,
+        "queue_ms": 0,
+        "readiness_ms": 2731.0999999940395,
+        "acquisition_ms": 40,
+        "native_ms": 98.59999999403954,
+        "pipeline_ms": 2869.800000011921
+      },
+      "metrics": {
+        "cpu_ms": 1750,
+        "exit_code": 259,
+        "peak_commit_bytes": 94965760,
+        "peak_working_set_bytes": 116506624,
+        "pid": 19236,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": false,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 71.0542,
+        "decode_ms": 0.4870999837294221,
+        "import_ms": 0,
+        "inference_ms": 65.6029999954626,
+        "model_load_ms": 0,
+        "preprocess_ms": 4.278200009139255,
+        "process_create_ms": 0,
+        "worker_cpu_ms": 46.875,
+        "worker_total_ms": 70.48279998707585,
+        "queue_ms": 2862.5,
+        "readiness_ms": 0,
+        "acquisition_ms": 16.80000001192093,
+        "native_ms": 78.2999999821186,
+        "pipeline_ms": 2957.5999999940395
+      },
+      "metrics": {
+        "cpu_ms": 1796.875,
+        "exit_code": 259,
+        "peak_commit_bytes": 94965760,
+        "peak_working_set_bytes": 116506624,
+        "pid": 19236,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    },
+    {
+      "status": "allow",
+      "model": "opennsfw-864bb37b-pre1",
+      "cold": true,
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      },
+      "policy_decision": "uncertain",
+      "contextual_capability": false,
+      "timings": {
+        "bridge_worker_roundtrip_ms": 110.64450000000001,
+        "checksum_ms": 66.37570000020787,
+        "decode_ms": 0.6201000069268048,
+        "decoder_init_ms": 450.01750002847984,
+        "import_ms": 1140.7671000051778,
+        "inference_ms": 100.68339999997988,
+        "isolation_setup_ms": 4.1468,
+        "job_assign_resume_ms": 0.13369999999999999,
+        "lock_wait_ms": 0.0717,
+        "model_load_ms": 331.9998999941163,
+        "numpy_import_ms": 549.6974000125192,
+        "ort_import_ms": 416.23939998680726,
+        "os_process_create_ms": 37.54600000000001,
+        "phase_decoder_plugins_at_ms": 1732.1648,
+        "phase_model_checksum_at_ms": 1333.6359,
+        "phase_model_load_at_ms": 1400.1399999999999,
+        "phase_numpy_import_at_ms": 193.0198,
+        "phase_onnxruntime_import_at_ms": 742.5663,
+        "phase_pillow_import_at_ms": 1158.6738,
+        "pillow_import_ms": 174.8303000058513,
+        "preprocess_ms": 6.855699990410358,
+        "process_create_ms": 42.2211,
+        "python_ready_ms": 1989.1612000064924,
+        "readiness_wait_ms": 2182.5058,
+        "worker_cpu_ms": 78.125,
+        "worker_total_ms": 108.54459999245591,
+        "queue_ms": 0.19999998807907104,
+        "readiness_ms": 2473.2000000178814,
+        "acquisition_ms": 15.099999994039536,
+        "native_ms": 118.19999998807907,
+        "pipeline_ms": 2606.699999988079
+      },
+      "metrics": {
+        "cpu_ms": 1718.75,
+        "exit_code": 259,
+        "peak_commit_bytes": 95404032,
+        "peak_working_set_bytes": 116830208,
+        "pid": 18328,
+        "sandbox": "windows-appcontainer-job-v1"
+      }
+    }
+  ],
+  "error": null,
+  "cleanup": true,
+  "excluded_page_no_acquisition": true,
+  "final_state": {
+    "state": "PAUSED",
+    "epoch": 1791928876515,
+    "bridge": "connected",
+    "worker": "paused",
+    "simulation": false,
+    "model": "opennsfw-864bb37b-pre1",
+    "queued": 0,
+    "acquisitions": 17,
+    "submissions": 16
+  },
+  "browser": "155.0.8059.39",
+  "raw": "work/bounded-real-1791928875773"
+}

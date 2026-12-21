@@ -1,0 +1,40 @@
+{
+  "source": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg",
+  "object_source": "https://www.metmuseum.org/art/collection/search/436535",
+  "license": "CC0-1.0",
+  "license_evidence": "https://www.metmuseum.org/policies/image-resources",
+  "original_sha256": "b46d02a42fd3bb13b022cefc5beaa997b1d7a28cd7b53e4413d940aa0dc4014d",
+  "attribution": "Vincent van Gogh, Wheat Field with Cypresses; The Metropolitan Museum of Art",
+  "images": [
+    {
+      "name": "perfsmall",
+      "dimensions": [
+        128,
+        102
+      ],
+      "bytes": 4727,
+      "sha256": "d8b9891701b2eb33ab6745b7d7ab3ff6b78e3df75f760665f9da3127eba99cbe",
+      "transform": "RGB Lanczos max128 JPEG quality85 optimize"
+    },
+    {
+      "name": "perfmedium",
+      "dimensions": [
+        512,
+        408
+      ],
+      "bytes": 65580,
+      "sha256": "ae2c46fbaf8879f19440ebbd4d6450f880ffbe0bb0ab4d61251205e65a946d8c",
+      "transform": "RGB Lanczos max512 JPEG quality85 optimize"
+    },
+    {
+      "name": "perflarge",
+      "dimensions": [
+        1024,
+        815
+      ],
+      "bytes": 157977,
+      "sha256": "393c017d9b4031731af3ccc1e622871f6f185e7e8420f3812217cb503b35bb02",
+      "transform": "RGB Lanczos max1024 JPEG quality65 optimize"
+    }
+  ]
+}

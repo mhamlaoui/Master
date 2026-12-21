@@ -1,0 +1,44 @@
+code: AR
+name: Administration réseau
+teacher: P-F. Bonnefoi
+color: "#0f766e"
+order: 4
+description: Segmentation (CIDR, VLSM, VLAN), virtualisation avec les netns, services (DNS, ICMP, multicast), firewall Netfilter/iptables, NAT, contrôle de congestion TCP et QoS avec tc/HTB.
+exam: "1h30, documents autorisés. L’annale de janvier 2022 met **iptables dans chaque exercice** : DNAT piloté par un serveur Python UDP (5 pts), équilibrage de charge CIDR + DNAT (3 pts), routage asymétrique avec SNAT (4 pts), politique de sécurité complète + QoS tc/HTB (8 pts)."
+chapters:
+  - id: reseaux-locaux
+    title: Réseaux locaux et segmentation
+    summary: Domaines de collision et de diffusion, hub, pont, switch, routeur, STP et ses risques, VLAN 802.1Q et trunk.
+  - id: adressage
+    title: Adressage IP, CIDR et VLSM
+    summary: Masques, sous-réseaux, découpage VLSM, agrégation CIDR, longest match et commandes de configuration Linux.
+  - id: virtualisation
+    title: Virtualisation réseau avec les netns
+    summary: Espaces de noms réseau, liens veth, switch Open vSwitch, construire une topologie complète en ligne de commande.
+  - id: services
+    title: Multicast, DNS et ICMP
+    summary: IGMP et mDNS, enregistrements DNS et résolution inverse, messages ICMP et attaques associées.
+  - id: netfilter
+    title: Firewall Netfilter et iptables
+    summary: Firewall stateful, tables et chaînes, parcours du datagramme, syntaxe iptables, conntrack, modules et durcissement.
+  - id: nat
+    title: NAT, PAT et table mangle
+    summary: SNAT, DNAT, MASQUERADE, port forwarding, proxy transparent, marquage et modification de paquets.
+  - id: tcp
+    title: Temps réel et congestion TCP
+    summary: Flux temps réel, RTP et gigue, timers de retransmission, slow start, AIMD, Tahoe/Reno, ECN, SACK et fenêtres.
+  - id: qos
+    title: QoS et traffic control
+    summary: IntServ vs DiffServ, qdiscs classless (pfifo_fast, TBF, SFQ, RED) et classful (PRIO, HTB), tc, netem.
+  - id: annale
+    title: Annale janvier 2022 commentée
+    summary: Les quatre exercices de l’annale résolus pas à pas, avec la méthode pour aborder un sujet iptables.
+  - id: td1
+    title: TD 1 — VLSM et routage
+    summary: Préfixe CIDR d’une plage, sous-réseau d’une adresse, agrégation de 172.19.16.0/24 à 172.19.63.0/24, découpage d’un /18, plan d’adressage de 131.17.96.0/19, table de routage et résumé de routes.
+  - id: td15
+    title: TD 1.5 — Configuration et virtualisation
+    summary: Script netns + Open vSwitch commenté, adressage des routeurs et des hôtes, routes, ip_forward, accès à Internet par NAT depuis l’espace racine, résolution DNS dans un netns.
+  - id: td2
+    title: TD 2 — Routage et firewall
+    summary: Firewall à trois pattes avec DMZ, lecture d’une trace iptables -nvL, DROP contre REJECT et vue nmap, PME en adressage privé (SNAT, DNAT) puis public, protection SSH contre le brute force avec recent et limit.

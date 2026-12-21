@@ -1,0 +1,11 @@
+Feuille de route - projet multiagent socratique
+Hamlaoui Mohamed Ilias, Aziz Sghair - encadrant : Karim Tamine
+
+Compilation : pdflatex feuille-de-route.tex (deux fois), ou sur Overleaf avec
+feuille-de-route.tex comme document principal. Le fichier logo-unilim.png doit
+être dans le même dossier (logo pris sur le site de l'Université de Limoges).
+
+Reste à faire :
+- désigner le chef de projet ;
+- convertir les pourcentages en semaines quand on aura le calendrier ;
+- faire valider la feuille de route par l'encadrant.

@@ -1,0 +1,62 @@
+code: IC
+name: Introduction à la cryptologie
+teacher: S. Vinatier
+color: "#7c3aed"
+order: 1
+description: Vocabulaire et principe de Kerckhoffs, chiffrements historiques (transposition, substitution, Vigenère, masque jetable, Enigma) et leur cryptanalyse, probabilités et entropie, sécurité parfaite, DES et modes de chaînage, LFSR et RC4, arithmétique modulaire, RSA, fonctions de hachage, TD 1 à 4 corrigés.
+exam: "1h30, calculatrice et trois feuilles A4 de synthèse autorisées. Annales : transposition à mot-clef ou rectangulaire à décrypter, sous-clefs DES et clefs à structure périodique, Bézout et restes chinois, RSA complet (φ, d, déchiffrement, attaque cyclique), signature RSA et hachage, entropie de deux numérations, ECB contre CBC sur une image."
+chapters:
+  - id: intro
+    title: Notions essentielles
+    summary: Cryptosystème, clef secrète ou publique, déchiffrer et décrypter, principe de Kerckhoffs, formalisation, types d’attaques et de cassages, intégrité, authenticité, confidentialité, signature.
+  - id: transposition
+    title: Chiffrement par transposition
+    summary: Scytale, transposition rectangulaire et sa formule, transposition à mot-clef, dent de scie, recherche exhaustive, inutilité de l’analyse fréquentielle.
+  - id: substitution
+    title: Substitutions monoalphabétiques et polygrammiques
+    summary: César et ROT13, chiffrement affine, substitution quelconque, analyse fréquentielle, carré de Polybe, Playfair, ADFGVX, chiffrement de Hill.
+  - id: vigenere
+    title: Vigenère, coïncidences et masque jetable
+    summary: Chiffrement polyalphabétique de Vigenère, test de Kasiski, indice de coïncidence et indice mutuel, masque jetable, XOR et codage ASCII.
+  - id: enigma
+    title: Enigma et permutations
+    summary: Rotors, réflecteur et tableau de connexions, nombre de clefs, attaque de Rejewski, modélisation d’un rotor par des cycles.
+  - id: information
+    title: Probabilités et entropie
+    summary: Probabilités finies, conditionnelles, Bayes, indépendance, espérance, variance, anniversaires, entropie, entropie conjointe et conditionnelle, sécurité parfaite et théorème de Shannon.
+  - id: des
+    title: Chiffrement par blocs et DES
+    summary: Réseaux de Feistel, structure du DES, parité de la clef, diversification PC1/PC2, boîtes S, clefs faibles, double et triple DES, AES, modes ECB, CBC, CFB et OFB.
+  - id: flot
+    title: Chiffrement à flot
+    summary: Générateurs pseudo-aléatoires, LFSR, période et polynôme de rétroaction, propriétés statistiques, attaque à clair connu, RC4.
+  - id: arithmetique
+    title: Arithmétique modulaire
+    summary: Congruences et Z/nZ, nombres premiers, pgcd, algorithme d’Euclide étendu, Bézout, inverses, indicatrice d’Euler, Fermat, restes chinois, exponentiation rapide.
+  - id: rsa
+    title: Clef publique et RSA
+    summary: Fonctions à sens unique et à trappe, factorisation et logarithme discret, El Gamal, RSA (clefs, chiffrement, preuve, sécurité), signature et falsification, Rabin, attaques classiques.
+  - id: hachage
+    title: Fonctions de hachage
+    summary: Empreinte, préimage, seconde préimage et collision, attaque des anniversaires, construction itérée, compression par chiffrement par blocs, SHA-1 et son bourrage, SHA-2 et SHA-3.
+  - id: td1
+    title: TD 1 — Chiffrements classiques
+    summary: César et ROT13, carré de Polybe, dent de scie et transposition rectangulaire, Vigenère (convention A = 1), Playfair, tous les calculs détaillés.
+  - id: td2
+    title: TD 2 — ADFGVX, Enigma, XOR
+    summary: ADFGVX pas à pas, rotor d’Enigma et ses positions, tableau de connexions et nombre de clefs, codage ASCII et XOR, tailles en bits.
+  - id: td3
+    title: TD 3 — Cryptanalyse
+    summary: Recherche exhaustive sur César, substitution décryptée pas à pas, indice de coïncidence et ICM, César automatique, Vigenère (Kasiski, Ic, ICM, clef KEY), transposition à 4 colonnes.
+  - id: td4
+    title: TD 4 — Probabilités et entropie
+    summary: Dés et probabilités conditionnelles, mots de passe, anniversaires, entropies (dé, pièce, français), chaînage, sécurité parfaite, Vernam parfait, César non parfait, calcul complet d’entropies, H(K) ≥ H(M).
+  - id: td5
+    title: TD 5 — DES
+    summary: Parité de la clef, permutation IP appliquée à un texte et son inverse, calcul complet de la sous-clef K1, lecture de la boîte S1, sortie de S1 dans une ronde, clefs faibles et paires duales, attaque sur un tour, diagrammes des modes ECB, OFB, CBC, CFB.
+  - id: td6
+    title: TD 6 — Arithmétique modulaire et RSA
+    summary: Table de multiplication modulo 26, inverses par Euclide étendu, restes chinois (bateau, système), inverse d’une matrice, chiffrement de Hill et attaque à clair connu, RSA lettre par lettre, exponentiation rapide, attaque cyclique, premiers jumeaux.
+  - id: annales
+    title: Annales 2024 et 2025 commentées
+    summary: Transpositions à décrypter, sous-clefs DES d’une clef périodique, Bézout et changements de clefs, RSA avec attaque cyclique, signature falsifiée, entropie des numérations, ECB sur une image, RSA modulo 3737.

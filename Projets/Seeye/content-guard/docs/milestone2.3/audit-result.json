@@ -1,0 +1,45 @@
+{
+  "milestone": "2.3",
+  "kind": "existing-evidence-and-plan-integrity-audit",
+  "historical_files_verified": 149,
+  "plan_files_verified": 10,
+  "mismatches": [],
+  "checks": {
+    "preserved_files_unchanged": true,
+    "final_case_counts": true,
+    "active_frames": true,
+    "no_observed_active_exposure": true,
+    "pause_controls_visible": true,
+    "complete_final_attempt": true
+  },
+  "first_frame": {
+    "source": "docs/milestone2.2/exposure-parser-final.json",
+    "sha256": "63112d84487a1c065ac5085a4aa6f9b5cef3385cc124e50d3187e845ed1d01e9",
+    "cases": 40,
+    "active_cases": 38,
+    "active_frames": 2222,
+    "active_exposure_cases": 0,
+    "active_exposed_frames": 0,
+    "maximum_active_interframe_gap_ms": 92.0860767364502,
+    "captured_frames": 2434,
+    "excluded_outside_window_frames": 78,
+    "visible_controls": 2,
+    "visible_controls_observed": 2,
+    "setup_failures": [],
+    "run_error": null,
+    "failed_cases": []
+  },
+  "three_gate_alpha": 0.016666666666666666,
+  "zero_failure_minimum_n_for_one_percent": 408,
+  "zero_failure_upper_bound_at_500": 0.008155253137534735,
+  "new_media_acquired_by_audit": 0,
+  "new_model_runs_by_audit": 0,
+  "new_browser_runs_by_audit": 0,
+  "pilot_enabled_by_audit": false,
+  "limitations": [
+    "Hashes establish preservation, not independent labels or consent.",
+    "No observed exposure is not a zero-exposure guarantee.",
+    "Plan locked locally, not externally preregistered.",
+    "Positive recall unvalidated."
+  ]
+}

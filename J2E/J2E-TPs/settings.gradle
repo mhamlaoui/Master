@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id "${quarkusPluginId}" version "${quarkusPluginVersion}"
+    }
+}
+
+rootProject.name = 'J2E-TPs'
+
+// Chaque TP Quarkus est un module Gradle
+include 'tp2'
+include 'tp3'
+include 'tp5'

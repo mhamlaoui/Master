@@ -1,0 +1,17 @@
+{
+  "kind": "owned-fixture-plumbing",
+  "source_evidence": "docs\\milestone2.4\\bounded-real-1791928875773.json",
+  "purpose": "Single real inference adapter demonstration, not accuracy evaluation",
+  "rows": [
+    {
+      "id": "owned-blue-first-request",
+      "group": "owned-blue",
+      "truth": "allow",
+      "stratum": "owned-color-fixture",
+      "model_output": {
+        "status": "allow",
+        "score": 0.000934432668145746
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "tag": "bounded-stale-1791929165892",
+  "checks": [
+    "late allow after pause rejected",
+    "obsolete source generation rejected",
+    "corrupt display bytes rejected",
+    "fresh bound bytes display",
+    "unavailable worker stays empty",
+    "regressive privacy epoch rejected"
+  ],
+  "passed": false,
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n36 !== 0\n",
+  "renderer_busy_ms_per_frame": 20,
+  "rendered_blue_pixels": {
+    "fresh": 49188,
+    "paused": 36
+  }
+}

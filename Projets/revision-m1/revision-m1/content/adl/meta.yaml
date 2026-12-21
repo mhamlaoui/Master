@@ -1,0 +1,38 @@
+code: ADL
+name: Projet ADL — Plateforme DevSecOps firmware
+teacher: P.-F. Bonnefoi (encadrant)
+color: "#9333ea"
+order: 10
+description: Projet d’année — plateforme DevSecOps auto-hébergée pour concevoir, réaliser et auditer des firmwares IoT selon le Security by Design. Bases de l’embarqué et de la sécurité, DevSecOps et k3s, architecture à zones étanches, modélisation des menaces (STRIDE), secure boot et OTA, pipeline CI/CD (ton pôle), audit dynamique (émulation, fuzzing) et scénarios de démonstration.
+exam: "Pas d’examen écrit : le projet est évalué sur le dossier d’architecture, les livrables et la démonstration. Ce qu’on doit savoir expliquer à l’oral : pourquoi chaque contrôle du pipeline existe (menace → exigence → test), pourquoi la clé de signature ne quitte jamais le HSM, pourquoi les zones sont étanches, et comment un firmware vulnérable est bloqué puis sa version corrigée validée, signée et auditée."
+chapters:
+  - id: projet
+    title: Le projet et la feuille de route
+    summary: L’objectif, le contexte (IoT, CRA), la feuille de route du groupe, les rôles, les cinq règles du Security by Design et le cadre réglementaire.
+  - id: embarque
+    title: Les bases de l’embarqué
+    summary: Microcontrôleur, firmware, chaîne de compilation et compilation croisée, architectures ARM/Xtensa/RISC-V, bare-metal vs RTOS vs Linux embarqué, Git et terminal.
+  - id: securite
+    title: Les bases de la sécurité
+    summary: Vocabulaire (vulnérabilité, CVE, CWE, CVSS), triade CIA, failles classiques d’un firmware (secrets, débordement de tampon, canari), cryptographie (hash, symétrique, asymétrique, signature), HSM.
+  - id: devsecops
+    title: DevSecOps, conteneurs et k3s
+    summary: DevOps → DevSecOps et shift left, vocabulaire CI/CD et quality gates, images et conteneurs, Kubernetes/k3s (pods, namespaces, RBAC, NetworkPolicy), outils de la plateforme, Infrastructure as Code.
+  - id: architecture
+    title: Architecture de la plateforme
+    summary: Le trajet d’un firmware, les zones étanches, le moindre privilège, les composants, les VM du datacenter 3iL, les VLAN et le durcissement de la plateforme elle-même.
+  - id: menaces
+    title: Modélisation des menaces
+    summary: Les 4 questions de Shostack, le DFD et les frontières de confiance, STRIDE appliqué à l’IoT, matrice de risque, traçabilité menace → exigence → test, pytm.
+  - id: secureboot
+    title: Secure boot et mises à jour
+    summary: Chaîne et racine de confiance, eFuses, signature vs chiffrement de flash, anti-rollback, mise en œuvre ESP32 / MCUboot / Raspberry Pi, OTA A/B, TUF et Uptane.
+  - id: pipeline
+    title: Le pipeline CI/CD (ton pôle)
+    summary: Les 8 étapes, gitleaks, SAST (cppcheck, Semgrep), SBOM et SCA, compilation durcie, builds reproductibles, checksec, algorithmes et architecture de signature, provenance SLSA, .gitlab-ci.yml complet, quality gates.
+  - id: audit
+    title: Audit dynamique et émulation
+    summary: Méthode OWASP FSTM, analyse du binaire (binwalk, EMBA, Ghidra), émulation QEMU / native_sim / Renode, sanitizers et fuzzing (libFuzzer, AFL++), tests de la chaîne de confiance, banc HIL, DefectDojo.
+  - id: scenarios
+    title: Scénarios de démonstration
+    summary: ESP32, Raspberry Pi et Zephyr avec leurs failles injectées, détection et protections démontrées ; risques et parades, livrables, IA avec garde-fous, erreurs à éviter, glossaire.

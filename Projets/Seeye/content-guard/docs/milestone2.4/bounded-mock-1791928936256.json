@@ -1,0 +1,329 @@
+{
+  "tag": "bounded-mock-1791928936256",
+  "mode": "mock",
+  "checks": [
+    "initial-paused",
+    "resume",
+    "cached-reload",
+    "source-replacement",
+    "dom-replacement",
+    "same-source-invalidation",
+    "lazy-scroll",
+    "changed-bytes-same-url",
+    "restore-owned-bytes",
+    "navigation",
+    "pause-clears-display",
+    "resume-again",
+    "cancel-obsolete-source",
+    "pause-inflight"
+  ],
+  "cases": [
+    {
+      "name": "initial-paused",
+      "start_ms": 1791928938601,
+      "end_ms": 1791928939022,
+      "elapsed_ms": 420.779
+    },
+    {
+      "name": "resume",
+      "start_ms": 1791928939022,
+      "end_ms": 1791928945054,
+      "elapsed_ms": 6032.7379
+    },
+    {
+      "name": "cached-reload",
+      "start_ms": 1791928945081,
+      "end_ms": 1791928946371,
+      "elapsed_ms": 1290.0029999999988
+    },
+    {
+      "name": "source-replacement",
+      "start_ms": 1791928946371,
+      "end_ms": 1791928947835,
+      "elapsed_ms": 1464.3029000000006
+    },
+    {
+      "name": "dom-replacement",
+      "start_ms": 1791928947835,
+      "end_ms": 1791928948946,
+      "elapsed_ms": 1111.3369000000002
+    },
+    {
+      "name": "same-source-invalidation",
+      "start_ms": 1791928948946,
+      "end_ms": 1791928949718,
+      "elapsed_ms": 771.8050999999996
+    },
+    {
+      "name": "lazy-scroll",
+      "start_ms": 1791928949718,
+      "end_ms": 1791928950368,
+      "elapsed_ms": 649.6160999999993
+    },
+    {
+      "name": "changed-bytes-same-url",
+      "start_ms": 1791928950371,
+      "end_ms": 1791928950641,
+      "elapsed_ms": 269.23649999999907
+    },
+    {
+      "name": "restore-owned-bytes",
+      "start_ms": 1791928950641,
+      "end_ms": 1791928951652,
+      "elapsed_ms": 1011.2824
+    },
+    {
+      "name": "navigation",
+      "start_ms": 1791928951652,
+      "end_ms": 1791928952712,
+      "elapsed_ms": 1060.3348000000005
+    },
+    {
+      "name": "pause-clears-display",
+      "start_ms": 1791928952712,
+      "end_ms": 1791928953342,
+      "elapsed_ms": 629.6947
+    },
+    {
+      "name": "resume-again",
+      "start_ms": 1791928953342,
+      "end_ms": 1791928960059,
+      "elapsed_ms": 6717.240399999999
+    },
+    {
+      "name": "cancel-obsolete-source",
+      "start_ms": 1791928960059,
+      "end_ms": 1791928961341,
+      "elapsed_ms": 1281.7465999999986
+    },
+    {
+      "name": "pause-inflight",
+      "start_ms": 1791928961341,
+      "end_ms": 1791928962043,
+      "elapsed_ms": 701.8895999999986
+    }
+  ],
+  "frames": 1496,
+  "metrics": [
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 3.600000023841858,
+        "readiness_ms": 0,
+        "acquisition_ms": 30.299999982118607,
+        "native_ms": 734.6000000238419,
+        "pipeline_ms": 768.6000000238419
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0.20000001788139343,
+        "readiness_ms": 0,
+        "acquisition_ms": 32.29999998211861,
+        "native_ms": 947.5,
+        "pipeline_ms": 980.2000000178814
+      }
+    },
+    {
+      "status": "restricted",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "restricted",
+        "score": null
+      },
+      "policy_decision": "restricted",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 959.8000000119209,
+        "readiness_ms": 0,
+        "acquisition_ms": 11.800000011920929,
+        "native_ms": 750.0999999940395,
+        "pipeline_ms": 1721.800000011921
+      }
+    },
+    {
+      "status": "restricted",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "restricted",
+        "score": null
+      },
+      "policy_decision": "restricted",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 437.19999998807907,
+        "readiness_ms": 0,
+        "acquisition_ms": 12.599999994039536,
+        "native_ms": 702.2000000178814,
+        "pipeline_ms": 1152
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 18.900000005960464,
+        "native_ms": 817.3000000119209,
+        "pipeline_ms": 836.4000000059605
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 15,
+        "native_ms": 470.2000000178814,
+        "pipeline_ms": 485.2000000178814
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 9,
+        "native_ms": 396.30000001192093,
+        "pipeline_ms": 405.30000001192093
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0.09999999403953552,
+        "readiness_ms": 0,
+        "acquisition_ms": 29.19999998807907,
+        "native_ms": 722.7000000178814,
+        "pipeline_ms": 752
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0.10000002384185791,
+        "readiness_ms": 0,
+        "acquisition_ms": 18.299999982118607,
+        "native_ms": 731.1000000238419,
+        "pipeline_ms": 749.6000000238419
+      }
+    },
+    {
+      "status": "restricted",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "restricted",
+        "score": null
+      },
+      "policy_decision": "restricted",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0.20000001788139343,
+        "readiness_ms": 0,
+        "acquisition_ms": 16.900000005960464,
+        "native_ms": 842.5,
+        "pipeline_ms": 859.7000000178814
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 855.4000000059605,
+        "readiness_ms": 0,
+        "acquisition_ms": 11.699999988079071,
+        "native_ms": 585,
+        "pipeline_ms": 1452.199999988079
+      }
+    },
+    {
+      "status": "allow",
+      "model": "simulated-colors-1",
+      "model_output": {
+        "status": "allow",
+        "score": null
+      },
+      "policy_decision": "allow",
+      "contextual_capability": false,
+      "timings": {
+        "queue_ms": 0,
+        "readiness_ms": 0,
+        "acquisition_ms": 20.69999998807907,
+        "native_ms": 891.3000000119209,
+        "pipeline_ms": 912.2000000178814
+      }
+    }
+  ],
+  "error": null,
+  "cleanup": true,
+  "excluded_page_no_acquisition": true,
+  "final_state": {
+    "state": "PAUSED",
+    "epoch": 1791928937275,
+    "bridge": "connected",
+    "worker": "paused",
+    "simulation": true,
+    "model": "simulated-colors-1",
+    "queued": 0,
+    "acquisitions": 17,
+    "submissions": 16
+  },
+  "browser": "155.0.8059.39",
+  "raw": "work/bounded-mock-1791928936256"
+}

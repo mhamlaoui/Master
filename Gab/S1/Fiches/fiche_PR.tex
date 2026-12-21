@@ -1,0 +1,748 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{↑}{\ensuremath{\uparrow}}
+\newunicodechar{↓}{\ensuremath{\downarrow}}
+\newunicodechar{—}{---}
+\newunicodechar{–}{--}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{…}{\ldots{}}
+\usepackage[french]{babel}
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+\definecolor{primary}{RGB}{142,68,173}
+\definecolor{secondary}{RGB}{39,174,96}
+\definecolor{accent}{RGB}{231,76,60}
+\definecolor{warning}{RGB}{230,126,34}
+\definecolor{blue}{RGB}{41,128,185}
+\definecolor{dark}{RGB}{44,62,80}
+\definecolor{codebg}{RGB}{245,246,250}
+
+\newcommand{\sectionfmt}[1]{\colorbox{primary}{\parbox{\dimexpr\linewidth-2\fboxsep}{\strut\enspace#1\strut}}}
+\titleformat{\section}{\large\bfseries\color{white}}{}{0em}{\sectionfmt}
+\titleformat{\subsection}{\normalsize\bfseries\color{primary}}{}{0em}{$\triangleright$~}
+\titleformat{\subsubsection}{\small\bfseries\color{dark}}{}{0em}{\underline}
+\titlespacing{\section}{0pt}{10pt}{4pt}
+\titlespacing{\subsection}{0pt}{6pt}{2pt}
+\titlespacing{\subsubsection}{0pt}{4pt}{2pt}
+
+\tcbset{base/.style={breakable,enhanced,fonttitle=\bfseries\small,left=5pt,right=5pt,top=4pt,bottom=4pt,boxrule=1pt,arc=4pt}}
+\newtcolorbox{importantbox}[1][]{base,colback=accent!8,colframe=accent,title=#1}
+\newtcolorbox{tipbox}[1][]{base,colback=secondary!8,colframe=secondary,title=#1}
+\newtcolorbox{formulabox}[1][]{base,colback=primary!8,colframe=primary,title=#1}
+\newtcolorbox{mnemobox}[1][]{base,colback=warning!12,colframe=warning,title=#1}
+\newtcolorbox{defbox}[1][]{base,colback=blue!8,colframe=blue,title=#1}
+
+\lstdefinestyle{pystyle}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{dark},
+  keywordstyle=\color{primary}\bfseries,
+  commentstyle=\color{secondary}\itshape,
+  stringstyle=\color{accent},
+  breaklines=true, frame=single, framesep=3pt,
+  rulecolor=\color{primary!40},
+  xleftmargin=8pt, xrightmargin=8pt,
+  aboveskip=4pt, belowskip=4pt,
+  showstringspaces=false, language=Python,
+  numbers=left, numberstyle=\tiny\color{dark!50}, numbersep=5pt
+}
+\lstset{style=pystyle}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.3}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{primary}\textbf{Protocoles \& Programmation Réseau --- Master 1}}
+\fancyhead[R]{\small\color{dark}Université de Limoges --- P-F. Bonnefoi}
+\fancyfoot[C]{\small\color{dark}\thepage}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height\headrulewidth\hfill}}
+
+\setlist{itemsep=2pt, topsep=3pt, parsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\columnsep}{12pt}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries\color{primary} Protocoles \& Programmation Réseau}\\[5pt]
+{\large\color{dark} Fiche de Révision Complète --- Master 1 S1}\\[3pt]
+{\normalsize\color{dark!70} Annale analysée : \textbf{Décembre 2022}}\\[8pt]
+\color{primary}\rule{\linewidth}{2.5pt}
+\end{center}
+
+\begin{importantbox}[Répartition de l'annale (20 pts)]
+\begin{tabular}{C{1cm}C{2cm}L{12cm}}
+Ex.1 & 7 pts & Analyse de trames hexadécimales : identifier Ethernet + IP (Internet Protocol) + TCP/UDP, déduire protocoles, TTL, adresses \\
+Ex.2 & 3 pts & Debug de code Python réseau : trouver et corriger les 5 erreurs dans un serveur TCP avec fork \\
+Ex.3 & 7 pts & Tables de routage complètes, adressage CIDR, découpage en sous-réseaux \\
+Ex.4 & 3 pts & Fragmentation IP : calcul des fragments, offsets, flags MF \\
+\end{tabular}
+\end{importantbox}
+
+\begin{defbox}[Glossaire des abréviations utilisées dans ce cours]
+\begin{multicols}{2}
+\begin{itemize}
+  \item \textbf{IP} : Internet Protocol (protocole Internet). Protocole de la couche réseau (couche 3) gérant l'adressage logique et l'acheminement des paquets entre réseaux.
+  \item \textbf{TCP} : Transmission Control Protocol (protocole de contrôle de transmission). Protocole de transport (couche 4) orienté connexion : garantit la livraison, l'ordre et l'intégrité des données.
+  \item \textbf{UDP} : User Datagram Protocol (protocole de datagramme utilisateur). Protocole de transport (couche 4) sans connexion : rapide mais sans garantie de livraison ni d'ordre.
+  \item \textbf{MAC} : Media Access Control (contrôle d'accès au support). Adresse physique unique de 48 bits (6 octets) gravée dans chaque carte réseau.
+  \item \textbf{ARP} : Address Resolution Protocol (protocole de résolution d'adresses). Permet de trouver l'adresse MAC correspondant à une adresse IP.
+  \item \textbf{CIDR} : Classless Inter-Domain Routing (routage inter-domaines sans classes). Notation des masques réseau sous forme de préfixe (/24, /26...).
+  \item \textbf{TSAP} : Transport Service Access Point (point d'accès au service de transport). Désigne le couple (adresse IP, numéro de port) identifiant un processus réseau.
+  \item \textbf{TTL} : Time To Live (durée de vie). Compteur dans l'en-tête IP décrémenté à chaque routeur. Quand il atteint 0, le paquet est détruit.
+  \item \textbf{IHL} : Internet Header Length (longueur de l'en-tête IP). Indique la taille de l'en-tête IP en multiples de 4 octets.
+  \item \textbf{TOS/DSCP} : Type Of Service / Differentiated Services Code Point. Champ de l'en-tête IP indiquant la priorité du paquet.
+  \item \textbf{MTU} : Maximum Transmission Unit (unité de transmission maximale). Taille maximale en octets d'un datagramme IP pour un réseau donné.
+  \item \textbf{FCS} : Frame Check Sequence (séquence de contrôle de trame). Valeur de contrôle d'erreur à la fin de chaque trame Ethernet.
+  \item \textbf{DNS} : Domain Name System (système de noms de domaine). Traduit les noms symboliques en adresses IP.
+  \item \textbf{DHCP} : Dynamic Host Configuration Protocol (protocole de configuration dynamique des hôtes). Attribue automatiquement les paramètres réseau (IP, masque, passerelle).
+  \item \textbf{BOOTP} : Bootstrap Protocol (protocole d'amorçage). Prédécesseur de DHCP, attribue une IP à une machine sans disque dur.
+  \item \textbf{FTP} : File Transfer Protocol (protocole de transfert de fichiers). Ports 20 (données) et 21 (contrôle).
+  \item \textbf{SSH} : Secure Shell (shell sécurisé). Connexion à distance chiffrée. Port 22.
+  \item \textbf{HTTP} : HyperText Transfer Protocol (protocole de transfert hypertexte). Protocole du web. Port 80.
+  \item \textbf{HTTPS} : HTTP Secure. Version chiffrée de HTTP (via TLS). Port 443.
+  \item \textbf{SMTP} : Simple Mail Transfer Protocol (protocole simple de transfert de courrier). Envoi de courriels. Port 25.
+  \item \textbf{POP3} : Post Office Protocol version 3. Récupération de courriels depuis un serveur. Port 110.
+  \item \textbf{IMAP} : Internet Message Access Protocol. Accès aux courriels sur le serveur. Port 143.
+  \item \textbf{OUI} : Organizationally Unique Identifier (identifiant unique d'organisation). Les 3 premiers octets d'une adresse MAC identifiant le fabricant de la carte réseau.
+  \item \textbf{LAN} : Local Area Network (réseau local). Réseau à l'échelle d'un bâtiment.
+  \item \textbf{MitM} : Man-in-the-Middle (attaque de l'homme du milieu). L'attaquant intercepte les communications entre deux parties.
+  \item \textbf{FIFO} : First In First Out (premier entré, premier sorti). Politique de file d'attente.
+  \item \textbf{OSI} : Open Systems Interconnection (interconnexion des systèmes ouverts). Modèle en 7 couches décrivant les protocoles réseau.
+\end{itemize}
+\end{multicols}
+\end{defbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Adressage IP (Internet Protocol) et Sous-réseaux}
+
+\subsection{L'adresse IPv4 --- Structure}
+
+Une adresse IPv4 (Internet Protocol version 4) est un nombre de \textbf{32 bits} représenté en notation décimale pointée, composé de 4 nombres entre 0 et 255 séparés par des points (ex : \texttt{192.168.1.100}). Elle se divise en deux parties :
+\begin{itemize}
+  \item \textbf{Partie réseau} : identifie le réseau auquel appartient la machine (déterminée par le masque)
+  \item \textbf{Partie machine (hôte)} : identifie une machine précise au sein de ce réseau
+\end{itemize}
+
+\begin{formulabox}[Opération fondamentale pour trouver l'adresse réseau]
+$$\text{Adresse réseau} = \text{Adresse IP} \;\mathbf{AND}\; \text{Masque de sous-réseau}$$
+L'opération AND est un ET bit-à-bit : bit à 1 dans le masque = on \textit{garde} ce bit de l'IP ; bit à 0 dans le masque = on \textit{efface} ce bit (mis à 0).\\
+Exemple : \texttt{164.81.128.34 AND 255.255.192.0 = 164.81.128.0} → adresse du réseau \texttt{164.81.128.0/18}
+\end{formulabox}
+
+\begin{mnemobox}[Mnémo pour retenir l'opération AND]
+Le masque est un \textbf{pochoir} : les bits à 1 ``gardent'' la partie réseau (ce qu'on voit à travers le pochoir), les bits à 0 ``effacent'' la partie machine.
+\end{mnemobox}
+
+\subsection{Notation CIDR (Classless Inter-Domain Routing)}
+
+CIDR (Classless Inter-Domain Routing --- routage inter-domaines sans classes) est une méthode d'expression du masque de sous-réseau par un nombre après une barre oblique indiquant combien de bits constituent la partie réseau.
+
+\begin{tabular}{C{1.5cm}L{4.5cm}C{2.5cm}L{5.5cm}}
+\toprule
+\textbf{Préfixe} & \textbf{Masque décimal} & \textbf{Nb adresses} & \textbf{Note} \\
+\midrule
+/24 & 255.255.255.0 & 256 (254 utiles) & Sous-réseau courant en LAN \\
+/25 & 255.255.255.128 & 128 (126 utiles) & LAN divisé en 2 \\
+/26 & 255.255.255.192 & 64 (62 utiles) & .0, .64, .128, .192 \\
+/27 & 255.255.255.224 & 32 (30 utiles) & .0, .32, .64, .96... \\
+/30 & 255.255.255.252 & 4 (2 utiles) & Lien point-à-point entre routeurs \\
+/32 & 255.255.255.255 & 1 & Hôte unique (route vers 1 machine) \\
+/0 & 0.0.0.0 & Tout & Route par défaut (destination inconnue) \\
+\bottomrule
+\end{tabular}
+
+\textbf{Formule générale :} $2^{32-\text{préfixe}}$ adresses totales, $2^{32-\text{préfixe}} - 2$ adresses utilisables (la première = adresse réseau, la dernière = adresse de diffusion/broadcast, toutes deux réservées).
+
+\subsection{Adresses spéciales à connaître}
+
+\begin{tabular}{L{4.5cm}L{9.5cm}}
+\toprule
+\textbf{Adresse} & \textbf{Rôle et explication} \\
+\midrule
+\texttt{127.0.0.1} (loopback) & Adresse de boucle locale. Tout paquet envoyé à cette adresse ne quitte jamais la machine et revient à l'émetteur. Utilisé pour tester la pile réseau localement. \\
+\texttt{0.0.0.0} & Machine inconnue lors du démarrage (BOOTP/DHCP). Dans une table de routage, désigne la route par défaut (pour toutes les destinations inconnues). \\
+\texttt{255.255.255.255} & Broadcast limité : envoyé à tous les hôtes du réseau local directement connecté. Non routable (les routeurs ne le retransmettent pas). \\
+\texttt{x.x.x.255} (ex: \texttt{192.168.1.255}) & Broadcast dirigé vers le sous-réseau \texttt{192.168.1.0/24}. Reçu par tous les hôtes de ce sous-réseau. \\
+\texttt{10.0.0.0/8} & Réseau privé de classe A (10.0.0.0 à 10.255.255.255). Non routable sur Internet (RFC 1918). \\
+\texttt{172.16.0.0/12} & Réseau privé de classe B (172.16.x.x à 172.31.x.x). Non routable sur Internet. \\
+\texttt{192.168.0.0/16} & Réseau privé de classe C. Très utilisé dans les réseaux domestiques et LAN d'entreprise. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Découpage en sous-réseaux --- Méthode pratique}
+
+\textbf{Exemple annale Ex.3 :} diviser \texttt{115.217.63.0/24} en sous-réseaux de taille /26 :
+\begin{enumerate}
+  \item /26 donne $2^{32-26} = 2^6 = 64$ adresses par sous-réseau
+  \item Les 4 blocs résultants sont : \texttt{.0/26} (adresses .0 à .63), \texttt{.64/26} (.64 à .127), \texttt{.128/26} (.128 à .191), \texttt{.192/26} (.192 à .255)
+  \item Pour chaque bloc : première adresse = adresse réseau (réservée), dernière = broadcast (réservée), les 62 autres = adresses des hôtes
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Tables de Routage}
+
+\subsection{Principe du routage}
+
+\begin{defbox}[Deux types de routage]
+\textbf{Routage direct (même réseau)} : la source et la destination sont dans le \textit{même} réseau (même préfixe réseau après application du masque). L'envoi se fait directement via ARP (Address Resolution Protocol) pour trouver l'adresse MAC, puis par une trame Ethernet.\\[4pt]
+\textbf{Routage indirect (réseaux différents)} : la source et la destination sont dans des réseaux différents. Le paquet doit passer par un \textbf{routeur} (aussi appelé passerelle ou gateway) qui le retransmet vers le bon réseau.
+\end{defbox}
+
+\begin{formulabox}[Comment décider entre routage direct et indirect]
+Si \texttt{(@IP\_source AND masque) == (@IP\_destination AND masque)} : \textbf{même réseau → routage DIRECT}\\
+Sinon : \textbf{réseaux différents → routage INDIRECT} (envoyer au routeur par défaut)
+\end{formulabox}
+
+\subsection{Structure d'une table de routage}
+
+Chaque entrée dans la table de routage indique : ``pour atteindre ce réseau, envoyer le paquet à cette adresse (ou directement), par cette interface''.
+
+\begin{tabular}{L{3.5cm}L{2cm}L{4cm}L{3.5cm}L{1cm}}
+\toprule
+\textbf{Destination} & \textbf{Masque} & \textbf{Passerelle} & \textbf{Interface} & \textbf{Métrique} \\
+\midrule
+\texttt{192.168.1.0} & /24 & direct & eth0 & 0 \\
+\texttt{10.0.0.5} & /32 & \texttt{192.168.1.1} & eth0 & 1 \\
+\texttt{172.16.0.0} & /16 & \texttt{192.168.1.254} & eth0 & 10 \\
+\texttt{0.0.0.0} & /0 & \texttt{192.168.1.254} & eth0 & 100 \\
+\bottomrule
+\end{tabular}
+
+\textbf{Métrique} : coût de la route. En cas de plusieurs routes vers la même destination, la route de métrique la plus faible est choisie.
+
+\subsection{Longest Prefix Match --- La règle de priorité}
+
+\begin{importantbox}[Longest Prefix Match (correspondance du préfixe le plus long)]
+Quand \textit{plusieurs} entrées de la table correspondent à une adresse de destination, le routeur choisit toujours celle avec le \textbf{préfixe le plus long} (le masque le plus spécifique).\\[6pt]
+Exemple pour l'adresse de destination \texttt{192.168.1.5} :\\
+$\bullet$ \texttt{192.168.0.0/16} correspond (préfixe /16)\\
+$\bullet$ \texttt{192.168.1.0/24} correspond (préfixe /24) → \textbf{choisie car plus spécifique}\\
+$\bullet$ \texttt{0.0.0.0/0} correspond toujours (route par défaut, dernier recours)\\[6pt]
+Ordre de priorité : /32 (hôte unique) > /26 > /24 > /0 (route par défaut)
+\end{importantbox}
+
+\textbf{Supprimer l'accès Internet d'un réseau :} retirer la route par défaut \texttt{0.0.0.0/0}. Sans elle, les paquets vers des destinations inconnues (Internet) seront détruits.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Lecture de Trames Hexadécimales (7 pts à l'examen)}
+
+L'exercice 1 de l'annale demande de décoder des captures réseau en hexadécimal. Il faut être capable d'identifier les protocoles, les adresses et les champs importants, octet par octet.
+
+\subsection{Encapsulation réseau --- Principe des couches}
+
+Les protocoles réseau fonctionnent en couches : chaque couche encapsule les données de la couche supérieure en ajoutant son propre en-tête.
+
+\begin{formulabox}[Structure complète d'une trame Ethernet transportant IP/TCP]
+\texttt{[En-tête Ethernet: 14 octets]} \texttt{[En-tête IP: 20 octets min]} \texttt{[En-tête TCP: 20 octets min]} \texttt{[Données]} \texttt{[FCS: 4 octets]}
+\end{formulabox}
+
+\subsection{En-tête Ethernet (couche 2) --- 14 octets}
+
+\begin{tabular}{C{2cm}L{3cm}L{9cm}}
+\toprule
+\textbf{Octets} & \textbf{Champ} & \textbf{Description et valeurs importantes} \\
+\midrule
+0--5 & @MAC destination & Adresse MAC (Media Access Control) de destination : 6 octets. \texttt{FF:FF:FF:FF:FF:FF} = broadcast (envoyé à tout le monde sur le LAN). \\
+6--11 & @MAC source & Adresse MAC de l'émetteur : 6 octets. Les 3 premiers octets = OUI (Organizationally Unique Identifier), identifiant le fabricant de la carte réseau. \\
+12--13 & EtherType & Indique le protocole de la couche suivante :\\
+& & \texttt{08 00} = IPv4 (Internet Protocol version 4) \\
+& & \texttt{08 06} = ARP (Address Resolution Protocol) \\
+& & \texttt{86 DD} = IPv6 (Internet Protocol version 6) \\
+& & \texttt{81 00} = VLAN 802.1Q (réseau local virtuel) \\
+\bottomrule
+\end{tabular}
+
+\subsection{En-tête IP (couche 3) --- 20 octets minimum}
+
+\begin{tabular}{C{1.5cm}C{2.5cm}L{10cm}}
+\toprule
+\textbf{Offset} & \textbf{Champ} & \textbf{Description et décodage} \\
+\midrule
+0 & Version + IHL & Un octet divisé en deux nibbles (groupes de 4 bits). Le premier nibble = version : \texttt{4} = IPv4, \texttt{6} = IPv6. Le second nibble = IHL (Internet Header Length --- longueur de l'en-tête IP en mots de 4 octets) : \texttt{5} = 5×4 = 20 octets (valeur standard sans options). L'octet \texttt{45} signifie IPv4 avec en-tête de 20 octets. \\
+1 & TOS/DSCP & Type Of Service / Differentiated Services Code Point. Indique la priorité du paquet pour la QoS (Quality of Service). Généralement \texttt{00}. \\
+2--3 & Longueur totale & Taille totale du datagramme IP en octets (en-tête IP + données). Utile pour calculer la fragmentation. \\
+4--5 & Identification & Identifiant entier unique assigné par l'émetteur. \textbf{Tous les fragments d'un même datagramme ont le même identifiant}, ce qui permet au destinataire de les regrouper pour reconstituer le datagramme original. \\
+6--7 & Flags + Offset & 3 bits de flags (drapeaux) + 13 bits d'offset (décalage). Bit DF (Don't Fragment --- ne pas fragmenter) : si positionné, le routeur ne doit pas fragmenter ; si le paquet est trop grand, il est détruit et un message ICMP est envoyé. Bit MF (More Fragments --- il y a d'autres fragments). Offset = position des données en multiples de 8 octets. \\
+8 & TTL & Time To Live (durée de vie). Compteur décrémenté de 1 à chaque routeur traversé. Quand il atteint 0, le paquet est détruit et un message ICMP Time Exceeded est envoyé. Valeur initiale typique : \textbf{64} pour Linux, \textbf{128} pour Windows. \\
+9 & Protocole & Identifie le protocole de la couche 4 encapsulé dans le paquet IP. \texttt{01} = ICMP, \texttt{06} = TCP, \texttt{11} (décimal 17) = UDP. \\
+10--11 & Checksum & Somme de contrôle calculée sur l'en-tête IP uniquement. \\
+12--15 & @IP source & Adresse IP de l'émetteur : 4 octets à convertir en décimal. Ex : \texttt{AC 10 00 01} = 172.16.0.1 \\
+16--19 & @IP destination & Adresse IP du destinataire final : 4 octets. \\
+\bottomrule
+\end{tabular}
+
+\textbf{Déduire la distance depuis le TTL :}\\
+Si TTL observé = 63 et l'OS de la source est Linux (TTL initial 64) → \textbf{1 routeur} traversé.\\
+Si TTL observé = 62 → \textbf{2 routeurs} traversés. En général : nombre de sauts = TTL initial - TTL observé.
+
+\textbf{Déduire le type d'OS de la source :}\\
+TTL observé près de 64 → source Linux/Unix. Près de 128 → source Windows.
+
+\subsection{En-tête TCP (couche 4) --- 20 octets minimum}
+
+\begin{tabular}{C{1.5cm}C{3cm}L{9.5cm}}
+\toprule
+\textbf{Offset} & \textbf{Champ} & \textbf{Description} \\
+\midrule
+0--1 & Port source & Numéro de port de l'émetteur. Si < 1024 = service bien connu (serveur). Si > 1024 aléatoire = port éphémère (client). \\
+2--3 & Port destination & Numéro de port du destinataire (service visé). \\
+4--7 & Numéro de séquence & Position dans le flux de données (permet de remettre les données dans l'ordre). \\
+8--11 & Numéro d'acquittement & Prochain octet attendu (confirme la réception des données précédentes). \\
+12 & Data offset & Longueur de l'en-tête TCP en mots de 4 octets. \texttt{50} = 5×4 = 20 octets (standard). \\
+13 & \textbf{Flags TCP} & 8 bits de drapeaux (voir tableau suivant). \textbf{Champ le plus important à l'examen.} \\
+14--15 & Fenêtre & Taille de la fenêtre de réception (contrôle de flux). \\
+\bottomrule
+\end{tabular}
+
+\subsubsection{Flags TCP (drapeaux) --- à connaître par cœur}
+
+\begin{formulabox}[Les 8 bits de flags TCP --- octet 13 de l'en-tête TCP]
+\texttt{CWR(128) ECE(64) URG(32) \textbf{ACK(16)} PSH(8) \textbf{RST(4)} \textbf{SYN(2)} \textbf{FIN(1)}}\\
+Pour calculer la valeur hexadécimale d'un combinaison de flags : additionner les poids des flags activés. Par exemple SYN+ACK = 2+16 = 18 = \texttt{0x12}.
+\end{formulabox}
+
+\begin{tabular}{C{2cm}L{2.5cm}L{9.5cm}}
+\toprule
+\textbf{Valeur hex} & \textbf{Flags actifs} & \textbf{Signification} \\
+\midrule
+\texttt{0x02} & SYN & SYNchronisation : premier paquet d'une demande de connexion TCP (étape 1 du 3-way handshake). \\
+\texttt{0x12} & SYN+ACK & SYN + ACKnowledgement (acquittement) : réponse du serveur qui accepte la connexion (étape 2). \\
+\texttt{0x10} & ACK & ACKnowledgement seul : acquittement de la réception de données, ou troisième étape du handshake. \\
+\texttt{0x18} & PSH+ACK & PSH (Push) + ACK : données avec demande de livraison immédiate à l'application (sans mise en tampon). \\
+\texttt{0x14} & RST+ACK & RST (Reset) + ACK : réinitialisation forcée de la connexion. Utilisé pour rejeter une connexion ou signaler une erreur. \\
+\texttt{0x11} & FIN+ACK & FIN (Fin) + ACK : fermeture propre d'un côté de la connexion TCP. L'autre côté doit aussi envoyer FIN+ACK. \\
+\texttt{0x04} & RST & Reset seul : fermeture immédiate et abrupte, sans attendre de réponse. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Le 3-way handshake TCP --- Établissement de connexion}
+
+TCP (Transmission Control Protocol) établit une connexion en 3 étapes (3-way handshake = poignée de main en 3 temps) avant tout échange de données :
+
+\begin{formulabox}[Séquence du 3-way handshake TCP]
+\texttt{Client -------SYN (seq=X)-----------> Serveur} \quad étape 1 : le client demande à se connecter\\
+\texttt{Client <------SYN+ACK (seq=Y, ack=X+1)-- Serveur} \quad étape 2 : le serveur accepte\\
+\texttt{Client -------ACK (ack=Y+1)-----------> Serveur} \quad étape 3 : connexion établie\\
+\hspace*{8em}$\Downarrow$ Échange de données bidirectionnel
+\end{formulabox}
+
+\textbf{Application au firewall :} un paquet avec le flag SYN seul (sans ACK) = \textbf{nouvelle connexion entrant} de l'extérieur. Un paquet ACK sans SYN = réponse à une connexion déjà établie depuis l'intérieur. Un firewall ``stateful'' (à états) peut ainsi différencier les connexions initiées depuis l'intérieur (autorisées) des connexions entrantes (à filtrer).
+
+\subsection{En-tête UDP (couche 4) --- 8 octets}
+
+UDP (User Datagram Protocol) est beaucoup plus simple que TCP : pas de connexion, pas de numéro de séquence, pas d'acquittement. Son en-tête ne fait que 8 octets.
+
+\begin{tabular}{C{1.5cm}C{3cm}L{9.5cm}}
+\toprule
+0--1 & Port source & Port éphémère du client. \\
+2--3 & Port destination & Port du service visé. \\
+4--5 & Longueur & Longueur totale du segment UDP en octets (en-tête + données). \\
+6--7 & Checksum & Somme de contrôle (optionnel en IPv4, obligatoire en IPv6). \\
+\bottomrule
+\end{tabular}
+
+\subsection{Ports standards à connaître}
+
+\begin{tabular}{cccc}
+\toprule
+\textbf{Port} & \textbf{Protocole} & \textbf{Transport} & \textbf{Description} \\
+\midrule
+20/21 & FTP & TCP & File Transfer Protocol (transfert de fichiers) \\
+22 & SSH & TCP & Secure Shell (connexion à distance sécurisée) \\
+25 & SMTP & TCP & Simple Mail Transfer Protocol (envoi de courriels) \\
+53 & DNS & UDP (et TCP) & Domain Name System (résolution de noms) \\
+67/68 & DHCP & UDP & Dynamic Host Configuration Protocol \\
+80 & HTTP & TCP & HyperText Transfer Protocol (web) \\
+110 & POP3 & TCP & Post Office Protocol v3 (récupération courriels) \\
+443 & HTTPS & TCP & HTTP Secure (web chiffré via TLS) \\
+\bottomrule
+\end{tabular}
+
+\textbf{Règle à retenir :} port $< 1024$ = port ``bien connu'' réservé aux services serveur (nécessite les droits administrateur pour être ouvert). Port $> 1024$ aléatoire = port éphémère, attribué automatiquement au client.
+
+\subsection{Méthode de décodage d'une trame --- Procédure étape par étape}
+
+\begin{tipbox}[Procédure complète pour décoder une capture hexadécimale]
+\begin{enumerate}
+  \item Octets \textbf{0 à 5} : adresse MAC de destination (\texttt{FF:FF:FF:FF:FF:FF} = broadcast)
+  \item Octets \textbf{6 à 11} : adresse MAC source (mêmes 3 premiers octets sur 2 trames = même carte réseau = routeur ou switch)
+  \item Octets \textbf{12--13} : EtherType (\texttt{08 00} = IPv4 → continuer avec l'en-tête IP)
+  \item Octet \textbf{14} : version + IHL (\texttt{45} = IPv4, en-tête de 20 octets sans options)
+  \item Octets \textbf{16--17} : longueur totale du datagramme IP
+  \item Octets \textbf{18--19} : identifiant IP (même valeur dans tous les fragments du même datagramme)
+  \item Octets \textbf{20--21} : flags + fragment offset (fragmentation ?)
+  \item Octet \textbf{22} : TTL → déduire le nombre de routeurs traversés et l'OS source
+  \item Octet \textbf{23} : protocole (\texttt{06}=TCP, \texttt{11}=UDP, \texttt{01}=ICMP)
+  \item Octets \textbf{26--29} : adresse IP source (4 octets, convertir en décimal)
+  \item Octets \textbf{30--33} : adresse IP destination
+  \item Octet \textbf{34} et suivants : en-tête TCP ou UDP
+  \item Pour TCP : octets 34--35 = port source, 36--37 = port destination, octet 47 = flags TCP
+\end{enumerate}
+\end{tipbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Fragmentation IP}
+
+\subsection{Pourquoi la fragmentation ?}
+
+Chaque type de réseau a une MTU (Maximum Transmission Unit --- unité de transmission maximale) : la taille maximale en octets d'un datagramme IP qu'il peut transporter. Si un datagramme IP est trop grand pour traverser un réseau (sa taille dépasse la MTU de ce réseau), un routeur le découpe (\textbf{fragmente}) en plusieurs petits datagrammes qui seront \textbf{réassemblés} par le destinataire final.
+
+\textbf{Tailles importantes à mémoriser :}
+\begin{itemize}
+  \item MTU standard Ethernet = \textbf{1500 octets}
+  \item En-tête IP = \textbf{20 octets} (minimum, sans options)
+  \item En-tête UDP (User Datagram Protocol) = \textbf{8 octets}
+  \item En-tête TCP (Transmission Control Protocol) = \textbf{20 octets} (minimum, sans options)
+\end{itemize}
+
+\subsection{Champs IP liés à la fragmentation}
+
+\begin{tabular}{L{4cm}L{10cm}}
+\toprule
+\textbf{Champ} & \textbf{Description} \\
+\midrule
+\textbf{Identification} & Entier identifiant le datagramme original. Tous les fragments d'un même datagramme portent le \textit{même} identifiant, ce qui permet au destinataire de les regrouper. \\
+\textbf{Flag DF} (Don't Fragment) & ``Ne pas fragmenter''. Si ce bit est à 1, le routeur ne doit PAS fragmenter le paquet. Si le paquet est trop grand : il est détruit et le routeur envoie un message ICMP ``Fragmentation Needed'' à la source. \\
+\textbf{Flag MF} (More Fragments) & ``Il y a d'autres fragments''. MF=1 → ce n'est PAS le dernier fragment. MF=0 → dernier fragment (ou datagramme non fragmenté). \\
+\textbf{Fragment Offset} & Position des données de ce fragment dans le datagramme original, exprimée en \textbf{multiples de 8 octets}. Le premier fragment a toujours un offset de 0. \\
+\bottomrule
+\end{tabular}
+
+\subsection{Méthode de calcul des fragments}
+
+\begin{formulabox}[Étapes de calcul de la fragmentation]
+\textbf{Étape 1 :} Calculer la charge utile à fragmenter = taille totale du datagramme IP original $-$ 20 octets (en-tête IP)\\
+\textbf{Étape 2 :} Calculer l'espace disponible par fragment = MTU du réseau traversé $-$ 20 octets (en-tête IP du fragment)\\
+\textbf{Étape 3 :} Arrondir à l'inférieur au multiple de 8 le plus proche (obligatoire car le fragment offset s'exprime en multiples de 8)\\
+\textbf{Étape 4 :} Remplir le tableau : données, taille totale IP, offset (= cumul des données précédentes / 8), flag MF (1 sauf pour le dernier fragment)\\
+\textbf{Étape 5 :} Vérification : la somme des données de tous les fragments doit égaler la charge utile de l'étape 1
+\end{formulabox}
+
+\textbf{Exemple complet (annale Ex.4) :} un datagramme UDP de taille totale 1500 octets (MTU Ethernet = 1500) doit traverser un réseau de MTU = 1000 octets.
+
+Calcul :
+\begin{itemize}
+  \item Charge utile à fragmenter = 1500 $-$ 20 = \textbf{1480 octets} (en-tête UDP + données UDP)
+  \item Espace disponible par fragment = 1000 $-$ 20 = 980 → arrondi au multiple de 8 inférieur = \textbf{976 octets} (car 976 = 122 × 8, et 984 = 123 × 8 > 980)
+\end{itemize}
+
+\begin{tabular}{C{2cm}C{2.5cm}C{2.5cm}C{3cm}C{2cm}C{2cm}}
+\toprule
+\textbf{Fragment} & \textbf{Données (o)} & \textbf{Taille IP (o)} & \textbf{Offset en octets} & \textbf{Offset /8} & \textbf{Flag MF} \\
+\midrule
+1 & 976 & 996 & 0 & 0 & 1 \\
+2 & 504 & 524 & 976 & 122 & 0 \\
+\midrule
+\textbf{Total} & \textbf{1480} & & & & \\
+\bottomrule
+\end{tabular}
+
+\begin{mnemobox}[Règles à retenir pour la fragmentation]
+\textbf{MF=1} → ``More Fragments'' = ce n'est PAS le dernier fragment, il en viendra d'autres.\\
+\textbf{MF=0} → dernier fragment (ou datagramme non fragmenté).\\
+\textbf{Offset du fragment N} = cumul des données de tous les fragments précédents / 8.\\
+\textbf{Taille IP du fragment} = données du fragment + 20 (en-tête IP ajouté).\\
+Le fragment offset doit être un entier → arrondir à un multiple de 8.
+\end{mnemobox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ARP (Address Resolution Protocol)}
+
+\subsection{Problème et solution}
+
+\begin{defbox}[Pourquoi ARP est nécessaire]
+Pour envoyer une trame Ethernet, la machine a besoin de l'adresse MAC (Media Access Control) du destinataire. Or, la couche IP ne connaît que les adresses IP. ARP (Address Resolution Protocol --- protocole de résolution d'adresses) fait la \textit{traduction} entre une adresse IP (couche 3) et une adresse MAC (couche 2).
+\end{defbox}
+
+\textbf{Fonctionnement en 4 étapes :}
+\begin{enumerate}
+  \item La machine A veut envoyer à l'IP 10.0.0.5 mais ne connaît pas l'adresse MAC correspondante
+  \item A envoie une requête ARP en \textbf{broadcast} (\texttt{FF:FF:FF:FF:FF:FF}) : ``Qui possède l'IP 10.0.0.5 ? Répondez à l'IP 10.0.0.1''
+  \item La machine B (qui possède l'IP 10.0.0.5) répond en \textbf{unicast} (directement à A) avec sa propre adresse MAC
+  \item A mémorise l'association IP↔MAC dans son \textbf{cache ARP} pour éviter de refaire la requête à chaque paquet
+\end{enumerate}
+
+\begin{tipbox}[Clé pour l'examen Ex.1 --- Identifier un routeur dans une capture]
+Si deux trames capturées ont des \textbf{adresses IP source différentes} mais la \textbf{même adresse MAC source} : c'est un \textbf{routeur}. En effet, à chaque saut le routeur réécrit les adresses MAC (source et destination) avec ses propres adresses, mais préserve les adresses IP source et destination intactes de bout en bout.
+\end{tipbox}
+
+\textbf{ARP Spoofing (empoisonnement du cache ARP)} : un attaquant envoie de fausses réponses ARP pour associer une adresse IP légitime à sa propre adresse MAC. Le trafic destiné à la victime est alors redirigé vers l'attaquant → attaque MitM (Man-in-the-Middle).
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Sockets et Programmation Réseau Python}
+
+\subsection{Concepts fondamentaux}
+
+\begin{defbox}[TSAP et Socket]
+\textbf{TSAP (Transport Service Access Point --- point d'accès au service de transport)} = le couple (\texttt{adresse IP}, \texttt{numéro de port}). Ce couple identifie de manière unique un processus réseau sur un hôte donné.\\[4pt]
+\textbf{Socket} = point d'accès aux services de transport du système d'exploitation. Utilisé comme un fichier (lecture/écriture). Une connexion TCP est identifiée par le 4-uplet (IP source, port source, IP destination, port destination).
+\end{defbox}
+
+\subsection{TCP vs UDP --- Quand utiliser quoi ?}
+
+\begin{tabular}{L{3cm}L{6cm}L{5cm}}
+\toprule
+\textbf{Critère} & \textbf{TCP (Transmission Control Protocol)} & \textbf{UDP (User Datagram Protocol)} \\
+\midrule
+Connexion & Oui (3-way handshake, connexion établie) & Non (sans connexion) \\
+Fiabilité & Oui (acquittements, retransmission en cas de perte, ordre garanti) & Non (pas de garantie de livraison, pas d'ordre) \\
+Mode & Flot d'octets bidirectionnel (\texttt{SOCK\_STREAM}) & Datagrammes indépendants (\texttt{SOCK\_DGRAM}) \\
+Vitesse & Plus lent (overhead des mécanismes de fiabilité) & Plus rapide (pas d'overhead) \\
+Usage typique & HTTP, SSH, FTP, SMTP (données importantes) & DNS, streaming vidéo, jeux, VoIP \\
+\bottomrule
+\end{tabular}
+
+\subsection{Ordre des appels système}
+
+\begin{tabular}{L{7cm}|L{7cm}}
+\textbf{Serveur TCP} & \textbf{Client TCP} \\
+\hline
+\texttt{socket()} : créer la socket & \texttt{socket()} : créer la socket \\
+\texttt{bind()} : associer une adresse et un port & \\
+\texttt{listen()} : mettre en écoute & \texttt{connect()} : se connecter au serveur \\
+\texttt{accept()} : accepter une connexion & \\
+\texttt{recv()/send()} : échanger des données & \texttt{recv()/send()} : échanger des données \\
+\texttt{close()} : fermer la connexion & \texttt{close()} : fermer \\
+\end{tabular}
+
+\begin{mnemobox}[Mnémo Serveur TCP --- ``SaBLARChe'']
+\textbf{S}ocket $\rightarrow$ \textbf{B}ind $\rightarrow$ \textbf{L}isten $\rightarrow$ \textbf{A}ccept $\rightarrow$ \textbf{R}ecv/send $\rightarrow$ \textbf{C}lose
+\end{mnemobox}
+
+\subsection{Serveur TCP Python --- Code complet avec explications}
+
+\begin{lstlisting}
+import socket
+
+ADRESSE = ''      # '' = écouter sur TOUTES les interfaces réseau disponibles
+PORT    = 6688    # numéro de port d'écoute
+
+# AF_INET = famille d'adresses IPv4 (Internet Protocol version 4)
+# SOCK_STREAM = type socket TCP (flux d'octets, orienté connexion)
+# IPPROTO_TCP = protocole TCP explicitement spécifié (optionnel mais précis)
+ma_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP)
+
+# SO_REUSEADDR : évite l'erreur "Address already in use" si le programme vient de planter
+# Sans cette option, il faudrait attendre ~2 minutes avant de pouvoir relancer le serveur
+ma_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
+# bind() associe la socket à une adresse et un port locaux
+# ATTENTION : prend UN SEUL argument qui est un TUPLE (parenthèses doubles)
+# Erreur classique : ma_socket.bind(ADRESSE, PORT) → TypeError !
+ma_socket.bind((ADRESSE, PORT))
+
+# listen() met la socket en mode écoute et configure la file d'attente des connexions
+# SOMAXCONN = taille maximale de la file d'attente du système (typiquement 128)
+ma_socket.listen(socket.SOMAXCONN)
+
+while True:
+    # accept() BLOQUE ici jusqu'à ce qu'un client se connecte
+    # Retourne un tuple : (nouvelle_socket, (ip_client, port_client))
+    # La nouvelle_socket est la socket de COMMUNICATION avec ce client précis
+    # ma_socket reste la socket d'ÉCOUTE pour les prochaines connexions
+    (connexion_client, tsap_client) = ma_socket.accept()
+    print(f"Connexion de {tsap_client[0]}:{tsap_client[1]}")
+
+    while True:
+        # recv() sur la NOUVELLE SOCKET (celle de communication, pas la socket d'écoute)
+        # Erreur classique : utiliser ma_socket.recv() → mauvaise socket !
+        donnees = connexion_client.recv(1000)  # tampon de 1000 octets max
+        if not donnees:
+            break  # connexion fermée par le client (recv() retourne bytes vide)
+        print(donnees.decode('UTF-8'))  # decoder les bytes en chaîne UTF-8
+
+    connexion_client.close()  # fermer la connexion avec ce client
+# ma_socket.close() en dehors de la boucle pour fermer le serveur
+\end{lstlisting}
+
+\subsection{Client TCP Python}
+
+\begin{lstlisting}
+import socket, sys
+
+# Résoudre le nom d'hôte en adresse IP via le DNS (Domain Name System)
+adresse_serveur = socket.gethostbyname('localhost')  # 'localhost' = 127.0.0.1
+port = 6688
+
+ma_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+try:
+    # connect() prend un TUPLE (adresse IP, port) comme argument
+    ma_socket.connect((adresse_serveur, port))
+except Exception as e:
+    print(f"Erreur de connexion : {e}")
+    sys.exit(1)  # quitter le programme avec le code d'erreur 1
+
+while True:
+    entree = input(":> ")   # lire une ligne de l'entrée standard
+    if not entree:
+        break
+    # sendall() envoie TOUS les octets (contrairement à send() qui peut en envoyer moins)
+    # bytes() convertit la chaîne str en bytes avec l'encodage UTF-8
+    ma_socket.sendall(bytes(entree, encoding='UTF-8') + b'\n')  # b'\n' = octet saut de ligne
+
+ma_socket.close()
+\end{lstlisting}
+
+\subsection{Serveur UDP Python}
+
+\begin{lstlisting}
+import socket
+
+# SOCK_DGRAM = socket UDP (sans connexion, pas de listen() ni accept())
+ma_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+ma_socket.bind(('', 6677))  # '' = toutes les interfaces
+
+while True:
+    # recvfrom() retourne (données_reçues, (adresse_IP_source, port_source))
+    # L'adresse IP source est dans le TUPLE, pas dans les données
+    donnees, tsap = ma_socket.recvfrom(1024)
+    ip_client   = tsap[0]   # adresse IP de l'émetteur
+    port_client = tsap[1]   # port de l'émetteur
+
+    print(f"Reçu de {ip_client}:{port_client} : {donnees.decode()}")
+
+    # Optionnel : répondre à l'émetteur
+    ma_socket.sendto(b"ACK", tsap)
+\end{lstlisting}
+
+\subsection{Serveur TCP multi-clients avec fork()}
+
+\begin{lstlisting}
+import socket, os
+
+ma_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+ma_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+ma_socket.bind(('', 6688))
+ma_socket.listen(socket.SOMAXCONN)
+
+while True:
+    (conn, tsap_client) = ma_socket.accept()
+
+    # os.fork() duplique le processus courant en deux processus identiques.
+    # L'enfant (fork child) a pid == 0.
+    # Le parent (fork parent) a pid == numéro du processus enfant (entier > 0).
+    # ERREUR CLASSIQUE : pid = os.fork (sans parenthèses)
+    # → pid reçoit la FONCTION elle-même (toujours truthy) → if not pid jamais vrai
+    pid = os.fork()   # AVEC parenthèses = APPEL de la fonction
+
+    if not pid:        # pid == 0 → on est dans le PROCESSUS ENFANT
+        # L'enfant gère la communication avec ce client
+        ma_socket.close()  # l'enfant n'a pas besoin de la socket d'écoute
+        while True:
+            donnees = conn.recv(1024)
+            if not donnees:
+                break
+            conn.send(donnees)  # renvoyer les données (écho)
+        conn.close()
+        os._exit(0)    # terminer l'enfant (os._exit pour éviter les atexit handlers)
+
+    # pid > 0 → on est dans le PROCESSUS PARENT
+    conn.close()  # le parent ferme sa copie de la socket client (l'enfant la garde)
+    # Le parent retourne en haut de boucle pour accept() la prochaine connexion
+\end{lstlisting}
+
+\subsection{Les 5 erreurs classiques (annale Ex.2 --- 3 pts)}
+
+\begin{importantbox}[Checklist de débogage d'un serveur TCP Python]
+\begin{enumerate}
+  \item \textbf{\texttt{bind()} sans double parenthèses} :\\
+    Faux : \texttt{sock.bind(adresse, port)} → \texttt{TypeError: bind() takes exactly one argument}\\
+    Correct : \texttt{sock.bind((adresse, port))} → bind() prend UN SEUL argument = un tuple
+
+  \item \textbf{\texttt{listen()} absent avant \texttt{accept()}} :\\
+    Sans \texttt{listen()}, la socket n'est pas mise en mode écoute → \texttt{accept()} échoue immédiatement.
+
+  \item \textbf{\texttt{os.fork} sans parenthèses} :\\
+    Faux : \texttt{pid = os.fork} → pid = l'objet fonction, toujours truthy → \texttt{if not pid} ne s'exécute JAMAIS.\\
+    Correct : \texttt{pid = os.fork()} → appelle la fonction, retourne 0 (enfant) ou PID (parent).
+
+  \item \textbf{\texttt{recv()} sur la mauvaise socket} :\\
+    Faux : \texttt{donnees = ma\_socket.recv(1024)} → ma\_socket = socket d'écoute, pas de communication.\\
+    Correct : \texttt{donnees = connexion\_client.recv(1024)} → la socket retournée par \texttt{accept()}.
+
+  \item \textbf{Fermeture des sockets au mauvais endroit} :\\
+    Le processus \textbf{enfant} doit fermer \texttt{ma\_socket} (il n'en a pas besoin).\\
+    Le processus \textbf{parent} doit fermer \texttt{conn} (sa copie de la connexion client).\\
+    Si le parent ne ferme pas \texttt{conn}, le descripteur reste ouvert et la connexion ne se termine jamais proprement.
+\end{enumerate}
+\end{importantbox}
+
+\subsection{Encodage des données : bytes vs chaînes de caractères}
+
+En Python 3, les sockets transmettent des \textbf{octets (bytes)}, pas des chaînes de caractères (\texttt{str}). Il faut encoder/décoder explicitement.
+
+\begin{lstlisting}
+# Convertir str → bytes (encoder)
+msg_bytes = "bonjour".encode('UTF-8')
+msg_bytes = bytes("bonjour", encoding='UTF-8')
+
+# Convertir bytes → str (décoder)
+texte = msg_bytes.decode('UTF-8')
+
+# Concaténer des bytes
+ma_socket.sendall("bonjour".encode('UTF-8') + b'\n')
+
+# Comparer des bytes (ne pas comparer avec des str)
+if donnees == b"quit\n":   # correct : b"..." est un littéral bytes
+    break
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{DNS (Domain Name System) et Protocoles Applicatifs}
+
+\subsection{DNS --- Types d'enregistrements}
+
+DNS (Domain Name System --- système de noms de domaine) est un service distribué qui traduit les noms symboliques (\texttt{www.unilim.fr}) en adresses IP. Il fonctionne principalement sur le port 53 en UDP pour les requêtes courtes, et en TCP pour les réponses longues.
+
+\begin{tabular}{C{1.5cm}L{13cm}}
+\toprule
+\textbf{Type} & \textbf{Description} \\
+\midrule
+A & Associe un nom de domaine à une adresse IPv4. Ex : \texttt{www.unilim.fr → 193.50.185.10} \\
+AAAA & Associe un nom de domaine à une adresse IPv6. \\
+PTR & Résolution inverse : adresse IP → nom. Utilise le domaine spécial \texttt{in-addr.arpa}. \\
+CNAME & Alias canonique : redirige un nom vers un autre nom de domaine. \\
+MX & Serveur de messagerie du domaine. La valeur numérique est la priorité (plus basse = plus prioritaire). \\
+NS & Serveur de noms faisant autorité pour le domaine. \\
+SOA & Start of Authority : informations d'administration de la zone DNS. \\
+TXT & Texte libre : SPF (filtrage anti-spam), DKIM (signature cryptographique des courriels). \\
+\bottomrule
+\end{tabular}
+
+\begin{lstlisting}
+import socket
+# Résolution directe (nom → IP)
+ip = socket.gethostbyname('www.unilim.fr')       # retourne une chaîne '193.50.185.x'
+# Résolution inverse (IP → nom)
+nom = socket.gethostbyaddr('193.50.185.1')       # retourne (hostname, aliases, [ips])
+\end{lstlisting}
+
+\textbf{DNS Round-Robin :} associer plusieurs enregistrements A au même nom de domaine. Le serveur DNS retourne les adresses dans un ordre différent à chaque requête → équilibrage de charge simple sans équipement dédié.
+
+\end{document}

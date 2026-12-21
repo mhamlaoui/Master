@@ -1,0 +1,321 @@
+{
+  "version": "Google LLC\nCopyright 2026 Google LLC. All rights reserved.\nGoogle Chrome for Testing\t155.0.8059.39 (Official Build) (64-bit) \nRevision\t3ff7ac5a9224be9156d7f8703a06e22890aafd34-refs/branch-heads/8059@{#935}\nOS\tWindows 11 Version 26H2 (Build 26300.9457)\nJavaScript\tV8 15.5.35.20\nUser Agent\tMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36\nCommand Line\t\"C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.exe\" --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AcceptCHFrame,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-extensions-except=\"C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\dist\\extension\" --load-extension=\"C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\dist\\extension\" --user-data-dir=\"C:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\profile-1791909161857\" --remote-debugging-pipe --noerrdialogs --flag-switches-begin --flag-switches-end about:blank\nExecutable Path\tC:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.exe\nProfile Path\tC:\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\profile-1791909161857\\Default\nVariations Source\tcommand line or about flags\nCommand-line Variations\teyJkaXNhYmxlLWZlYXR1cmVzIjoiQWNjZXB0Q0hGcmFtZSxBdXRvRGVFbGV2...\t\nActive Variations\t5e3a236d-59e286d0\nb357b792-3f4a17df\nf4f00e05-ca7d8d80\na35976f5-f23d1dea\na983f698-8e9cac75\n9481ce98-3d47f4f4\n2a426c03-3d47f4f4\n70678518-dee66fa8\nbe338734-dee66fa8\n5f9907a9-dee66fa8\n8eeccb9a-dee66fa8\n2b465683-dee66fa8\n52fc7926-dee66fa8\nbc9b361d-dee66fa8\na41a7188-dee66fa8\nff71bfdc-dee66fa8\n2159dd0c-dee66fa8\ne7cc79d5-dee66fa8\n4b935545-3d47f4f4\n9a38bae3-6046c8a7\n41ad04e1-e4065f40\n2d1e43a3-3d47f4f4\n370ace14-3f4a17df\n386dc267-3d47f4f4\nd69d967d-3695c92e\n3c8f75a1-a6f840a5\na4406b35-1657e2d6\n408da146-1657e2d6\n\t",
+  "sandbox": "Sandbox Status\nProcess\tType\tName\tSandbox\tLockdown\tIntegrity\tMitigations\tComponent Filter\tLowbox/AppContainer\n20496\tGPU\tGPU\tGPU\tLimited\tS-1-16-4096 Low\t➕01111001010110000100000000010000\t00000001\t\n16356\tUtility\tNetwork Service\tNot Sandboxed\t\t\t\t\t\n20852\tUtility\tStorage Service\tService\tLockdown\tS-1-16-0 Untrusted\t➕01111011110110000100000000010000\t00000001\t\n23532\tRenderer\t\tRenderer\tLockdown\tS-1-16-0 Untrusted\t➕01111001110110000100000020011000\t00000001\t\n5724\tRenderer\t\tRenderer\tLockdown\tS-1-16-0 Untrusted\t➕01111001110110000100000020011000\t00000001\t\n11252\tRenderer\t\tRenderer\tLockdown\tS-1-16-0 Untrusted\t➕01111001110110000100000020011000\t00000001\t\n20772\tRenderer\t\tRenderer\tLockdown\tS-1-16-0 Untrusted\t➕01111001110110000100000020011000\t00000001\t\n5676\tRenderer\t\tRenderer\tLockdown\tS-1-16-0 Untrusted\t➕01111001110110000100000020011000\t00000001\t\n17820\tRenderer\t\tRenderer\tLockdown\tS-1-16-0 Untrusted\t➕01111001110110000100000020011000\t00000001\t\n\nfeatures: [\n  {\n    \"enabled\": false,\n    \"name\": \"NetworkServiceSandbox\"\n  },\n  {\n    \"enabled\": false,\n    \"name\": \"RendererAppContainer\"\n  },\n  {\n    \"enabled\": false,\n    \"name\": \"WinSboxDisableExtensionPoint\"\n  },\n  {\n    \"enabled\": true,\n    \"name\": \"WinSboxZeroAppShim\"\n  },\n  {\n    \"enabled\": false,\n    \"name\": \"WinSboxNoFakeGdiInit\"\n  },\n  {\n    \"enabled\": false,\n    \"name\": \"WinSboxRestrictCoreSharingOnRenderer\"\n  },\n  {\n    \"enabled\": false,\n    \"name\": \"EnableCsrssLockdown\"\n  },\n  {\n    \"enabled\": true,\n    \"name\": \"WinSboxModuleTamperingProtection\"\n  }\n]\npolicies: [\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-4096 Low\",\n    \"desiredMitigations\": \"0000000004af1367\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [],\n    \"jobLevel\": \"Limited User\",\n    \"lockdownLevel\": \"Limited\",\n    \"platformMitigations\": \"01111001010110000100000000010000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": []\n    },\n    \"processId\": 20496,\n    \"tag\": \"gpu!kGpu\",\n    \"zeroAppShim\": false\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000004af3b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"\\\\Device\\\\DeviceApi\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111011110110000100000000010000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 20852,\n    \"tag\": \"utility!kService\",\n    \"zeroAppShim\": true\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000014ef1b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"*\\\\windows_shell_global_counters\",\n      \"\\\\Device\\\\DeviceApi\",\n      \"\\\\Device\\\\KsecDD\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111001110110000100000020011000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtCreateSection\": [\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome.dll') -> returnConst 0xd90\",\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome_elf.dll') -> returnConst 0xd94\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 17820,\n    \"tag\": \"renderer!kRenderer\",\n    \"zeroAppShim\": true\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000014ef1b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"*\\\\windows_shell_global_counters\",\n      \"\\\\Device\\\\DeviceApi\",\n      \"\\\\Device\\\\KsecDD\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111001110110000100000020011000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtCreateSection\": [\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome.dll') -> returnConst 0xd90\",\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome_elf.dll') -> returnConst 0xd94\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 20772,\n    \"tag\": \"renderer!kRenderer\",\n    \"zeroAppShim\": true\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000014ef1b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"*\\\\windows_shell_global_counters\",\n      \"\\\\Device\\\\DeviceApi\",\n      \"\\\\Device\\\\KsecDD\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111001110110000100000020011000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtCreateSection\": [\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome.dll') -> returnConst 0xd90\",\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome_elf.dll') -> returnConst 0xd94\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 5676,\n    \"tag\": \"renderer!kRenderer\",\n    \"zeroAppShim\": true\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000014ef1b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"*\\\\windows_shell_global_counters\",\n      \"\\\\Device\\\\DeviceApi\",\n      \"\\\\Device\\\\KsecDD\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111001110110000100000020011000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtCreateSection\": [\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome.dll') -> returnConst 0xd90\",\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome_elf.dll') -> returnConst 0xd94\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 11252,\n    \"tag\": \"renderer!kRenderer\",\n    \"zeroAppShim\": true\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000014ef1b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"*\\\\windows_shell_global_counters\",\n      \"\\\\Device\\\\DeviceApi\",\n      \"\\\\Device\\\\KsecDD\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111001110110000100000020011000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtCreateSection\": [\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome.dll') -> returnConst 0xd90\",\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome_elf.dll') -> returnConst 0xd94\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 5156,\n    \"tag\": \"renderer!kRenderer\",\n    \"zeroAppShim\": true\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000014ef1b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"*\\\\windows_shell_global_counters\",\n      \"\\\\Device\\\\DeviceApi\",\n      \"\\\\Device\\\\KsecDD\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111001110110000100000020011000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtCreateSection\": [\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome.dll') -> returnConst 0xd90\",\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome_elf.dll') -> returnConst 0xd94\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 5724,\n    \"tag\": \"renderer!kRenderer\",\n    \"zeroAppShim\": true\n  },\n  {\n    \"componentFilters\": \"00000001\",\n    \"desiredIntegrityLevel\": \"S-1-16-0 Untrusted\",\n    \"desiredMitigations\": \"0000000014ef1b67\",\n    \"disconnectCsrss\": \"disabled\",\n    \"handlesToClose\": [\n      \"*\\\\windows_shell_global_counters\",\n      \"\\\\Device\\\\DeviceApi\",\n      \"\\\\Device\\\\KsecDD\"\n    ],\n    \"jobLevel\": \"Lockdown\",\n    \"lockdownLevel\": \"Lockdown\",\n    \"platformMitigations\": \"01111001110110000100000020011000\",\n    \"policyRules\": {\n      \"CreateThread\": [],\n      \"GdiDllInitialize\": [\n        \" -> fakeSuccess\"\n      ],\n      \"GetStockObject\": [\n        \" -> fakeSuccess\"\n      ],\n      \"NtCreateSection\": [\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome.dll') -> returnConst 0xd90\",\n        \"exact(p[0], '\\\\Device\\\\HarddiskVolume3\\\\Users\\\\ilias\\\\Downloads\\\\Seeye\\\\content-guard\\\\work\\\\browser-stable\\\\chrome-win64\\\\chrome_elf.dll') -> returnConst 0xd94\"\n      ],\n      \"NtOpenProcessTokenEx\": [],\n      \"NtOpenThread\": [],\n      \"Ping1\": [],\n      \"Ping2\": [],\n      \"RegisterClassW\": [\n        \" -> fakeSuccess\"\n      ]\n    },\n    \"processId\": 23532,\n    \"tag\": \"renderer!kRenderer\",\n    \"zeroAppShim\": true\n  }\n]",
+  "checks": {
+    "no_no_sandbox_flag": true,
+    "renderer_count": 7,
+    "all_renderer_lockdown_untrusted": true
+  },
+  "policies": [
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-4096 Low",
+      "desiredMitigations": "0000000004af1367",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [],
+      "jobLevel": "Limited User",
+      "lockdownLevel": "Limited",
+      "platformMitigations": "01111001010110000100000000010000",
+      "policyRules": {
+        "CreateThread": [],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": []
+      },
+      "processId": 20496,
+      "tag": "gpu!kGpu",
+      "zeroAppShim": false
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000004af3b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "\\Device\\DeviceApi"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111011110110000100000000010000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 20852,
+      "tag": "utility!kService",
+      "zeroAppShim": true
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000014ef1b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "*\\windows_shell_global_counters",
+        "\\Device\\DeviceApi",
+        "\\Device\\KsecDD"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111001110110000100000020011000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtCreateSection": [
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.dll') -> returnConst 0xd90",
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome_elf.dll') -> returnConst 0xd94"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 17820,
+      "tag": "renderer!kRenderer",
+      "zeroAppShim": true
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000014ef1b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "*\\windows_shell_global_counters",
+        "\\Device\\DeviceApi",
+        "\\Device\\KsecDD"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111001110110000100000020011000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtCreateSection": [
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.dll') -> returnConst 0xd90",
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome_elf.dll') -> returnConst 0xd94"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 20772,
+      "tag": "renderer!kRenderer",
+      "zeroAppShim": true
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000014ef1b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "*\\windows_shell_global_counters",
+        "\\Device\\DeviceApi",
+        "\\Device\\KsecDD"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111001110110000100000020011000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtCreateSection": [
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.dll') -> returnConst 0xd90",
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome_elf.dll') -> returnConst 0xd94"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 5676,
+      "tag": "renderer!kRenderer",
+      "zeroAppShim": true
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000014ef1b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "*\\windows_shell_global_counters",
+        "\\Device\\DeviceApi",
+        "\\Device\\KsecDD"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111001110110000100000020011000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtCreateSection": [
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.dll') -> returnConst 0xd90",
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome_elf.dll') -> returnConst 0xd94"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 11252,
+      "tag": "renderer!kRenderer",
+      "zeroAppShim": true
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000014ef1b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "*\\windows_shell_global_counters",
+        "\\Device\\DeviceApi",
+        "\\Device\\KsecDD"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111001110110000100000020011000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtCreateSection": [
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.dll') -> returnConst 0xd90",
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome_elf.dll') -> returnConst 0xd94"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 5156,
+      "tag": "renderer!kRenderer",
+      "zeroAppShim": true
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000014ef1b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "*\\windows_shell_global_counters",
+        "\\Device\\DeviceApi",
+        "\\Device\\KsecDD"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111001110110000100000020011000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtCreateSection": [
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.dll') -> returnConst 0xd90",
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome_elf.dll') -> returnConst 0xd94"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 5724,
+      "tag": "renderer!kRenderer",
+      "zeroAppShim": true
+    },
+    {
+      "componentFilters": "00000001",
+      "desiredIntegrityLevel": "S-1-16-0 Untrusted",
+      "desiredMitigations": "0000000014ef1b67",
+      "disconnectCsrss": "disabled",
+      "handlesToClose": [
+        "*\\windows_shell_global_counters",
+        "\\Device\\DeviceApi",
+        "\\Device\\KsecDD"
+      ],
+      "jobLevel": "Lockdown",
+      "lockdownLevel": "Lockdown",
+      "platformMitigations": "01111001110110000100000020011000",
+      "policyRules": {
+        "CreateThread": [],
+        "GdiDllInitialize": [
+          " -> fakeSuccess"
+        ],
+        "GetStockObject": [
+          " -> fakeSuccess"
+        ],
+        "NtCreateSection": [
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome.dll') -> returnConst 0xd90",
+          "exact(p[0], '\\Device\\HarddiskVolume3\\Users\\ilias\\Downloads\\Seeye\\content-guard\\work\\browser-stable\\chrome-win64\\chrome_elf.dll') -> returnConst 0xd94"
+        ],
+        "NtOpenProcessTokenEx": [],
+        "NtOpenThread": [],
+        "Ping1": [],
+        "Ping2": [],
+        "RegisterClassW": [
+          " -> fakeSuccess"
+        ]
+      },
+      "processId": 23532,
+      "tag": "renderer!kRenderer",
+      "zeroAppShim": true
+    }
+  ]
+}

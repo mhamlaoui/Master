@@ -1,0 +1,317 @@
+[
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.dockerignore",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\.dockerignore",
+    "Hash": "39B0BD3B7287783B4C4A24B533EA13483F7B7C7F59D2B5D9EB7C3F0CA1786D35"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.gitignore",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\tp1-original-config\\.gitignore",
+    "Hash": "D3F5666E4BB57F3BA9F457A43DA416CD04189F5196A9E37F2B043B3AF6E94519"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\mvnw",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\mvnw",
+    "Hash": "CAE96CEF89EBEA3531221F4AE17C23CF8EDF67D00EAE8306D4186AE1BBED4D02"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\mvnw.cmd",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\mvnw.cmd",
+    "Hash": "46EEDB8419BD14FE70D5BB2916D7B6F51806E51B39D5B76A42610384CA929C1C"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\pom.xml",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\pom.xml",
+    "Hash": "5550ADA18B621FC14C0F8A4D144434690DC6EE5A225B6FDA37AB2D868B2BA624"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\README.md",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\README.md",
+    "Hash": "A502B79D182956F1BE68E55CF251475BD7B10E6D37E0F9EC78B61C29D47F58B0"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\TP1.iml",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\TP1.iml",
+    "Hash": "C08EE29851502EA1FC369DCFD51A269DEAEF93A03D815FF25FD7E1FAF12B7D32"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.idea\\.gitignore",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\tp1-original-config\\.idea\\.gitignore",
+    "Hash": "4D4BF7821823E4011771702449065544347784ECF4CBDE265125A36C0D8E31B0"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.idea\\compiler.xml",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\tp1-original-config\\.idea\\compiler.xml",
+    "Hash": "BD28E2DC2E0F9039EB95F7E2BF3BAB20C47E70CFFDD054A91728D6E01B8954BB"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.idea\\encodings.xml",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\.idea\\encodings.xml",
+    "Hash": "F55BCBEC9C0BE897C826033AA7F06455C469F9148325ABEFA86BBA404274E1DF"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.idea\\jarRepositories.xml",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\.idea\\jarRepositories.xml",
+    "Hash": "CC0F059F93A44575E2A909E9DD630777FEB04AD028081D592D5906E8F588DE3B"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.idea\\misc.xml",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\tp1-original-config\\.idea\\misc.xml",
+    "Hash": "99A2B37B204F1A840104328C859D4BAD0973814ED023A4C8B5D46C040B3D41E5"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.idea\\workspace.xml",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\tp1-original-config\\.idea\\workspace.xml",
+    "Hash": "79D8A095DEDD0DA4097924441C994169DA51190E7BB79D863315F94529E0041E"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.mvn\\wrapper\\maven-wrapper.properties",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\.mvn\\wrapper\\maven-wrapper.properties",
+    "Hash": "9E702BCD7E68BA1CACE0A3382A7082E6E1E1B321688A7A3FBF4D5AE7EB0AF533"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\.quarkus\\cli\\plugins\\quarkus-cli-catalog.json",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\.quarkus\\cli\\plugins\\quarkus-cli-catalog.json",
+    "Hash": "39E78BBB35F23DAAA663DCEAB198B2F0A69EFB8DD68935F7077CAEEF7A6F5FC9"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\.dockerignore",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\.dockerignore",
+    "Hash": "DA8DD84AAAB3B524FB2825C0BEB2BC45C6DC3BF7FE98681E993EEE86C15F3C2C"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\.gitignore",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\.gitignore",
+    "Hash": "185A8190AFD00418A6A3814CF17E798784C81244F3D4540D617E5F36DB2B6EF0"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\build.gradle",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\build.gradle",
+    "Hash": "EC7BF07946F819BD1ABCF9A157DB01772DF89B7A6D154B2F86D18B4F6D31F96B"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\gradle.properties",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\gradle.properties",
+    "Hash": "99F707A323E85B68753263C51635C66C7EB79B3C987A9B9817AAC10034FB2E2C"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\gradlew",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\gradlew",
+    "Hash": "A5A5C199BA02189AE8C46A334223371A20599D9C298EF65E7540EDE4A3F72D59"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\gradlew.bat",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\gradlew.bat",
+    "Hash": "D539676C48B596AFDA64C963EC8F7EE56C7B3FE7E3B81D1DBE2D1A1E3DD9E9F8"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\README.md",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\README.md",
+    "Hash": "8FCBA14E9410D272C65469544826FC36F9394569E170C114A4AFD3D9F7181CCB"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\settings.gradle",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\settings.gradle",
+    "Hash": "BAE44363A356158BB574EDA77E58A593285397DF33203ED5D46D188A8EDB3D02"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\gradle\\wrapper\\gradle-wrapper.jar",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\gradle\\wrapper\\gradle-wrapper.jar",
+    "Hash": "7A9CE74CFF467CA1BF60A4FCD9F05185ACCEDA4D0F382434D393E17864262C5D"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\gradle\\wrapper\\gradle-wrapper.properties",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\gradle\\wrapper\\gradle-wrapper.properties",
+    "Hash": "3E74B4F11DEA270B52BD3F2F08C1E28C9C2F96A8C005872E5160C02F54101EE1"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\docker\\Dockerfile.jvm",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\docker\\Dockerfile.jvm",
+    "Hash": "F14A9A88CD68C474374B3787797FF2AEB8B116D3AE56BAF274EC84B73875BB0B"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\docker\\Dockerfile.legacy-jar",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\docker\\Dockerfile.legacy-jar",
+    "Hash": "63F5D6FB069CF8CDFC6C1D937CA7C72B5EC9B60DF46D75FF68F7CEA49D1370AE"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\docker\\Dockerfile.native",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\docker\\Dockerfile.native",
+    "Hash": "7CCA956970A0ABAD7E1F51518C03D9544C5EA7885E70D9013E855C75BA4A1F52"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\docker\\Dockerfile.native-micro",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\docker\\Dockerfile.native-micro",
+    "Hash": "BEE869C1404465EAFF6877EB3F65EF3BEF81FABC206942892DF046155CBD53B5"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\java\\fr\\univ\\GreetingResource.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\java\\fr\\univ\\GreetingResource.java",
+    "Hash": "1C7CBA4580A5DE0CB5FD0C6A1482FC8EEC11573641A44C139F559DDA41CFBF9D"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\java\\fr\\univ\\MyEntity.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\java\\fr\\univ\\MyEntity.java",
+    "Hash": "3AC11611BC673512486A957F9C7E7A9086342FDD888330FBFE7E8F2799A0D11B"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\resources\\application.properties",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\resources\\application.properties",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\main\\resources\\import.sql",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\main\\resources\\import.sql",
+    "Hash": "257ED5C912F0B196C2C91FE419C29DD1AE9C6B15A8E42FF1521AEC26D5D8D4A6"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\native-test\\java\\fr\\univ\\GreetingResourceIT.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\native-test\\java\\fr\\univ\\GreetingResourceIT.java",
+    "Hash": "77FBFE4C148334966A46B9C264170B17C28452FAE19AC67427A4B33847EFCE0F"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\bibliotheque\\src\\test\\java\\fr\\univ\\GreetingResourceTest.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\bibliotheque\\src\\test\\java\\fr\\univ\\GreetingResourceTest.java",
+    "Hash": "EF1CA3A8DB9A2458C39F1D477664CA5A92353767D537AA088E381CE52F71422F"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\docker\\Dockerfile.jvm",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\docker\\Dockerfile.jvm",
+    "Hash": "DE0DB9C123E8C7F915BA75D6545F7E1E3AD7944D36AA9ABE8D15292BD9A7451F"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\docker\\Dockerfile.legacy-jar",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\docker\\Dockerfile.legacy-jar",
+    "Hash": "8367C954995B406AE29369AFC62FC46F50F058AEF89A09D42890E4804C0BD63C"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\docker\\Dockerfile.native",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\docker\\Dockerfile.native",
+    "Hash": "E67E6909D9F43FB304C53D212BAA4F5F63655FDC57B4BA56D78CCC9CB2D61F2E"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\docker\\Dockerfile.native-micro",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\docker\\Dockerfile.native-micro",
+    "Hash": "C8AA2355BDE021D6B0377193BD635786A3BEF013C3F81DF30B7FA81E780EEE32"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\java\\org\\acme\\GreetingResource.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\java\\org\\acme\\GreetingResource.java",
+    "Hash": "54922EF3013E865CCAB3EBD6EF7B0236D82AEC12DE9BB0AAFF61947E13BD0EE8"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\java\\org\\acme\\annuaire\\AnnuaireResource.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\java\\org\\acme\\annuaire\\AnnuaireResource.java",
+    "Hash": "0B21ACCC9E146DDAEC02B462C0E77991053BD44391723CDAFA25CBF8B80128DA"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\java\\org\\acme\\bibliotheque\\Bibliotheque.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\java\\org\\acme\\bibliotheque\\Bibliotheque.java",
+    "Hash": "75B83A8CBD302A553E0380EFB071941E4D0D2126BD31F2569B97FB7C737251F7"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\java\\org\\acme\\bibliotheque\\BibliothequeResource.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\java\\org\\acme\\bibliotheque\\BibliothequeResource.java",
+    "Hash": "CA70592E983CFD1326CF5D1D319E1572C610723ACA0CCBACABA970591485BBE3"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\java\\org\\acme\\bibliotheque\\BibliothequeVue.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\java\\org\\acme\\bibliotheque\\BibliothequeVue.java",
+    "Hash": "DB52AFB445A9E1809FB7A41C718D7CBEB7768026B336BA1E488CB0F314F44A21"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\java\\org\\acme\\bibliotheque\\Livre.java",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\java\\org\\acme\\bibliotheque\\Livre.java",
+    "Hash": "A571B465804A1693B13D27D2DA571455A76F45FAE21F4910485235503724FC54"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\resources\\application.properties",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\resources\\application.properties",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\src\\main\\resources\\META-INF\\resources\\login.html",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\src\\main\\resources\\META-INF\\resources\\login.html",
+    "Hash": "02A1F0F137B9FFC8A4C29154729EF0222EB10908442EA1D2DA2A5E3BD3A83503"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\build-metrics.json",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\build-metrics.json",
+    "Hash": "B86841D9A8DA002EDE8A3676A9E6D9798F75B5CCA955769EF9CD21EEF6ED46BA"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\application.properties",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\application.properties",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\META-INF\\resources\\login.html",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\META-INF\\resources\\login.html",
+    "Hash": "02A1F0F137B9FFC8A4C29154729EF0222EB10908442EA1D2DA2A5E3BD3A83503"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\org\\acme\\GreetingResource.class",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\org\\acme\\GreetingResource.class",
+    "Hash": "D1361DC698749D5E27F28BF2F94E1231E0D0CB38E172F7FD2DE1DDCD779711F4"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\org\\acme\\annuaire\\AnnuaireResource.class",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\org\\acme\\annuaire\\AnnuaireResource.class",
+    "Hash": "9B8D011E157242E4A6FCF6A6DEB48AB79EE702E6B0DBD5E07FC31784A27F14BA"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\org\\acme\\bibliotheque\\Bibliotheque.class",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\org\\acme\\bibliotheque\\Bibliotheque.class",
+    "Hash": "A834A03166794F3DAB6B3DC91FF0B2A64D8CEA0DC2D34B7A3FF8533A3759D6A3"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\org\\acme\\bibliotheque\\BibliothequeResource.class",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\org\\acme\\bibliotheque\\BibliothequeResource.class",
+    "Hash": "4C772D5DE8FA5A471BB8E243A149CB640ACA02ADDC8C2D8EF662646E307C61EF"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\org\\acme\\bibliotheque\\BibliothequeVue.class",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\org\\acme\\bibliotheque\\BibliothequeVue.class",
+    "Hash": "0C962EE3AB6EB94B38750B562023A2E57A4FF2C8F32F2DFB436BF7A021693F59"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\classes\\org\\acme\\bibliotheque\\Livre.class",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\classes\\org\\acme\\bibliotheque\\Livre.class",
+    "Hash": "47EC041EAD758D7A778FF54A3B7F3E07873D2F97B85274DCE1615D4824800E6A"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\maven-status\\maven-compiler-plugin\\compile\\default-compile\\createdFiles.lst",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\maven-status\\maven-compiler-plugin\\compile\\default-compile\\createdFiles.lst",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\maven-status\\maven-compiler-plugin\\compile\\default-compile\\inputFiles.lst",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\maven-status\\maven-compiler-plugin\\compile\\default-compile\\inputFiles.lst",
+    "Hash": "5E185EE0C23A94AE00D63376E874A50E7B595593F5ECB6BCEAC94FCF33B4BA89"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\maven-status\\maven-compiler-plugin\\compile\\null\\createdFiles.lst",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\maven-status\\maven-compiler-plugin\\compile\\null\\createdFiles.lst",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\maven-status\\maven-compiler-plugin\\compile\\null\\inputFiles.lst",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\maven-status\\maven-compiler-plugin\\compile\\null\\inputFiles.lst",
+    "Hash": "5E185EE0C23A94AE00D63376E874A50E7B595593F5ECB6BCEAC94FCF33B4BA89"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\maven-status\\maven-compiler-plugin\\testCompile\\null\\createdFiles.lst",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\maven-status\\maven-compiler-plugin\\testCompile\\null\\createdFiles.lst",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\maven-status\\maven-compiler-plugin\\testCompile\\null\\inputFiles.lst",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\maven-status\\maven-compiler-plugin\\testCompile\\null\\inputFiles.lst",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Source": "C:\\Users\\ilias\\Downloads\\J2E\\TP1\\target\\quarkus\\bootstrap\\test-app-model.dat",
+    "Destination": "C:\\Users\\ilias\\Downloads\\J2E\\TP\\target\\quarkus\\bootstrap\\test-app-model.dat",
+    "Hash": "D3AE87715A0C3CE758519E73F8C9E8D737D52649DAC9AED7586802040BCDC82A"
+  }
+]

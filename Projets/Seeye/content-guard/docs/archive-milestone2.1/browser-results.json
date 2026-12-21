@@ -1,0 +1,31 @@
+{
+  "browser": "141.0.7390.37",
+  "checks": [
+    "actual browser native messaging",
+    "initial privacy pause acquires nothing",
+    "allow restricted uncertain timeout via real native framing",
+    "native policy blocks domain and ignores secrets",
+    "dynamic JPEG and changed source invalidate decisions",
+    "malformed and oversized inputs remain concealed",
+    "pause cancels in-flight work and rejects late results",
+    "DNR domain blocking remains active while paused",
+    "excluded page acquires nothing",
+    "navigation discards pending jobs",
+    "bounded queue overload stays uncertain",
+    "light-load fixture timing samples"
+  ],
+  "elapsed_ms": 36224,
+  "light_load_roundtrip_ms": [
+    383.03480000000127,
+    315.877199999999,
+    349.59570000000167,
+    350.8606,
+    349.83410000000003,
+    333.2551999999996,
+    332.95330000000104,
+    333.2647999999972,
+    383.8790000000008,
+    400.54449999999633
+  ],
+  "notes": "Wall time includes Playwright polling, Python process startup and native framing; simulated model only."
+}

@@ -1,0 +1,41 @@
+code: PR
+name: Protocoles & Programmation Réseau
+teacher: P-F. Bonnefoi
+color: "#2563eb"
+order: 5
+description: Couches et encapsulation, adressage MAC/IP, ARP et routage, lecture de trames octet par octet, fragmentation IP, TCP en détail, Python (octets, struct, expressions régulières) et programmation socket, protocoles applicatifs.
+exam: "1h30, documents autorisés. Annale de décembre 2022 : analyse de deux trames hexadécimales (7 pts), programme Python de relais TCP à corriger (3 pts), tables de routage avec répartition de charge (7 pts), fragmentation d’un datagramme UDP (3 pts)."
+chapters:
+  - id: couches
+    title: Couches, protocoles et transport
+    summary: Notion de protocole, modèles OSI et TCP/IP, encapsulation, champs de démultiplexage, ports et TSAP, TCP contre UDP.
+  - id: adressage
+    title: Adresses MAC et IP
+    summary: Adresse MAC et OUI, broadcast et multicast, adresse IPv4, CIDR, adresses spéciales, retrouver un préfixe à partir de deux machines.
+  - id: routage
+    title: ARP, routage et configuration
+    summary: Routage direct et indirect, ARP et ses attaques, tables de routage et plus long préfixe, DNS, DHCP.
+  - id: trames
+    title: Lire une trame octet par octet
+    summary: En-têtes Ethernet, IPv4, TCP, UDP, ICMP et DNS, drapeaux, TTL, somme de contrôle et méthode d’analyse d’un dump.
+  - id: fragmentation
+    title: La fragmentation IP
+    summary: MTU, règles de fragmentation, calcul des fragments et des offsets, Path MTU Discovery, attaques par fragments.
+  - id: tcp
+    title: TCP en détail
+    summary: Poignée de main, fermeture et états, RST, acquittements, fenêtre glissante, options, Nagle, métriques de performance.
+  - id: sockets
+    title: Programmation socket
+    summary: Clients et serveurs TCP et UDP, lecture par ligne, fork, select, threads et sémaphores, erreurs classiques.
+  - id: applicatifs
+    title: HTTP, SMTP et outils d’audit
+    summary: Protocole HTTP (requêtes, réponses, cookies, versions), SMTP et POP, banner grabbing, outils de capture et de scan.
+  - id: annale
+    title: Annale décembre 2022 commentée
+    summary: Analyse des deux trames, correction du relais TCP, tables de routage avec répartition de charge et fragmentation.
+  - id: td2
+    title: TD 2 — Audit réseau par analyse de trames
+    summary: Réponse ARP et préfixe maximal, SYN vers un serveur web venu d’un routeur, requête DNS avec option IP Router Alert, synthèse de l’audit (200.9.40.0/21), deux fragments de 8 octets et attaque par petits fragments (RFC 1858).
+  - id: td3
+    title: TD 3 — Fragmentation et temps réel
+    summary: Lettre de 8 ko à travers trois liens de MTU différentes (datagrammes émis, fragments reçus, en-têtes, perte d’un fragment et retransmission TCP), lecture différée d’un flux VoIP (RTP, gigue, paquets ignorés).

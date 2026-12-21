@@ -1,0 +1,54 @@
+# Exercice 4 - le langage de requete GraphQL
+# Dans GraphQL UI, les variables se mettent dans l'onglet "Variables" en bas.
+
+# --- 1. Requete parametree -------------------------------------------
+# Variables : { "langue": "en-US", "region": "US" }
+query Affiche($langue: String, $region: String) {
+  nowPlaying(language: $langue, region: $region, first: 5) {
+    title
+    releaseDate
+  }
+}
+
+# --- 2. Deux films en une requete, avec des ALIAS ---------------------
+query DeuxFilms {
+  matrix: film(id: "603") { id title releaseDate rating }
+  inception: film(id: "27205") { id title releaseDate rating }
+}
+
+# --- 3. La meme chose avec un FRAGMENT -------------------------------
+fragment InfosFilm on Film {
+  id
+  title
+  releaseDate
+  rating
+}
+
+query DeuxFilmsAvecFragment {
+  matrix: film(id: "603") { ...InfosFilm }
+  inception: film(id: "27205") { ...InfosFilm }
+}
+
+# --- 4. Introspection : les champs du type Film ----------------------
+query ChampsDeFilm {
+  __type(name: "Film") {
+    fields { name }
+  }
+}
+
+# --- 5. Directive @include -------------------------------------------
+# Variables : { "avecSynopsis": true }   puis   { "avecSynopsis": false }
+query AvecOuSansSynopsis($avecSynopsis: Boolean!) {
+  matrix: film(id: "603") {
+    ...InfosFilm
+    overview @include(if: $avecSynopsis)
+  }
+}
+
+# --- 6. Un champ qui n'existe pas -> erreur de validation ------------
+query ChampInexistant {
+  film(id: "603") {
+    title
+    budget
+  }
+}

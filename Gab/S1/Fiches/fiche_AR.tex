@@ -1,0 +1,735 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{↑}{\ensuremath{\uparrow}}
+\newunicodechar{↓}{\ensuremath{\downarrow}}
+\newunicodechar{—}{---}
+\newunicodechar{–}{--}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{…}{\ldots{}}
+\usepackage[french]{babel}
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+\definecolor{primary}{RGB}{22,160,133}
+\definecolor{secondary}{RGB}{39,174,96}
+\definecolor{accent}{RGB}{231,76,60}
+\definecolor{warning}{RGB}{230,126,34}
+\definecolor{blue}{RGB}{41,128,185}
+\definecolor{dark}{RGB}{44,62,80}
+\definecolor{codebg}{RGB}{245,246,250}
+
+\newcommand{\sectionfmt}[1]{\colorbox{primary}{\parbox{\dimexpr\linewidth-2\fboxsep}{\strut\enspace#1\strut}}}
+\titleformat{\section}{\large\bfseries\color{white}}{}{0em}{\sectionfmt}
+\titleformat{\subsection}{\normalsize\bfseries\color{primary}}{}{0em}{$\triangleright$~}
+\titleformat{\subsubsection}{\small\bfseries\color{dark}}{}{0em}{\underline}
+\titlespacing{\section}{0pt}{10pt}{4pt}
+\titlespacing{\subsection}{0pt}{6pt}{2pt}
+\titlespacing{\subsubsection}{0pt}{4pt}{2pt}
+
+\tcbset{base/.style={breakable,enhanced,fonttitle=\bfseries\small,left=5pt,right=5pt,top=4pt,bottom=4pt,boxrule=1pt,arc=4pt}}
+\newtcolorbox{importantbox}[1][]{base,colback=accent!8,colframe=accent,title=#1}
+\newtcolorbox{tipbox}[1][]{base,colback=secondary!8,colframe=secondary,title=#1}
+\newtcolorbox{formulabox}[1][]{base,colback=primary!8,colframe=primary,title=#1}
+\newtcolorbox{mnemobox}[1][]{base,colback=warning!12,colframe=warning,title=#1}
+\newtcolorbox{defbox}[1][]{base,colback=blue!8,colframe=blue,title=#1}
+
+\lstdefinestyle{bashstyle}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{dark},
+  keywordstyle=\color{primary}\bfseries,
+  commentstyle=\color{secondary}\itshape,
+  stringstyle=\color{accent},
+  breaklines=true, frame=single, framesep=3pt,
+  rulecolor=\color{primary!40},
+  xleftmargin=8pt, xrightmargin=8pt,
+  aboveskip=4pt, belowskip=4pt,
+  showstringspaces=false, language=bash,
+  numbers=left, numberstyle=\tiny\color{dark!50}, numbersep=5pt
+}
+\lstset{style=bashstyle}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.3}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{primary}\textbf{Administration Réseau --- Master 1}}
+\fancyhead[R]{\small\color{dark}Université de Limoges --- P-F. Bonnefoi}
+\fancyfoot[C]{\small\color{dark}\thepage}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height\headrulewidth\hfill}}
+
+\setlist{itemsep=2pt, topsep=3pt, parsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\columnsep}{12pt}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries\color{primary} Administration Réseau}\\[5pt]
+{\large\color{dark} Fiche de Révision Complète --- Master 1 S1}\\[3pt]
+{\normalsize\color{dark!70} Annale analysée : \textbf{Janvier 2022} --- iptables présent dans \textbf{chaque} exercice}\\[8pt]
+\color{primary}\rule{\linewidth}{2.5pt}
+\end{center}
+
+\begin{importantbox}[Répartition de l'annale (20 pts)]
+\begin{tabular}{C{1cm}C{2cm}L{12cm}}
+Ex.1 & 5 pts & Firewall iptables + serveur Python UDP → configuration dynamique DNAT (Destination NAT)/HTTPS \\
+Ex.2 & 3 pts & Équilibrage de charge : découpage CIDR (Classless Inter-Domain Routing) + DNAT par groupe d'adresses sources \\
+Ex.3 & 4 pts & Routage asymétrique + firewall : tables de routage + SNAT (Source NAT) \\
+Ex.4 & 8 pts & Politique de sécurité complète : routage + iptables complet + QoS (Quality of Service)/tc/HTB \\
+\end{tabular}
+\end{importantbox}
+
+\begin{defbox}[Glossaire des abréviations utilisées dans ce cours]
+\begin{multicols}{2}
+\begin{itemize}
+  \item \textbf{IP} : Internet Protocol. Protocole de la couche réseau gérant l'adressage et l'acheminement des paquets.
+  \item \textbf{TCP} : Transmission Control Protocol. Protocole de transport orienté connexion et fiable.
+  \item \textbf{UDP} : User Datagram Protocol. Protocole de transport sans connexion et sans garantie de livraison.
+  \item \textbf{MAC} : Media Access Control. Adresse physique unique gravée dans chaque carte réseau (6 octets).
+  \item \textbf{LAN} : Local Area Network (réseau local). Réseau à l'échelle d'un bâtiment.
+  \item \textbf{WAN} : Wide Area Network (réseau étendu). Réseau à grande échelle (ex : Internet).
+  \item \textbf{VLAN} : Virtual LAN (réseau local virtuel). Segmentation logique d'un switch physique.
+  \item \textbf{CIDR} : Classless Inter-Domain Routing (routage sans classes). Notation des masques avec un préfixe (/24, /26...).
+  \item \textbf{VLSM} : Variable Length Subnet Masks (masques de sous-réseau de longueur variable). Découpage d'un réseau en sous-réseaux de tailles différentes.
+  \item \textbf{NAT} : Network Address Translation (traduction d'adresses réseau). Mécanisme modifiant les adresses IP dans les paquets.
+  \item \textbf{DNAT} : Destination NAT. Modification de l'adresse IP de destination (en PREROUTING).
+  \item \textbf{SNAT} : Source NAT. Modification de l'adresse IP source (en POSTROUTING).
+  \item \textbf{MASQUERADE} : Cas particulier de SNAT dynamique utilisant l'IP courante de l'interface de sortie.
+  \item \textbf{STP} : Spanning Tree Protocol (protocole d'arbre couvrant). Évite les boucles dans les réseaux commutés.
+  \item \textbf{RSTP} : Rapid STP. Version rapide du STP (convergence en quelques secondes).
+  \item \textbf{MSTP} : Multiple STP. Gestion de plusieurs arbres couvrants pour différents VLAN.
+  \item \textbf{CSMA/CD} : Carrier Sense Multiple Access with Collision Detection (accès multiple avec détection de porteuse et de collision). Protocole d'accès au support Ethernet.
+  \item \textbf{QoS} : Quality of Service (qualité de service). Mécanismes garantissant un niveau de performance à certains flux.
+  \item \textbf{HTB} : Hierarchical Token Bucket (seau à jetons hiérarchique). Discipline de file d'attente pour la QoS.
+  \item \textbf{TBF} : Token Bucket Filter (filtre à seau à jetons). Discipline simple pour limiter un débit.
+  \item \textbf{SFQ} : Stochastic Fairness Queuing (équité stochastique). Discipline répartissant équitablement la bande passante.
+  \item \textbf{DiffServ} : Differentiated Services (services différenciés). Approche QoS basée sur le marquage des paquets.
+  \item \textbf{DSCP} : Differentiated Services Code Point. Champ de 6 bits dans l'en-tête IP indiquant la priorité.
+  \item \textbf{IntServ} : Integrated Services (services intégrés). Approche QoS par réservation de ressources.
+  \item \textbf{RSVP} : Resource Reservation Protocol (protocole de réservation de ressources réseau).
+  \item \textbf{ICMP} : Internet Control Message Protocol (protocole de messages de contrôle Internet). Protocole de diagnostic réseau.
+  \item \textbf{DNS} : Domain Name System (système de noms de domaine). Traduit les noms en adresses IP.
+  \item \textbf{SSH} : Secure Shell (shell sécurisé). Protocole de connexion à distance chiffrée (port 22).
+  \item \textbf{HTTP} : HyperText Transfer Protocol (port 80). Protocole du web.
+  \item \textbf{HTTPS} : HTTP Secure (port 443). Version chiffrée par TLS.
+  \item \textbf{SMTP} : Simple Mail Transfer Protocol (port 25). Protocole d'envoi de courriels.
+  \item \textbf{ISP/FAI} : Internet Service Provider / Fournisseur d'Accès Internet.
+  \item \textbf{FCS} : Frame Check Sequence. Séquence de contrôle d'erreur en fin de trame Ethernet.
+  \item \textbf{MitM} : Man-in-the-Middle (attaque de l'homme du milieu). L'attaquant s'intercale entre deux parties.
+\end{itemize}
+\end{multicols}
+\end{defbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Segmentation et Commutation}
+
+\subsection{Domaines de collision et de diffusion}
+
+\begin{defbox}[Définitions fondamentales]
+\textbf{Domaine de collision} : zone du réseau où deux émissions simultanées peuvent entrer en collision. Ce phénomène est géré par le protocole CSMA/CD (Carrier Sense Multiple Access with Collision Detection --- accès multiple avec écoute de porteuse et détection de collision) : chaque machine écoute le support avant d'émettre ; si deux machines émettent simultanément, leurs signaux se perturbent mutuellement et les deux doivent retransmettre.\\[4pt]
+\textbf{Domaine de diffusion (broadcast domain)} : zone maximale où une trame de diffusion (adresse MAC de destination FF:FF:FF:FF:FF:FF) est reçue et traitée par tous les hôtes. Les broadcasts servent notamment au protocole ARP (Address Resolution Protocol) et à DHCP (Dynamic Host Configuration Protocol).
+\end{defbox}
+
+\begin{tabular}{L{3.5cm}C{2.5cm}C{2.5cm}L{5cm}}
+\toprule
+\textbf{Équipement (couche OSI)} & \textbf{Domaines collision} & \textbf{Domaines diffusion} & \textbf{Comportement} \\
+\midrule
+\textbf{Hub/Répéteur} (couche 1) & 1 seul & 1 seul & Retransmet tous les bits sur tous les ports, sans aucune intelligence \\
+\textbf{Pont/Bridge} (couche 2) & 1 par port & 1 seul & Apprend les adresses MAC et filtre les trames \\
+\textbf{Switch} (couche 2) & 1 par port & 1 seul & Pont multiport : table MAC → port, commutation rapide \\
+\textbf{Routeur} (couche 3) & Séparé & Séparé & Retransmet des datagrammes IP entre réseaux différents \\
+\bottomrule
+\end{tabular}
+
+\begin{mnemobox}[Mnémo pour retenir]
+``Le switch \textbf{coupe les collisions} (chaque port est son propre domaine CSMA/CD) mais \textbf{réunit la diffusion} (un broadcast se propage à tous les ports).\\
+Le routeur \textbf{coupe les deux} : il n'accepte pas les broadcasts et sépare les domaines IP.''
+\end{mnemobox}
+
+\textbf{Store-and-forward vs cut-through :}
+\begin{itemize}
+  \item \textbf{Cut-through (transit direct)} : le hub retransmet les bits dès qu'ils arrivent, sans attendre la trame complète. Plus rapide mais propage les erreurs sans vérification.
+  \item \textbf{Store-and-forward (stocker puis retransmettre)} : le switch stocke toute la trame en mémoire tampon, vérifie le FCS (Frame Check Sequence --- séquence de contrôle d'erreur à la fin de chaque trame Ethernet, calculée sur l'ensemble de la trame pour détecter les corruptions), puis retransmet. Plus fiable.
+\end{itemize}
+
+\subsection{VLANs (Virtual Local Area Networks) --- Segmenter logiquement un switch}
+
+\begin{defbox}[VLAN (Virtual Local Area Network --- réseau local virtuel)]
+Un VLAN crée plusieurs domaines de diffusion \textit{logiques} sur un même switch physique, sans matériel supplémentaire. Deux hôtes sur des VLAN différents ne peuvent pas communiquer directement : il faut obligatoirement un routeur (ou une interface ``routeur sur un bâton'' --- \textit{router-on-a-stick}) pour passer d'un VLAN à l'autre. Avantages : meilleure sécurité, réduction du trafic broadcast, isolation des services.
+\end{defbox}
+
+\textbf{Étiquetage 802.1Q} : la norme IEEE 802.1Q définit un mécanisme d'étiquetage qui élargit la trame Ethernet de 4 octets insérés après l'adresse MAC source :
+\begin{itemize}
+  \item \textbf{TPID} (2 octets) = \texttt{0x8100} : Tag Protocol Identifier, identifie une trame 802.1Q
+  \item \textbf{PCP} (3 bits) : Priority Code Point, priorité de 0 à 7 pour la QoS (Quality of Service)
+  \item \textbf{CFI} (1 bit) : Canonical Format Indicator, toujours 0 pour Ethernet
+  \item \textbf{VID} (12 bits) : VLAN Identifier, identifiant du VLAN (0 à 4095 ; 1 = VLAN natif par défaut)
+\end{itemize}
+
+\textbf{Trunk} : lien réseau transportant simultanément plusieurs VLAN étiquetés, typiquement entre deux switches ou entre un switch et un routeur.
+
+\begin{lstlisting}
+# Créer une interface VLAN 200 sur l'interface physique eth0 (Linux)
+ip link add link eth0 name vlan200 type vlan id 200
+ip link set dev vlan200 up
+ip address add dev vlan200 10.1.1.1/24
+\end{lstlisting}
+
+\textbf{STP (Spanning Tree Protocol --- protocole d'arbre couvrant)} : protocole de couche 2 qui élimine les boucles dans les réseaux comportant des liens redondants entre switches. Sans STP, une trame broadcast circulerait indéfiniment en boucle, saturant complètement le réseau. STP désactive dynamiquement les ports redondants et les réactive en cas de panne du lien principal. Convergence lente (30 à 50 secondes). Variantes : RSTP (Rapid Spanning Tree Protocol, converge en 1 à 2 secondes), MSTP (Multiple Spanning Tree Protocol, une instance par VLAN).
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Routage Linux}
+
+\subsection{Tables de routage et commandes}
+
+\begin{lstlisting}
+# Afficher la table de routage IP actuelle
+ip route show
+# Exemple de sortie :
+# 192.168.1.0/24 dev eth0 scope link        ← réseau directement connecté
+# 0.0.0.0/0 via 192.168.1.254 dev eth0      ← route par défaut (passerelle)
+
+# Ajouter des routes
+ip route add 10.0.0.0/24 via 192.168.1.254  # passer par un routeur (passerelle)
+ip route add 10.0.0.0/24 dev eth1            # réseau directement connecté sur eth1
+ip route add default via 192.168.0.254        # route par défaut pour tout le reste
+
+# Supprimer une route
+ip route del 10.0.0.0/24
+
+# Activer le forwarding (routage entre interfaces) --- OBLIGATOIRE sur un routeur Linux
+# Par défaut, Linux ne retransmet pas les paquets IP d'une interface à l'autre.
+# Ce paramètre active cette fonctionnalité au niveau du noyau.
+sysctl -w net.ipv4.conf.all.forwarding=1
+# Pour rendre permanent (survive au redémarrage), ajouter dans /etc/sysctl.conf :
+# net.ipv4.ip_forward = 1
+\end{lstlisting}
+
+\subsection{CIDR/VLSM --- Découpage en sous-réseaux}
+
+\begin{defbox}[CIDR et VLSM]
+\textbf{CIDR (Classless Inter-Domain Routing --- routage inter-domaines sans classes)} : système de notation utilisant un préfixe numérique après l'adresse (\texttt{/24}, \texttt{/26}...) pour indiquer combien de bits appartiennent à la partie réseau. Remplace l'ancien système de classes (A/B/C) rigides.\\[4pt]
+\textbf{VLSM (Variable Length Subnet Masks --- masques de sous-réseau de longueur variable)} : technique permettant de diviser un espace d'adressage en sous-réseaux de tailles différentes, en adaptant le masque à la taille réelle de chaque sous-réseau. Évite le gaspillage d'adresses IP.\\[4pt]
+Exemples : un /26 donne 64 adresses (62 utilisables), un /27 donne 32 adresses (30 utilisables).
+\end{defbox}
+
+\subsection{SNAT pour routage asymétrique (annale Ex.3)}
+
+\begin{defbox}[Problème du routage asymétrique]
+Topologie : ResA --- R1 --- ResB (lent) --- R2 --- Internet\\
+\hspace*{8em} └------- ResC (rapide) ------┘\\[4pt]
+R1 envoie le trafic de ResA vers Internet via ResB (seule route par défaut connue).\\
+R2 reçoit des paquets avec @IP source = ResA. Pour les réponses, R2 route vers ResA via ResB également.\\[4pt]
+\textbf{Objectif} : aller de ResA vers Internet par ResB, et faire revenir les réponses par ResC (plus rapide).
+\end{defbox}
+
+\textbf{Solution :} SNAT (Source NAT) sur R1. Quand un paquet de ResA sort par l'interface vers ResB, R1 remplace l'adresse IP source par sa propre adresse dans ResC (\texttt{172.16.0.254}).
+
+\begin{lstlisting}
+# Sur R1 : SNAT les paquets de ResA sortant vers ResB
+# SNAT = Source NAT = modifier l'adresse IP SOURCE du paquet
+# Se place en POSTROUTING (après la décision de routage, avant l'envoi)
+iptables -t nat -A POSTROUTING \
+  -s 164.81.10.0/24 -o eth2 \         # source = ResA, sortie par l'interface vers ResB
+  -j SNAT --to-source 172.16.0.254    # remplacer la source par l'IP de R1 dans ResC
+
+# Résultat :
+# R2 voit la source = 172.16.0.254 (appartenant à ResC)
+# → R2 route les réponses via ResC → routage asymétrique sans toucher la table de R2
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Firewall Netfilter / iptables}
+
+\subsection{Architecture de NetFilter}
+
+\begin{defbox}[Qu'est-ce que NetFilter et iptables ?]
+\textbf{NetFilter} est le sous-système de filtrage de paquets intégré dans le noyau Linux. Il définit 5 points d'accrochage (hooks) dans le chemin des paquets IP où des règles de traitement peuvent être appliquées.\\[4pt]
+\textbf{iptables} est l'outil en espace utilisateur (la commande) qui permet d'administrer les règles NetFilter : ajouter, supprimer, lister les règles dans les différentes tables et chaînes.
+\end{defbox}
+
+\begin{formulabox}[Chemin complet d'un paquet dans NetFilter]
+\textbf{Paquet entrant destiné à être retransmis (FORWARD) :}\\
+Réseau $\rightarrow$ \textbf{PREROUTING} (nat: DNAT ici) $\rightarrow$ [Décision de routage] $\rightarrow$ \textbf{FORWARD} (filter) $\rightarrow$ \textbf{POSTROUTING} (nat: SNAT ici) $\rightarrow$ Réseau\\[6pt]
+\textbf{Paquet entrant destiné au routeur lui-même :}\\
+Réseau $\rightarrow$ \textbf{PREROUTING} $\rightarrow$ [Décision de routage] $\rightarrow$ \textbf{INPUT} (filter) $\rightarrow$ Processus local\\[6pt]
+\textbf{Paquet émis par le routeur :}\\
+Processus local $\rightarrow$ \textbf{OUTPUT} (nat, filter) $\rightarrow$ \textbf{POSTROUTING} (nat: SNAT) $\rightarrow$ Réseau
+\end{formulabox}
+
+\begin{importantbox}[Règle absolue : PREROUTING est évalué AVANT la décision de routage]
+Le DNAT (Destination NAT --- modification de l'adresse IP de destination) se fait dans la chaîne PREROUTING, \textbf{avant} que le noyau décide où envoyer le paquet. Le noyau route donc le paquet vers la \textbf{nouvelle} adresse IP de destination (après DNAT).\\[4pt]
+Conséquence directe : dans la chaîne FORWARD, il faut filtrer sur la \textbf{nouvelle} IP de destination (celle après le DNAT), et non sur l'adresse originale. Erreur classique à l'examen.
+\end{importantbox}
+
+\subsection{Les tables et leurs chaînes}
+
+\begin{tabular}{L{2.5cm}L{5cm}L{6.5cm}}
+\toprule
+\textbf{Table} & \textbf{Chaînes disponibles} & \textbf{Usage} \\
+\midrule
+\textbf{filter} (défaut) & INPUT, FORWARD, OUTPUT & Filtrage des paquets : ACCEPT (laisser passer), DROP (bloquer silencieusement), REJECT (rejeter avec message d'erreur) \\
+\textbf{nat} & PREROUTING, POSTROUTING, OUTPUT & NAT (Network Address Translation) : modification des adresses et ports (DNAT, SNAT, MASQUERADE) \\
+\textbf{mangle} & Toutes les 5 chaînes & Modification de champs du paquet : TTL (Time To Live), MARK (marquage pour la QoS), TOS (Type of Service) \\
+\textbf{raw} & PREROUTING, OUTPUT & Contournement du suivi de connexion conntrack (NOTRACK) \\
+\bottomrule
+\end{tabular}
+
+\subsection{Syntaxe iptables --- Référence complète}
+
+\begin{lstlisting}
+# Syntaxe générale :
+iptables [-t TABLE] -A|-I [N]|-D|-R CHAINE [CRITERES] -j CIBLE
+
+# Options de gestion des règles :
+# -A = Append : ajouter la règle à la FIN de la chaîne
+# -I [N] = Insert : insérer la règle en POSITION N (1 = début de liste par défaut)
+# -D = Delete : supprimer une règle spécifique
+# -L = List : afficher toutes les règles d'une chaîne
+# -F = Flush : vider toutes les règles d'une chaîne
+# -P = Policy : définir la politique par défaut (ACCEPT ou DROP)
+
+# CRITERES DE CORRESPONDANCE (ce qui est inspecté dans le paquet) :
+-i eth0            # interface d'ENTRÉE du paquet (ex: -i eth0 = "entrant par eth0")
+-o eth1            # interface de SORTIE du paquet (ex: -o eth1 = "sortant par eth1")
+-p tcp             # protocole : tcp (TCP), udp (UDP), icmp (ICMP), all (tous)
+-s 10.0.0.0/24     # adresse IP SOURCE du paquet (avec masque CIDR possible)
+-d 192.168.1.1     # adresse IP DESTINATION du paquet
+--dport 443        # port de destination (numéro ou nom de service)
+--sport 1024:65535 # plage de ports source
+
+# Module de suivi d'état (pare-feu stateful --- qui suit l'état des connexions) :
+# Ce module permet de distinguer un nouveau flux d'une connexion déjà autorisée.
+-m state --state NEW          # PREMIER paquet d'un nouveau flux (connexion initiée)
+-m state --state ESTABLISHED  # paquet appartenant à une connexion déjà établie
+-m state --state RELATED      # connexion associée (ex: données FTP, erreur ICMP)
+
+# CIBLES (que faire quand un paquet correspond) :
+-j ACCEPT                              # laisser passer le paquet
+-j DROP                                # jeter silencieusement (le client attend un timeout)
+-j REJECT --reject-with icmp-port-unreachable  # jeter en renvoyant un message ICMP
+-j DNAT --to-destination IP:PORT       # changer l'adresse/port de destination (nat, PREROUTING)
+-j SNAT --to-source IP                 # changer l'adresse source (nat, POSTROUTING)
+-j MASQUERADE                          # SNAT dynamique : utilise l'IP courante de l'interface de sortie
+-j MARK --set-mark VALEUR              # marquer le paquet (mangle) pour la QoS ou le routage
+-j LOG --log-prefix "FIREWALL: " --log-level 4  # journaliser dans le noyau (dmesg)
+\end{lstlisting}
+
+\subsection{Initialisation correcte d'un firewall}
+
+\begin{lstlisting}
+#!/bin/bash
+# Script de mise en place complète d'un firewall Linux avec iptables.
+# Doit être exécuté avec les droits root (sudo).
+
+# Étape 1 : Vider toutes les règles existantes (partir d'un état propre)
+iptables -F             # vide la table filter (INPUT, FORWARD, OUTPUT)
+iptables -t nat -F      # vide la table nat
+iptables -t mangle -F   # vide la table mangle
+iptables -X             # supprime les chaînes personnalisées (non standard)
+
+# Étape 2 : Définir les politiques par défaut
+# (action appliquée si aucune règle ne correspond au paquet)
+iptables -P INPUT   DROP   # par défaut : bloquer tout ce qui entre pour le routeur
+iptables -P FORWARD DROP   # par défaut : bloquer tout ce qui traverse
+iptables -P OUTPUT  ACCEPT # par défaut : le routeur peut envoyer librement
+
+# Étape 3 : Règles socles TOUJOURS présentes (à placer EN PREMIER)
+
+# Permettre la communication interne au routeur (loopback = interface "lo")
+# Sans cette règle, les services locaux (DNS local, NTP...) ne fonctionneraient pas.
+iptables -A INPUT -i lo -j ACCEPT
+
+# Permettre les RÉPONSES aux connexions initiées depuis le réseau interne.
+# Sans ces règles, le routeur bloquerait les paquets de retour des sites web visités.
+iptables -A INPUT   -m state --state ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# Étape 4 : Ajouter les règles spécifiques au besoin...
+\end{lstlisting}
+
+\begin{importantbox}[Règle d'or sur l'ordre d'évaluation]
+iptables évalue les règles \textbf{dans l'ordre de la liste} et s'arrête à la \textbf{première correspondance}.\\
+\begin{itemize}
+  \item Mettre les règles ACCEPT spécifiques \textbf{avant} les règles DROP générales
+  \item Mettre la règle \texttt{ESTABLISHED,RELATED} \textbf{avant} tout DROP
+  \item Utiliser \texttt{-I FORWARD 1} pour insérer en \textbf{tête de liste} (position 1) une règle ACCEPT, avant les DROP déjà présents
+\end{itemize}
+\end{importantbox}
+
+\subsection{Cas types de l'examen}
+
+\subsubsection{DNAT --- Rediriger du trafic entrant vers un serveur interne}
+
+\textbf{Objectif (annale Ex.1) :} quand un client externe se connecte en HTTPS (port 443) sur l'IP publique du routeur, le routeur doit rediriger la connexion vers le serveur interne d'IP \texttt{164.81.2.34}. Le client externe ne voit jamais l'adresse IP privée du serveur interne.
+
+\begin{lstlisting}
+# Étape 1 : Changer l'adresse de destination AVANT la décision de routage (PREROUTING)
+# C'est le DNAT (Destination NAT) : le routeur modifie l'IP destination du paquet.
+iptables -t nat -A PREROUTING \
+  -i eth0 -p tcp \
+  -s 10.0.0.25 \                    # optionnel : limiter à un client source précis
+  --dport 443 \                     # port HTTPS
+  -j DNAT --to-destination 164.81.2.34:443  # nouvelle IP:port de destination
+
+# Étape 2 : Autoriser ce trafic redirigé à traverser le routeur (FORWARD)
+# IMPORTANT : utiliser la NOUVELLE destination (164.81.2.34) car PREROUTING
+# a déjà été évalué et a modifié l'adresse de destination AVANT FORWARD.
+iptables -I FORWARD 1 \             # insérer en TÊTE de liste (avant les DROP)
+  -i eth0 -o eth1 -p tcp \
+  -s 10.0.0.25 \
+  -d 164.81.2.34 --dport 443 \     # nouvelle destination après DNAT
+  -j ACCEPT
+
+# Étape 3 : La règle ESTABLISHED,RELATED gère automatiquement le trafic de retour
+\end{lstlisting}
+
+\subsubsection{MASQUERADE --- NAT sortant pour l'accès Internet}
+
+\begin{lstlisting}
+# Le réseau interne (LAN) 172.16.0.0/24 utilise des adresses IP privées.
+# Ces adresses privées ne sont PAS routables sur Internet (WAN).
+# MASQUERADE = cas particulier de SNAT dynamique : remplace automatiquement
+# l'IP source privée par l'IP publique courante de l'interface de sortie.
+# À utiliser quand l'IP publique est dynamique (attribuée par le FAI/ISP).
+iptables -t nat -A POSTROUTING \
+  -s 172.16.0.0/24 \               # réseau source = LAN interne
+  -o eth1 \                        # sortie par l'interface vers Internet
+  -j MASQUERADE
+
+# Différence entre MASQUERADE et SNAT --to-source :
+# SNAT --to-source 1.2.3.4 : utilise une IP fixe explicite (IP statique)
+# MASQUERADE : utilise automatiquement l'IP courante de l'interface de sortie (IP dynamique)
+\end{lstlisting}
+
+\subsubsection{Politique de sécurité complète (annale Ex.4)}
+
+\textbf{Réseau :} ResA = 172.16.0.0/24 (interne, eth0), ResB = 193.50.185.0/24 (Internet, eth1).
+\textbf{Règles :} i) SSH (Secure Shell, connexion à distance sécurisée, port 22) uniquement depuis ResA ; ii) HTTP/HTTPS/SMTP vers Internet ; iii) DNS (Domain Name System, résolution de noms, port 53) redirigé vers 1.1.1.1 ; iv) tout le reste bloqué.
+
+\begin{lstlisting}
+# [Init] Voir section précédente (vider les règles, politiques DROP par défaut,
+# règles ESTABLISHED,RELATED, loopback)
+
+# [I] SSH vers le routeur seulement depuis le réseau interne ResA
+iptables -A INPUT \
+  -i eth0 -p tcp -s 172.16.0.0/24 \
+  --dport 22 -m state --state NEW \
+  -j ACCEPT
+
+# [III] Rediriger TOUT le DNS (UDP et TCP port 53) vers le résolveur 1.1.1.1
+# PREROUTING est évalué AVANT FORWARD → les paquets DNS sont interceptés ici.
+# DNS utilise principalement UDP (requêtes courtes) mais aussi TCP (réponses longues).
+iptables -t nat -A PREROUTING \
+  -i eth0 -p udp --dport 53 \
+  -j DNAT --to-destination 1.1.1.1:53
+iptables -t nat -A PREROUTING \
+  -i eth0 -p tcp --dport 53 \
+  -j DNAT --to-destination 1.1.1.1:53
+
+# Autoriser le DNS redirigé (destination = 1.1.1.1 après DNAT) à traverser
+iptables -A FORWARD -i eth0 -o eth1 -p udp \
+  -d 1.1.1.1 --dport 53 -m state --state NEW -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -p tcp \
+  -d 1.1.1.1 --dport 53 -m state --state NEW -j ACCEPT
+
+# [II] HTTP (HyperText Transfer Protocol, port 80), HTTPS (port 443), SMTP (port 25)
+iptables -A FORWARD -i eth0 -o eth1 -p tcp \
+  --dport 80  -m state --state NEW -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -p tcp \
+  --dport 443 -m state --state NEW -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -p tcp \
+  --dport 25  -m state --state NEW -j ACCEPT
+
+# NAT sortant (MASQUERADE) pour que les adresses privées de ResA puissent naviguer
+iptables -t nat -A POSTROUTING \
+  -s 172.16.0.0/24 -o eth1 \
+  -j MASQUERADE
+\end{lstlisting}
+
+\subsubsection{Équilibrage de charge statique (annale Ex.2)}
+
+\textbf{Principe :} distribuer différents groupes de clients vers des serveurs différents selon leur adresse IP source. Le découpage utilise CIDR/VLSM avec des préfixes /26.
+
+\begin{lstlisting}
+# Réseau 193.50.185.0/24 découpé en 4 groupes /26 (CIDR)
+# /26 = masque 255.255.255.192 = 64 adresses par groupe (62 utilisables)
+# Sous-réseaux : .0/26 (.0 à .63), .64/26 (.64 à .127), .128/26, .192/26
+
+# Groupe 1 (adresses .0 à .63) → serveur 132.67.89.119
+iptables -t nat -A PREROUTING -i eth0 -p tcp \
+  -s 193.50.185.0/26 -d 132.67.89.118 --dport 80 \
+  -j DNAT --to-destination 132.67.89.119:80
+
+# Groupe 2 (adresses .64 à .127) → serveur 132.67.89.120
+iptables -t nat -A PREROUTING -i eth0 -p tcp \
+  -s 193.50.185.64/26 -d 132.67.89.118 --dport 80 \
+  -j DNAT --to-destination 132.67.89.120:80
+
+# Groupes 3 et 4 : même modèle avec .128/26 et .192/26
+
+# Autoriser tout ce trafic HTTP à traverser le routeur
+iptables -A FORWARD -i eth0 -o eth1 -p tcp \
+  -s 193.50.185.0/24 --dport 80 -j ACCEPT
+\end{lstlisting}
+
+\begin{importantbox}[Récapitulatif des 6 pièges critiques iptables]
+\begin{enumerate}
+  \item \textbf{Ordre des règles} : ESTABLISHED,RELATED AVANT les DROP ; ACCEPT spécifiques AVANT DROP généraux
+  \item \textbf{PREROUTING avant FORWARD} : après un DNAT (en PREROUTING), la règle FORWARD doit utiliser la \textbf{nouvelle adresse IP de destination}
+  \item \textbf{DNAT} (Destination NAT) modifie la destination → se place en PREROUTING
+  \item \textbf{SNAT} (Source NAT) modifie la source → se place en POSTROUTING
+  \item \textbf{MASQUERADE} = SNAT dynamique (pour IP attribuée par le FAI)
+  \item \textbf{tc s'applique en egress} (sortie) : configurer le shaping sur l'interface de \textbf{sortie}
+\end{enumerate}
+\end{importantbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Programme Python UDP → iptables (annale Ex.1)}
+
+\textbf{Scénario :} une machine M envoie par UDP (User Datagram Protocol --- protocole de transport sans connexion, sans garantie de livraison) l'adresse IP du serveur voulu au routeur R (port 6677). R extrait l'adresse IP de M depuis le TSAP (Transport Service Access Point --- couple adresse IP + port identifiant un processus réseau) source, puis configure iptables dynamiquement.
+
+\lstset{language=Python}
+\begin{lstlisting}
+#!/usr/bin/python3
+import socket
+import os
+
+PORT_ECOUTE = 6677
+BUFSIZE     = 1024
+
+# SOCK_DGRAM = socket UDP (sans connexion, sans listen() ni accept()
+# contrairement à TCP/SOCK_STREAM qui nécessite un établissement de connexion)
+sock = socket.socket(socket.AF_INET,   # AF_INET = IPv4 (Internet Protocol version 4)
+                     socket.SOCK_DGRAM) # SOCK_DGRAM = UDP
+# '' = écouter sur TOUTES les interfaces réseau disponibles
+sock.bind(('', PORT_ECOUTE))
+
+while True:
+    # recvfrom() retourne le tuple (données, (ip_source, port_source))
+    # L'adresse IP de M est dans le TUPLE (extraite de l'en-tête IP du datagramme reçu)
+    # et non dans le contenu des données.
+    data, tsap = sock.recvfrom(BUFSIZE)
+    ip_m       = tsap[0]               # adresse IP de la machine M (du tuple)
+    ip_serveur = data.decode().strip() # adresse IP du serveur (contenu du message UDP)
+
+    # Configurer DNAT : rediriger le trafic HTTPS (port 443) de M vers ip_serveur
+    cmd_dnat = (
+        f"iptables -t nat -A PREROUTING "
+        f"-i eth0 -p tcp -s {ip_m} --dport 443 "
+        f"-j DNAT --to-destination {ip_serveur}:443"
+    )
+    os.system(cmd_dnat)  # os.system() exécute une commande shell (nécessite les droits root)
+
+    # Autoriser ce flux à traverser le routeur
+    # -I FORWARD 1 = insérer en TÊTE de liste (avant les règles DROP existantes)
+    cmd_fwd = (
+        f"iptables -I FORWARD 1 "
+        f"-i eth0 -o eth1 -p tcp "
+        f"-s {ip_m} -d {ip_serveur} --dport 443 "
+        f"-j ACCEPT"
+    )
+    os.system(cmd_fwd)
+\end{lstlisting}
+\lstset{language=bash}
+
+\begin{tipbox}[Points clés à mémoriser]
+\begin{itemize}
+  \item \texttt{SOCK\_DGRAM} = socket UDP (pas de \texttt{listen()/accept()}, contrairement au TCP)
+  \item \texttt{sock.bind(('', PORT))} = écouter sur toutes les interfaces
+  \item \texttt{recvfrom()} retourne \texttt{(data, (ip, port))} : l'IP source est dans le \textbf{tuple}, pas dans le contenu
+  \item \texttt{os.system()} exécute une commande shell → nécessite les droits \textbf{root}
+  \item \texttt{-I FORWARD 1} = insérer en \textbf{position 1} (tête), avant les DROP existants
+\end{itemize}
+\end{tipbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{QoS (Quality of Service) : Traffic Shaping avec tc/HTB}
+
+\subsection{Pourquoi la QoS ?}
+
+\textbf{QoS (Quality of Service --- qualité de service)} désigne les mécanismes permettant de garantir un niveau de performance (bande passante minimale, délai maximal) à certains types de flux réseau, même en cas de saturation du lien.
+
+TCP (Transmission Control Protocol) est \textbf{élastique} : il ralentit automatiquement en cas de congestion. Les flux temps-réel (voix IP, vidéo) utilisent UDP et sont \textbf{inélastiques} : ils ne peuvent pas attendre.
+
+\textbf{Deux approches principales :}
+\begin{itemize}
+  \item \textbf{IntServ (Integrated Services --- services intégrés)} : réservation explicite de ressources par flux avec le protocole RSVP (Resource Reservation Protocol --- protocole de réservation de ressources réseau). Chaque flux réserve sa bande passante à chaque routeur du chemin. Ne passe pas à l'échelle sur Internet.
+  \item \textbf{DiffServ (Differentiated Services --- services différenciés)} : classification du trafic en classes avec marquage DSCP (Differentiated Services Code Point --- champ de 6 bits dans l'en-tête IP indiquant la priorité). C'est l'approche dominante aujourd'hui.
+\end{itemize}
+
+\subsection{HTB (Hierarchical Token Bucket) --- Seau à jetons hiérarchique}
+
+\begin{defbox}[Principe de HTB]
+HTB organise les flux réseau en une hiérarchie de classes, chacune avec un débit garanti (\texttt{rate}) et un débit maximal (\texttt{ceil}). L'analogie du ``seau à jetons'' (token bucket) : la bande passante est représentée par des jetons qui s'accumulent à un rythme fixe ; les paquets consomment des jetons pour être envoyés. Une classe peut ``emprunter'' des jetons de sa classe parente si cette dernière a des jetons disponibles.\\[4pt]
+Ne pas confondre avec :\\
+\textbf{TBF (Token Bucket Filter)} : discipline simple sans hiérarchie, pour limiter le débit d'une seule interface à une valeur fixe.\\
+\textbf{SFQ (Stochastic Fairness Queuing)} : discipline répartissant équitablement la bande passante entre les flux actifs de manière aléatoire.
+\end{defbox}
+
+\begin{mnemobox}[Analogie HTB avec un tuyau]
+Tuyau principal de 100 Mbit/s → deux sous-tuyaux :\\
+- Trafic général : 60 Mbit/s garantis, peut monter jusqu'à 100 Mbit/s si SMTP n'utilise pas sa part\\
+- SMTP : bloqué à 40 Mbit/s stricts (rate = ceil = 40 Mbit/s → pas d'emprunt)
+\end{mnemobox}
+
+\subsection{Les 4 étapes de configuration HTB (à connaître par cœur)}
+
+\textbf{Étape 1 --- Marquer les paquets (table mangle d'iptables)}
+
+La cible MARK de la table mangle appose une marque numérique \textit{en mémoire} sur le paquet (non visible dans l'en-tête IP, locale au noyau Linux).
+
+\begin{lstlisting}
+# Marquer les paquets SMTP (port TCP 25) sortant par eth1 avec la valeur 1
+iptables -t mangle -A FORWARD \
+  -o eth1 -p tcp --dport 25 \
+  -j MARK --set-mark 1
+\end{lstlisting}
+
+\textbf{Étape 2 --- Créer la discipline HTB racine}
+
+\begin{lstlisting}
+tc qdisc del dev eth1 root 2>/dev/null  # supprimer l'ancienne discipline si elle existe
+tc qdisc add dev eth1 root handle 1: htb default 10
+# handle 1: = identifiant de cette qdisc (format MAJEUR:)
+# default 10 = les paquets non classifiés → classe 1:10
+\end{lstlisting}
+
+\textbf{Étape 3 --- Créer les classes de débit}
+
+\begin{lstlisting}
+# Classe racine : plafond absolu de la liaison physique
+tc class add dev eth1 parent 1:  classid 1:1  htb rate 100mbit
+
+# Classe générale (trafic par défaut) : 60 Mbit/s garanti, 100 Mbit/s max
+# Peut emprunter les 40 Mbit/s de SMTP si SMTP n'émet pas
+tc class add dev eth1 parent 1:1 classid 1:10 htb rate 60mbit ceil 100mbit
+
+# Classe SMTP : strictement 40 Mbit/s (rate = ceil → ne peut pas emprunter)
+tc class add dev eth1 parent 1:1 classid 1:20 htb rate 40mbit ceil 40mbit
+\end{lstlisting}
+
+\textbf{Étape 4 --- Filtrer les paquets marqués vers leur classe}
+
+\begin{lstlisting}
+# Les paquets avec fwmark (firewall mark) = 1 → classe 1:20
+tc filter add dev eth1 parent 1: \
+  protocol ip prio 10 \
+  handle 1 fw flowid 1:20
+# handle 1 fw = matcher les paquets dont la marque iptables (fwmark) vaut 1
+# flowid 1:20 = envoyer vers la classe HTB 1:20
+\end{lstlisting}
+
+\begin{formulabox}[Architecture HTB résultante]
+\texttt{Interface eth1 (sortante vers Internet)}\\
+\texttt{\quad └─ qdisc HTB 1: (défaut → 1:10)}\\
+\texttt{\quad\quad\quad └─ classe 1:1 : 100 Mbit/s (plafond global)}\\
+\texttt{\quad\quad\quad\quad\quad ├─ classe 1:10 : 60 Mbit/s garanti, 100 max (général)}\\
+\texttt{\quad\quad\quad\quad\quad └─ classe 1:20 : 40 Mbit/s strict (SMTP, fwmark=1)}
+\end{formulabox}
+
+\begin{mnemobox}[Mnémo de la procédure en 4 étapes]
+``\textbf{M}angle MARK $\rightarrow$ \textbf{Q}disc HTB $\rightarrow$ \textbf{C}lass $\rightarrow$ \textbf{F}ilter fw''\\
+(Marquer, Queue, Classer, Filtrer)
+\end{mnemobox}
+
+\begin{tipbox}[tc = egress uniquement]
+\texttt{tc} (Traffic Control) contrôle uniquement le trafic \textbf{sortant} (egress) d'une interface. Toujours appliquer le shaping sur l'\textbf{interface de sortie} vers Internet. Dans l'annale, c'est \texttt{eth1}.
+\end{tipbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Protocoles Complémentaires}
+
+\subsection{ICMP (Internet Control Message Protocol)}
+
+ICMP (Internet Control Message Protocol --- protocole de messages de contrôle Internet) est le protocole de diagnostic et de maintenance de IP (Internet Protocol). Il permet de signaler des erreurs et d'échanger des informations sur l'état du réseau. ICMP est encapsulé directement dans IP et n'utilise pas de numéros de port.
+
+\begin{tabular}{C{1.5cm}L{4cm}L{8cm}}
+\toprule
+\textbf{Type} & \textbf{Nom} & \textbf{Description} \\
+\midrule
+0 & Echo Reply & Réponse à un ping (confirme que l'hôte est joignable) \\
+3 & Destination Unreachable & Hôte/réseau/port inaccessible \\
+5 & Redirect & Signaler une meilleure route à un hôte \\
+8 & Echo Request & Envoi d'un ping (demande de réponse) \\
+11 & Time Exceeded & TTL (Time To Live) arrivé à 0, utilisé par traceroute \\
+\bottomrule
+\end{tabular}
+
+\textbf{Attaques exploitant ICMP :}
+\begin{itemize}
+  \item \textbf{ICMP Sweep} : scanner une plage d'IP avec des pings pour détecter les hôtes actifs
+  \item \textbf{Traceroute} : découvrir les routeurs intermédiaires en envoyant des paquets avec TTL croissant (chaque routeur renvoie un ICMP Time Exceeded quand TTL = 0)
+  \item \textbf{Smurf Attack} : envoyer un Echo Request en broadcast avec l'IP de la victime comme source → amplification DDoS (Distributed Denial of Service --- déni de service distribué)
+  \item \textbf{ICMP Redirect} : attaque MitM (Man-in-the-Middle --- l'attaquant s'intercale entre deux parties) en envoyant un faux message de redirection
+  \item \textbf{ICMP Tunneling} : encapsuler des données dans des paquets ICMP pour contourner un firewall
+\end{itemize}
+
+\subsection{DNS (Domain Name System) --- Types d'enregistrements}
+
+DNS (Domain Name System --- système de noms de domaine) traduit les noms symboliques (\texttt{www.unilim.fr}) en adresses IP. Il fonctionne sur le port 53, principalement en UDP pour les requêtes courtes et en TCP pour les réponses longues.
+
+\begin{tabular}{C{1.5cm}L{13cm}}
+\toprule
+\textbf{Type} & \textbf{Description} \\
+\midrule
+A & Nom de domaine → adresse IPv4 \\
+AAAA & Nom de domaine → adresse IPv6 \\
+PTR & Résolution inverse : adresse IP → nom (domaine spécial \texttt{in-addr.arpa}) \\
+CNAME & Alias canonique : redirige un nom vers un autre nom de domaine \\
+MX & Serveur de messagerie. Valeur numérique = priorité (plus basse = plus prioritaire) \\
+NS & Serveur de noms faisant autorité pour le domaine \\
+TXT & Texte libre : SPF (anti-spam), DKIM (signature de courriels), vérification de domaine \\
+\bottomrule
+\end{tabular}
+
+\subsection{Commandes de diagnostic réseau}
+
+\begin{lstlisting}
+# Interfaces et adresses IP
+ip link show                     # lister toutes les interfaces réseau
+ip addr show                     # afficher les adresses IP de chaque interface
+
+# Routage
+ip route show                    # afficher la table de routage IP
+
+# Diagnostic de connectivité
+ping -c 4 8.8.8.8               # tester la connectivité (4 paquets ICMP Echo Request)
+traceroute 8.8.8.8              # tracer le chemin (TTL croissants, ICMP Time Exceeded)
+tcpdump -i eth0 -n port 80      # capturer les paquets sur eth0 pour le port 80
+nmap -sV 192.168.1.0/24         # scanner les hôtes et services d'un réseau
+dig +short www.unilim.fr         # résolution DNS directe (nom → IP)
+dig +short -x 193.50.185.1      # résolution DNS inverse (IP → nom)
+ss -tlnp                         # lister les sockets TCP en écoute avec les processus
+
+# Diagnostic iptables
+iptables -L -v -n               # lister les règles avec compteurs de paquets/octets
+iptables -t nat -L -v -n        # lister les règles NAT
+iptables -Z                      # remettre les compteurs à zéro
+\end{lstlisting}
+
+\end{document}

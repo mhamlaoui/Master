@@ -1,0 +1,777 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{↑}{\ensuremath{\uparrow}}
+\newunicodechar{↓}{\ensuremath{\downarrow}}
+\newunicodechar{—}{---}
+\newunicodechar{–}{--}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{…}{\ldots{}}
+\usepackage[french]{babel}
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+\definecolor{primary}{RGB}{41,128,185}
+\definecolor{secondary}{RGB}{39,174,96}
+\definecolor{accent}{RGB}{231,76,60}
+\definecolor{warning}{RGB}{230,126,34}
+\definecolor{purple}{RGB}{142,68,173}
+\definecolor{dark}{RGB}{44,62,80}
+\definecolor{codebg}{RGB}{245,246,250}
+
+\newcommand{\sectionfmt}[1]{\colorbox{primary}{\parbox{\dimexpr\linewidth-2\fboxsep}{\strut\enspace#1\strut}}}
+\titleformat{\section}{\large\bfseries\color{white}}{}{0em}{\sectionfmt}
+\titleformat{\subsection}{\normalsize\bfseries\color{primary}}{}{0em}{$\triangleright$~}
+\titleformat{\subsubsection}{\small\bfseries\color{dark}}{}{0em}{\underline}
+\titlespacing{\section}{0pt}{10pt}{4pt}
+\titlespacing{\subsection}{0pt}{6pt}{2pt}
+\titlespacing{\subsubsection}{0pt}{4pt}{2pt}
+
+\tcbset{base/.style={breakable,enhanced,fonttitle=\bfseries\small,left=5pt,right=5pt,top=4pt,bottom=4pt,boxrule=1pt,arc=4pt}}
+\newtcolorbox{importantbox}[1][]{base,colback=accent!8,colframe=accent,title=#1}
+\newtcolorbox{tipbox}[1][]{base,colback=secondary!8,colframe=secondary,title=#1}
+\newtcolorbox{formulabox}[1][]{base,colback=primary!8,colframe=primary,title=#1}
+\newtcolorbox{mnemobox}[1][]{base,colback=warning!12,colframe=warning,title=#1}
+\newtcolorbox{defbox}[1][]{base,colback=purple!8,colframe=purple,title=#1}
+
+\lstdefinestyle{cstyle}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{dark},
+  keywordstyle=\color{primary}\bfseries,
+  commentstyle=\color{secondary}\itshape,
+  stringstyle=\color{accent},
+  breaklines=true, frame=single, framesep=3pt,
+  rulecolor=\color{primary!40},
+  xleftmargin=8pt, xrightmargin=8pt,
+  aboveskip=4pt, belowskip=4pt,
+  showstringspaces=false, language=C,
+  numbers=left, numberstyle=\tiny\color{dark!50}, numbersep=5pt
+}
+\lstset{style=cstyle}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.3}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{primary}\textbf{Parallélisme \& Applications --- Master 1}}
+\fancyhead[R]{\small\color{dark}Université de Limoges --- P-F. Bonnefoi}
+\fancyfoot[C]{\small\color{dark}\thepage}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height\headrulewidth\hfill}}
+
+\setlist{itemsep=2pt, topsep=3pt, parsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\columnsep}{12pt}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries\color{primary} Parallélisme \& Applications}\\[5pt]
+{\large\color{dark} Fiche de Révision Complète --- Master 1 S1}\\[3pt]
+{\normalsize\color{dark!70} Annale analysée : \textbf{Décembre 2024} $\cdot$ Documents autorisés $\cdot$ 1h30}\\[8pt]
+\color{primary}\rule{\linewidth}{2.5pt}
+\end{center}
+
+\begin{importantbox}[Répartition de l'annale]
+\begin{tabular}{C{1cm}C{1.5cm}L{12.5cm}}
+\textbf{Ex.} & \textbf{Points} & \textbf{Contenu} \\
+\midrule
+1 & 14 pts & Parallélisation OpenMP d'un algorithme (Dijkstra) : analyse du code, identification des variables privées/partagées, écriture de directives, tâches explicites, analyse du coût optimal \\
+2 & 6 pts & MPI sur topologie en anneau : calcul des voisins, Send/Recv, problème de deadlock, MPI\_Gather \\
+\end{tabular}
+\end{importantbox}
+
+\begin{defbox}[Glossaire des abréviations utilisées dans ce cours]
+\begin{multicols}{2}
+\begin{itemize}
+  \item \textbf{OpenMP} : Open Multi-Processing. Bibliothèque standard pour la programmation parallèle en mémoire partagée (C, C++, Fortran).
+  \item \textbf{MPI} : Message Passing Interface (Interface de Passage de Messages). Standard pour la programmation parallèle en mémoire distribuée.
+  \item \textbf{SMP} : Symmetric Multi-Processing (Multi-Traitement Symétrique). Architecture avec plusieurs processeurs partageant la même mémoire principale.
+  \item \textbf{SIMD} : Single Instruction Multiple Data (Une Instruction, Plusieurs Données). Une seule instruction du processeur traite plusieurs données simultanément.
+  \item \textbf{SSE} : Streaming SIMD Extensions. Jeu d'instructions SIMD d'Intel utilisant des registres 128 bits (4 flottants en parallèle).
+  \item \textbf{AVX} : Advanced Vector Extensions (Extensions Vectorielles Avancées). Registres 256 bits (8 flottants en parallèle).
+  \item \textbf{AVX-512} : Extension AVX avec registres 512 bits (16 flottants en parallèle).
+  \item \textbf{SPMD} : Single Program Multiple Data. Tous les processeurs exécutent le même programme mais sur des données différentes (modèle MPI typique).
+  \item \textbf{MPMD} : Multiple Program Multiple Data. Des programmes différents tournent sur des processeurs différents.
+  \item \textbf{FIFO} : First In First Out (Premier Entré, Premier Sorti). Politique de file d'attente.
+  \item \textbf{ISR} : Interrupt Service Routine (Routine de Service d'Interruption). Fonction exécutée automatiquement lors d'une interruption.
+  \item \textbf{TCB} : Task Control Block (Bloc de Contrôle de Tâche). Structure mémorisant l'état complet d'un thread.
+  \item \textbf{DSP} : Digital Signal Processor (Processeur de Signal Numérique). Processeur optimisé pour les calculs mathématiques intensifs (son, image).
+\end{itemize}
+\end{multicols}
+\end{defbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Pourquoi le Parallélisme ?}
+
+Le but est d'accélérer l'exécution d'un programme en le décomposant en sous-problèmes résolus \textbf{simultanément} sur plusieurs unités de calcul. Au lieu d'exécuter les instructions une par une sur un seul processeur, on les distribue sur plusieurs processeurs qui travaillent en même temps.
+
+\subsection{Les deux modèles de mémoire fondamentaux}
+
+Il existe deux grandes façons d'organiser la mémoire dans un système parallèle :
+
+\begin{tabular}{L{7.5cm}|L{7.5cm}}
+\textbf{Mémoire Partagée (modèle OpenMP)} & \textbf{Mémoire Distribuée (modèle MPI)} \\
+\hline
+Tous les processeurs accèdent à la \textbf{même} zone de mémoire physique. La communication entre processeurs se fait simplement en lisant et écrivant dans des variables communes. & Chaque processeur possède sa \textbf{propre} mémoire, indépendante des autres. La communication entre processeurs se fait par envoi et réception explicites de messages (comme des lettres). \\
+\hline
+\textbf{Avantage :} programmation plus intuitive, pas besoin de copier les données d'un endroit à l'autre. & \textbf{Avantage :} pas de risque que deux processeurs écrivent au même endroit (pas de \textit{race condition}). Passe à l'échelle sur des milliers de machines. \\
+\textbf{Risque :} \textit{race condition} (deux processeurs écrivent simultanément au même endroit, résultat imprévisible). & \textbf{Inconvénient :} coût de communication sur le réseau, synchronisation explicite nécessaire. \\
+\end{tabular}
+
+\begin{mnemobox}[Analogie pour retenir]
+\textbf{OpenMP} = collègues dans le même bureau, partagent le même tableau blanc. Risque : deux personnes écrivent au même endroit en même temps.\\
+\textbf{MPI} = collègues dans des bureaux séparés, communiquent uniquement par courrier. Chacun a son propre tableau.
+\end{mnemobox}
+
+\subsection{Les niveaux de parallélisme (du plus grossier au plus fin)}
+
+On peut paralléliser à différents niveaux de granularité :
+
+\begin{enumerate}
+  \item \textbf{Machines} (architectures distribuées) : plusieurs ordinateurs connectés en réseau → MPI (Message Passing Interface)
+  \item \textbf{Processeurs} (multi-processeurs SMP --- Symmetric Multi-Processing) : plusieurs processeurs dans la même machine → OpenMP
+  \item \textbf{Threads} (processus légers qui partagent le même espace mémoire) → OpenMP
+  \item \textbf{Unités de calcul superscalaires} : plusieurs unités d'exécution dans un même coeur de processeur
+  \item \textbf{Vecteurs SIMD} (Single Instruction Multiple Data) : une seule instruction traite plusieurs données à la fois (ex : additionner 8 flottants en une seule instruction) → SSE, AVX
+\end{enumerate}
+
+\subsection{Deux sources de parallélisme}
+
+\begin{itemize}
+  \item \textbf{Parallélisme de données} (\textit{Data Parallelism}) : la \textit{même} opération est appliquée simultanément sur des éléments différents d'un tableau. C'est le cas d'une boucle \texttt{for} dont les itérations sont indépendantes. Exemple : calculer le carré de chaque élément d'un tableau de 1000 valeurs, en donnant 250 valeurs à chaque thread.
+  \item \textbf{Parallélisme fonctionnel} (\textit{Task Parallelism}) : des \textit{tâches différentes et indépendantes} s'exécutent simultanément. Exemple : un thread gère le réseau pendant qu'un autre traite l'affichage.
+\end{itemize}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Performance : Speedup, Efficacité, Loi d'Amdahl}
+
+\subsection{Speedup (Accélération) et Efficacité}
+
+\begin{formulabox}[Les formules fondamentales]
+\textbf{Speedup (Accélération)} : combien de fois le programme parallèle est plus rapide que le séquentiel.
+$$S(p) = \frac{T_1}{T_p}$$
+$T_1$ = temps d'exécution sur 1 seul processeur. $T_p$ = temps sur $p$ processeurs.\\
+Un speedup de 5 avec 8 processeurs signifie que le programme va 5 fois plus vite en parallèle.\\[6pt]
+\textbf{Speedup linéaire (idéal)} = $p$ (chaque processeur contribue à 100\%). Jamais atteint en pratique à cause des communications et synchronisations.\\[6pt]
+\textbf{Efficacité} : mesure le pourcentage d'utilisation réelle de chaque processeur (entre 0 et 1, soit 0\% et 100\%).
+$$E(p) = \frac{S(p)}{p} = \frac{T_1}{p \times T_p}$$
+Une efficacité de 0,8 signifie que chaque processeur est utilisé à 80\% de sa capacité.
+\end{formulabox}
+
+\textbf{Exemple numérique :}
+\begin{itemize}
+  \item Algo A : $T_1 = 10$ min, $T_p = 2$ min avec $p = 10$ processeurs → $S = 5$, $E = 0{,}5$ (50\%)
+  \item Algo B : $T_1 = 10$ min, $T_p = 4$ min avec $p = 3$ processeurs → $S = 2{,}5$, $E = 0{,}83$ (83\%)
+  \item L'algo B est \textbf{plus efficace} même si l'algo A est plus rapide : ses processeurs sont mieux utilisés (moins de temps perdu en attente et synchronisation).
+\end{itemize}
+
+\subsection{Loi d'Amdahl --- La formule la plus importante du cours}
+
+\begin{defbox}[Principe de la loi d'Amdahl]
+Tout programme se décompose en deux parties :
+\begin{itemize}
+  \item Une \textbf{partie séquentielle incompressible} de durée $T_s$ : cette partie \textit{ne peut pas} être parallélisée, elle doit s'exécuter sur un seul processeur (ex : initialisation, entrées/sorties, lecture d'un fichier).
+  \item Une \textbf{partie parallélisable} de durée $T_{//}$ : cette partie peut être distribuée sur plusieurs processeurs.
+\end{itemize}
+On note $f = T_s / T_1$ la \textbf{fraction séquentielle} (entre 0 et 1 : si $f = 0{,}1$, alors 10\% du programme est séquentiel).
+\end{defbox}
+
+\begin{formulabox}[Loi d'Amdahl]
+Temps minimum avec $p$ processeurs :
+$$T_p \geq T_s + \frac{T_{//}}{p} = f \cdot T_1 + \frac{(1-f) \cdot T_1}{p}$$
+Speedup maximal avec $p$ processeurs :
+$$S(p) \leq \frac{1}{f + \frac{1-f}{p}} = \frac{p}{1 + (p-1) \cdot f}$$
+\textbf{Limite absolue} (avec un nombre infini de processeurs) :
+$$\boxed{S_{\max} = \lim_{p \to \infty} S(p) = \frac{1}{f}}$$
+\end{formulabox}
+
+\begin{importantbox}[Conséquence cruciale à retenir]
+Le speedup maximal est \textbf{limité par la fraction séquentielle}, même avec un nombre infini de processeurs.\\[4pt]
+Exemple concret : si 5\% du code est séquentiel ($f = 0{,}05$), le speedup maximum possible est $\frac{1}{0{,}05} = \textbf{20}$, même avec 1 million de processeurs. Ajouter plus de processeurs ne sert plus à rien au-delà d'un certain point.\\[4pt]
+Conséquence pratique : pour aller plus vite, il faut en priorité \textbf{réduire la fraction séquentielle} du programme, pas forcément ajouter plus de processeurs.
+\end{importantbox}
+
+\begin{mnemobox}[Mnémo]
+``Le maillon faible détermine la vitesse de la chaîne.'' Une autoroute avec un seul péage bloque tout le flux, même si le reste de la route est libre.
+\end{mnemobox}
+
+\subsection{Coût Optimal}
+
+Un algorithme parallèle est dit à \textbf{coût optimal} si le produit $p \times T_p$ est du même ordre de grandeur que le temps séquentiel optimal $T_{\text{séq}}$ :
+$$p \times T_p = O(T_{\text{séq}})$$
+Autrement dit : si on multiplie le temps d'exécution par le nombre de processeurs, on retrouve à peu près le temps qu'aurait pris le meilleur algorithme séquentiel. Si $p \times T_p \gg T_{\text{séq}}$, les processeurs font beaucoup de travail \textit{inutile} (synchronisations, communications, calculs redondants).
+
+\subsection{Graphe de Précédence}
+
+\begin{defbox}[Définition]
+Un graphe de précédence est un graphe orienté (sans cycle) représentant les dépendances entre les opérations d'un algorithme :
+\begin{itemize}
+  \item Les \textbf{nœuds} représentent les opérations élémentaires (additions, multiplications...).
+  \item Les \textbf{arcs} représentent les contraintes : un arc de A vers B signifie que B \textit{ne peut commencer qu'après} la fin de A (parce que B utilise le résultat de A).
+\end{itemize}
+\end{defbox}
+
+\textbf{Ce qu'on en déduit :}
+\begin{itemize}
+  \item \textbf{Chemin critique} = le plus long chemin du graphe (en nombre d'opérations). C'est la borne inférieure du temps parallèle : on ne peut pas faire mieux, même avec une infinité de processeurs.
+  \item \textbf{Largeur du graphe} = nombre maximum d'opérations exécutables simultanément = nombre de processeurs ``utiles''.
+\end{itemize}
+
+\textbf{Exemple --- Produit de $n$ éléments :}
+En séquentiel : $n-1$ additions en série, durée $O(n)$.\\
+En parallèle avec arbre binaire de réductions : niveau 1 fait $n/2$ additions en parallèle, niveau 2 fait $n/4$, etc. → durée $O(\log_2 n)$ avec $n/2$ processeurs.\\
+Le chemin critique = $\lceil \log_2 n \rceil$ opérations.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{OpenMP (Open Multi-Processing) --- Mémoire Partagée}
+
+\subsection{Principe général : le modèle Fork-Join}
+
+OpenMP repose sur le modèle \textbf{Fork-Join} (fourche-jointure) :
+\begin{enumerate}
+  \item Le programme commence avec un seul \textit{thread} (fil d'exécution) appelé le \textbf{thread maître} (\textit{master thread}).
+  \item Quand on rencontre \texttt{\#pragma omp parallel}, le thread maître \textbf{crée} $N$ threads (c'est le ``fork'' = la fourche : un flux se divise en plusieurs).
+  \item Tous les threads exécutent le bloc en parallèle.
+  \item À la fin du bloc, tous les threads se terminent et se synchronisent (c'est le ``join'' = la jonction : les flux se réunissent).
+  \item Le thread maître reprend l'exécution séquentielle.
+\end{enumerate}
+
+\textbf{Compilation et exécution :}
+\begin{lstlisting}
+gcc -fopenmp -O2 -o monprog source.c    // -fopenmp active le support OpenMP
+OMP_NUM_THREADS=8 ./monprog             // définir le nombre de threads
+\end{lstlisting}
+
+\subsection{Structure de base d'un programme OpenMP}
+
+\begin{lstlisting}
+#include <omp.h>   // Inclure la bibliothèque OpenMP
+
+int main() {
+    printf("Début séquentiel\n");  // Exécuté par 1 seul thread (le maître)
+
+    #pragma omp parallel num_threads(4)   // Créer 4 threads
+    {
+        // Ce bloc est exécuté par LES 4 threads simultanément
+        int tid = omp_get_thread_num();    // Quel est mon numéro ? (0, 1, 2 ou 3)
+        int nthr = omp_get_num_threads();  // Combien de threads au total ?
+        printf("Thread %d sur %d\n", tid, nthr);
+    }  // Fin de la région parallèle : les threads se terminent, le maître reprend
+
+    printf("Fin séquentielle\n");
+    return 0;
+}
+\end{lstlisting}
+
+\subsection{Directives de partage du travail (\textit{worksharing directives})}
+
+Ces directives distribuent automatiquement le travail entre les threads d'une région parallèle. Sans elles, chaque thread exécuterait le même code en entier.
+
+\subsubsection{parallel for --- Paralléliser une boucle}
+
+\begin{lstlisting}
+#pragma omp parallel for
+for (int i = 0; i < N; i++) {
+    a[i] = b[i] + c[i];  // Les N itérations sont réparties entre les threads
+    // Thread 0 traite i=0..N/4-1, Thread 1 traite i=N/4..N/2-1, etc.
+}
+// Barrière de synchronisation implicite ici :
+// TOUS les threads terminent leur portion avant que le programme continue.
+\end{lstlisting}
+
+Le compilateur divise automatiquement les $N$ itérations entre les threads. Le compteur de boucle \texttt{i} est automatiquement \textbf{privé} (chaque thread a sa propre copie, sinon ce serait une catastrophe).
+
+\subsubsection{sections --- Distribuer des blocs de code différents}
+
+\begin{lstlisting}
+#pragma omp parallel sections
+{
+    #pragma omp section
+    { tache_A(); }   // Exécuté par le thread A
+
+    #pragma omp section
+    { tache_B(); }   // Exécuté simultanément par le thread B
+
+    #pragma omp section
+    { tache_C(); }   // Exécuté simultanément par le thread C
+}  // Barrière : on attend que toutes les sections soient terminées
+\end{lstlisting}
+
+\subsubsection{single vs master --- Exécuter un bloc par un seul thread}
+
+\begin{lstlisting}
+#pragma omp parallel
+{
+    travail_parallele();        // Tous les threads travaillent ici
+
+    #pragma omp single
+    { afficher_progression(); } // UN SEUL thread exécute ceci (le premier qui arrive)
+    // BARRIÈRE IMPLICITE : les autres threads attendent ici que single soit terminé.
+    // Important si le résultat doit être visible par tous avant de continuer.
+
+    #pragma omp master
+    { afficher_debug(); }       // UNIQUEMENT le thread 0 (le maître)
+    // PAS de barrière implicite : les autres threads ne s'arrêtent PAS.
+    // À utiliser pour des initialisations non critiques.
+
+    autre_travail();
+}
+\end{lstlisting}
+
+\begin{tipbox}[Différence fondamentale single vs master]
+\textbf{single} : n'importe quel thread (le premier à arriver), avec une \textbf{barrière finale implicite}. Utilisez-le quand les autres threads doivent attendre le résultat.\\
+\textbf{master} : uniquement le thread 0, \textbf{sans barrière finale}. Les autres continuent sans attendre. Utilisez-le pour des affichages de debug ou des initialisations non critiques.
+\end{tipbox}
+
+\subsubsection{critical vs atomic --- Protéger les écritures partagées}
+
+Quand plusieurs threads écrivent dans la même variable, il faut les forcer à s'exécuter l'un après l'autre (sinon : \textit{race condition}, résultat imprévisible).
+
+\begin{lstlisting}
+int compteur = 0;
+
+#pragma omp parallel for
+for (int i = 0; i < N; i++) {
+
+    // MAUVAIS : race condition ! Deux threads peuvent lire compteur=5,
+    // l'incrémenter tous les deux à 6, et écrire 6 deux fois. Résultat : on
+    // a perdu un incrément.
+    compteur++;  // DANGEREUX
+
+    // CORRECT avec critical (section critique) :
+    // Les threads s'exécutent UN PAR UN dans ce bloc (comme une file d'attente).
+    #pragma omp critical
+    { compteur++; }
+
+    // CORRECT avec atomic (opération atomique) :
+    // Plus efficace que critical pour les opérations simples.
+    // Garantit que l'opération est indivisible (non interrompible).
+    #pragma omp atomic
+    compteur++;
+}
+\end{lstlisting}
+
+\textbf{Différence pratique :} \texttt{critical} peut protéger n'importe quel bloc de code. \texttt{atomic} est limité aux opérations simples (\texttt{x++}, \texttt{x+=val}, \texttt{x=x*val}...) mais est 5 à 10 fois plus rapide.
+
+\subsection{Les Clauses --- Contrôler le statut des variables}
+
+\begin{defbox}[Question fondamentale dans toute région parallèle]
+Chaque variable est soit \textbf{partagée} (\textit{shared}) : tous les threads lisent et écrivent au même emplacement mémoire, soit \textbf{privée} (\textit{private}) : chaque thread a sa propre copie indépendante.
+
+\textbf{Règle par défaut :} les variables déclarées \textit{avant} la région parallèle sont \textbf{shared} par défaut. Les variables déclarées \textit{à l'intérieur} du bloc sont automatiquement \textbf{private}.
+\end{defbox}
+
+\begin{tabular}{L{3.5cm}L{10.5cm}}
+\toprule
+\textbf{Clause} & \textbf{Explication} \\
+\midrule
+\texttt{private(var)} & Chaque thread reçoit une nouvelle copie \textbf{non initialisée} de \texttt{var}. La variable originale n'est pas modifiée. Utiliser pour les variables temporaires locales à chaque itération. \\
+\texttt{firstprivate(var)} & Comme \texttt{private}, mais la copie est \textbf{initialisée avec la valeur courante} de \texttt{var} au moment du fork. \\
+\texttt{lastprivate(var)} & Comme \texttt{private}, mais la valeur du thread qui exécute la \textbf{dernière itération} est copiée dans la variable originale à la fin. \\
+\texttt{shared(var)} & Tous les threads partagent le même emplacement mémoire. Risque de \textit{race condition} si plusieurs threads écrivent. \\
+\texttt{default(none)} & Force le programmeur à déclarer explicitement le statut de \textit{chaque} variable. Bonne pratique pour éviter les oublis. \\
+\texttt{reduction(+:var)} & Variable privée pendant le calcul, puis toutes les copies sont \textbf{combinées} avec l'opérateur \texttt{+} à la fin. Fonctionne avec \texttt{+}, \texttt{*}, \texttt{min}, \texttt{max}, \texttt{\&\&}, \texttt{||}... \\
+\texttt{nowait} & Supprime la barrière de synchronisation implicite de fin d'une directive. Le thread passe à la suite sans attendre les autres. \\
+\bottomrule
+\end{tabular}
+
+\textbf{Exemple complet avec clauses :}
+\begin{lstlisting}
+float a[64], b[64], sum = 0.0;
+int n = 64;
+
+// default(none) oblige à déclarer chaque variable explicitement
+#pragma omp parallel for default(none) \
+    shared(a, b, n) private(i) reduction(+:sum)
+for (int i = 0; i < n; i++) {
+    // Chaque thread accumule dans sa copie locale de sum
+    sum += a[i] * b[i];
+}
+// Après la boucle : sum contient la somme totale (toutes copies addées auto.)
+\end{lstlisting}
+
+\subsubsection{schedule --- Comment répartir les itérations}
+
+\begin{tabular}{L{4cm}L{10cm}}
+\toprule
+\textbf{Valeur} & \textbf{Comportement} \\
+\midrule
+\texttt{schedule(static)} & Divise les itérations en blocs égaux, assignés à l'avance de façon cyclique. Thread 0 prend les itérations 0..N/p-1, Thread 1 prend N/p..2N/p-1... Surcoût nul. Optimal quand toutes les itérations prennent le même temps. \\
+\texttt{schedule(static, k)} & Blocs de taille exactement $k$, assignés cycliquement. Thread 0 prend 0..k-1, Thread 1 prend k..2k-1, puis Thread 0 reprend pk..(p+1)k-1... \\
+\texttt{schedule(dynamic, k)} & La prochaine thread \textit{disponible} prend le prochain bloc de $k$ itérations non encore traitées. Meilleur équilibrage si les itérations ont des durées variables. Surcoût de gestion. \\
+\texttt{schedule(guided, k)} & Blocs de taille décroissante (au moins $k$). Commence grand (peu de surcoût), finit petit (bon équilibrage). \\
+\bottomrule
+\end{tabular}
+
+\begin{tipbox}[Quand choisir dynamic ?]
+\texttt{static} : idéal si toutes les itérations prennent le même temps (boucle uniforme).\\
+\texttt{dynamic} : à préférer si certaines itérations sont bien plus longues que d'autres (matrices creuses, algorithmes de graphe, simulation). Sans \texttt{dynamic}, les threads rapides finissent tôt et \textbf{attendent} les threads lents.
+\end{tipbox}
+
+\subsection{Les Tasks OpenMP --- Parallélisme dynamique}
+
+\begin{defbox}[Concept des tâches]
+Les \texttt{task}s permettent de créer des unités de travail \textit{indépendantes} à la volée, sans connaître leur nombre à l'avance. Chaque tâche créée est placée dans un \textbf{pool de tâches} et exécutée par le premier thread disponible.\\
+Utilisées pour : la récursion (arbres, graphes), les structures irrégulières, les listes chaînées --- là où \texttt{parallel for} ne s'applique pas directement car on ne connaît pas le nombre d'itérations à l'avance.
+\end{defbox}
+
+\begin{lstlisting}
+// Exemple : traitement parallèle d'une liste chaînée (structure irrégulière)
+void traiter_liste(noeud_t *tete) {
+    #pragma omp parallel        // Créer le pool de threads
+    #pragma omp single          // UN seul thread crée les tâches
+    {
+        noeud_t *n = tete;
+        while (n != NULL) {
+            #pragma omp task firstprivate(n)  // Créer une tâche pour ce noeud
+            { traitement(n->data); }           // Exécutée par n'importe quel thread
+            n = n->suivant;
+        }
+        #pragma omp taskwait    // Attendre que TOUTES les tâches soient finies
+    }
+}
+\end{lstlisting}
+
+\textbf{Clause \texttt{if}} --- Éviter les tâches trop petites :
+\begin{lstlisting}
+#define SEUIL 100
+#pragma omp task if(taille > SEUIL)  // Ne créer une tâche que si c'est rentable
+{ traitement_recursif(data, taille); }
+// Si taille <= SEUIL, le code s'exécute directement dans le thread courant.
+// Évite le surcoût de création pour les petites tâches.
+\end{lstlisting}
+
+\textbf{Clause \texttt{depend}} --- Exprimer des dépendances entre tâches :
+\begin{lstlisting}
+int A, B, C;
+#pragma omp task depend(out: A)            // Cette tâche ÉCRIT A (produit)
+{ calculer_A(&A); }
+
+#pragma omp task depend(in: A) depend(out: B)  // Lit A, écrit B → attend la 1ère tâche
+{ calculer_B(A, &B); }
+
+#pragma omp task depend(in: A) depend(out: C)  // Lit A, écrit C → peut tourner en // avec B
+{ calculer_C(A, &C); }
+
+#pragma omp task depend(in: B, C)          // Attend B et C disponibles
+{ combiner(B, C); }
+\end{lstlisting}
+
+\begin{importantbox}[Piège : granularité trop fine]
+Si chaque tâche est trop petite (quelques opérations), le surcoût de création et de gestion des tâches dépasse le gain du parallélisme. Exemple classique : Fibonacci avec \texttt{task} crée $2^n$ tâches → performances \textbf{pires} qu'en séquentiel pour $n$ petit. Toujours définir un seuil minimum avec la clause \texttt{if}.
+\end{importantbox}
+
+\subsection{SIMD (Single Instruction Multiple Data) avec OpenMP}
+
+\begin{defbox}[Qu'est-ce que SIMD ?]
+SIMD = Single Instruction Multiple Data (Une Instruction, Plusieurs Données). Le processeur dispose de registres ``vectoriels'' très larges pouvant contenir plusieurs valeurs numériques. Une seule instruction peut additionner simultanément 8 flottants au lieu d'un seul.\\
+Technologie Intel : SSE (Streaming SIMD Extensions) avec registres 128 bits = 4 flottants. AVX (Advanced Vector Extensions) avec registres 256 bits = 8 flottants. AVX-512 avec registres 512 bits = 16 flottants.
+\end{defbox}
+
+\begin{lstlisting}
+// OpenMP 5 : directive simd pour forcer la vectorisation
+#pragma omp parallel for
+for (int i = 0; i < N; i += 8) {
+    #pragma omp simd aligned(a, b, c: 32)  // Les tableaux sont alignés sur 32 octets
+    for (int j = 0; j < 8; j++) {
+        a[i+j] = b[i+j] * scalaire + c[i+j];  // 8 additions en parallèle
+    }
+}
+// Compilation avec AVX2 (Advanced Vector Extensions 2) :
+// gcc -O3 -mavx2 -fopenmp source.c
+\end{lstlisting}
+
+\subsection{Fonctions de bibliothèque OpenMP importantes}
+
+\begin{tabular}{L{5.5cm}L{8.5cm}}
+\toprule
+\textbf{Fonction} & \textbf{Rôle} \\
+\midrule
+\texttt{omp\_get\_thread\_num()} & Retourne le numéro (identifiant) du thread courant. 0 = thread maître, 1 = premier thread créé... \\
+\texttt{omp\_get\_num\_threads()} & Retourne le nombre total de threads \textit{actifs} dans la région parallèle courante. \\
+\texttt{omp\_get\_max\_threads()} & Retourne le nombre maximum de threads que l'on pourrait utiliser. \\
+\texttt{omp\_get\_num\_procs()} & Retourne le nombre de processeurs/coeurs physiques disponibles. \\
+\texttt{omp\_set\_num\_threads(n)} & Fixe le nombre de threads pour les prochaines régions parallèles. \\
+\texttt{omp\_get\_wtime()} & Retourne le temps courant en secondes (horloge murale). Utiliser \texttt{t2 - t1} pour mesurer une durée. \\
+\texttt{omp\_in\_parallel()} & Retourne 1 (vrai) si appelé depuis l'intérieur d'une région parallèle. \\
+\bottomrule
+\end{tabular}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{MPI (Message Passing Interface) --- Mémoire Distribuée}
+
+\subsection{Concepts fondamentaux}
+
+\begin{defbox}[Vocabulaire MPI à connaître]
+\begin{itemize}
+  \item \textbf{Processus} : programme s'exécutant indépendamment avec sa propre mémoire. Différent d'un thread OpenMP : deux processus MPI ne partagent pas la mémoire, ils doivent explicitement s'envoyer des messages.
+  \item \textbf{Communicateur} (Communicator) : groupe de processus pouvant s'envoyer des messages entre eux. Par défaut : \texttt{MPI\_COMM\_WORLD} = tous les processus lancés.
+  \item \textbf{Rang} (Rank) : identifiant unique d'un processus dans un communicateur. Numéroté de $0$ à $\text{taille}-1$. C'est l'``adresse'' du processus.
+  \item \textbf{Tag} (Étiquette) : entier qui permet de différencier plusieurs messages envoyés entre les mêmes processus (comme le numéro d'objet d'un courrier).
+\end{itemize}
+\end{defbox}
+
+\begin{mnemobox}[Analogie MPI pour retenir]
+MPI = système postal. Chaque processus est une maison avec une adresse (le rang). Le facteur achemine les colis (messages) en fonction de l'adresse. Le tag est l'objet du courrier (distinguer ``facture'' de ``lettre personnelle'' venant du même expéditeur).
+\end{mnemobox}
+
+\subsection{Structure de base d'un programme MPI}
+
+\begin{lstlisting}
+#include <mpi.h>      // Inclure la bibliothèque MPI
+#include <stdio.h>
+
+int main(int argc, char *argv[]) {
+    int rang, taille;
+
+    MPI_Init(&argc, &argv);  // Rejoindre la machine parallèle (DOIT être appelé en premier)
+    MPI_Comm_rank(MPI_COMM_WORLD, &rang);    // Obtenir mon rang (mon identifiant unique)
+    MPI_Comm_size(MPI_COMM_WORLD, &taille);  // Combien de processus au total ?
+
+    printf("Je suis le processus %d sur %d\n", rang, taille);
+
+    MPI_Finalize();  // Quitter proprement la machine parallèle (DOIT être appelé en dernier)
+    return 0;
+}
+// Compilation : mpicc -o prog source.c          (mpicc = compilateur MPI pour C)
+// Exécution   : mpirun -np 4 ./prog             (lancer 4 processus)
+// Sur cluster : srun ./prog                     (dans un script SLURM)
+\end{lstlisting}
+
+\subsection{Communications point à point}
+
+\subsubsection{MPI\_Send et MPI\_Recv (communications bloquantes)}
+
+\begin{lstlisting}
+// Envoi BLOQUANT (Blocking Send) :
+// Cette fonction ne retourne PAS tant que le message n'a pas quitté le buffer.
+int MPI_Send(
+    const void *buf,    // Pointeur sur les données à envoyer
+    int count,          // Nombre d'éléments à envoyer
+    MPI_Datatype type,  // Type des données : MPI_INT, MPI_FLOAT, MPI_DOUBLE, MPI_CHAR...
+    int dest,           // Rang du destinataire (qui reçoit ?)
+    int tag,            // Étiquette du message (pour distinguer plusieurs messages)
+    MPI_Comm comm       // Communicateur (groupe) : MPI_COMM_WORLD en général
+);
+
+// Réception BLOQUANTE (Blocking Receive) :
+// Cette fonction BLOQUE jusqu'à ce qu'un message correspondant arrive.
+int MPI_Recv(
+    void *buf,          // Buffer où stocker le message reçu
+    int count,          // Taille maximale du buffer (en nombre d'éléments)
+    MPI_Datatype type,
+    int source,         // Rang de l'expéditeur (MPI_ANY_SOURCE = n'importe qui)
+    int tag,            // Étiquette attendue (MPI_ANY_TAG = n'importe laquelle)
+    MPI_Comm comm,
+    MPI_Status *status  // Infos sur le message reçu. MPI_STATUS_IGNORE si inutile.
+);
+\end{lstlisting}
+
+\textbf{Utiliser MPI\_ANY\_SOURCE} pour recevoir du premier arrivé :
+\begin{lstlisting}
+MPI_Status status;
+MPI_Recv(&val, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &status);
+int expediteur = status.MPI_SOURCE;  // Qui a envoyé ce message ?
+int tag_recu   = status.MPI_TAG;     // Quel tag avait-il ?
+\end{lstlisting}
+
+\subsubsection{Communications non bloquantes (ISend/IRecv)}
+
+\begin{lstlisting}
+MPI_Request req_send, req_recv;
+int envoi[100], reception[100];
+
+// Lancer l'envoi SANS bloquer (le I = Immediate = immédiat)
+MPI_Isend(envoi, 100, MPI_INT, dest, 0, MPI_COMM_WORLD, &req_send);
+
+// Lancer la réception SANS bloquer
+MPI_Irecv(reception, 100, MPI_INT, source, 0, MPI_COMM_WORLD, &req_recv);
+
+// ICI : faire des calculs pendant que les communications se font en arrière-plan
+// C'est le "recouvrement calcul/communication" (overlap)
+faire_des_calculs_independants();
+
+// Attendre la fin des communications avant d'utiliser les buffers
+MPI_Wait(&req_send, MPI_STATUS_IGNORE);  // Attendre la fin de l'envoi
+MPI_Wait(&req_recv, MPI_STATUS_IGNORE);  // Attendre la fin de la réception
+// reception[] est maintenant disponible
+\end{lstlisting}
+
+\begin{tipbox}[Pourquoi utiliser les communications non bloquantes ?]
+Avec les fonctions bloquantes (\texttt{MPI\_Send/Recv}), le processeur reste \textit{inactif} pendant que les données voyagent sur le réseau. Avec les non bloquantes (\texttt{MPI\_Isend/Irecv}), on peut \textbf{calculer} pendant que les données voyagent : c'est le \textbf{recouvrement calcul/communication}. Gain potentiel très important sur les gros clusters.
+\end{tipbox}
+
+\subsection{DEADLOCK (Blocage mutuel) --- Le piège classique}
+
+\begin{importantbox}[Scénario de deadlock MPI --- TRÈS IMPORTANT]
+\begin{lstlisting}
+// Code FAUX --- DEADLOCK garanti avec deux processus !
+// P0 et P1 exécutent le même code :
+MPI_Send(&data, 1, MPI_INT, (rang+1)%2, 0, MPI_COMM_WORLD);  // P0 attend P1, P1 attend P0
+MPI_Recv(&data, 1, MPI_INT, (rang+1)%2, 0, MPI_COMM_WORLD, &st);
+// PROBLÈME : MPI_Send bloquant attend que le destinataire soit prêt à recevoir.
+// P0 attend que P1 fasse Recv. Mais P1 est aussi bloqué dans Send, attendant P0.
+// → Les deux s'attendent mutuellement indéfiniment = DEADLOCK (blocage mortel).
+\end{lstlisting}
+\end{importantbox}
+
+\begin{lstlisting}
+// Solution 1 : ALTERNER les rôles (un envoie d'abord, l'autre reçoit d'abord)
+if (rang == 0) {
+    MPI_Send(&data, 1, MPI_INT, 1, 0, MPI_COMM_WORLD);   // P0 envoie en premier
+    MPI_Recv(&data, 1, MPI_INT, 1, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+} else {  // rang == 1
+    MPI_Recv(&data, 1, MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE); // P1 reçoit d'abord
+    MPI_Send(&data, 1, MPI_INT, 0, 0, MPI_COMM_WORLD);
+}
+
+// Solution 2 : MPI_Sendrecv (envoi et réception en une seule opération atomique)
+MPI_Sendrecv(&envoi, 1, MPI_INT, dest,   0,
+             &recu,  1, MPI_INT, source, 0,
+             MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+
+// Solution 3 : utiliser les communications NON BLOQUANTES
+MPI_Isend(..., &req1);
+MPI_Irecv(..., &req2);
+MPI_Wait(&req1, ...);
+MPI_Wait(&req2, ...);
+\end{lstlisting}
+
+\subsection{Communications collectives}
+
+Les communications collectives impliquent \textbf{tous} les processus du communicateur et doivent être appelées par \textbf{tous} simultanément (pas seulement quelques-uns).
+
+\begin{tabular}{L{4.5cm}L{9.5cm}}
+\toprule
+\textbf{Fonction} & \textbf{Description} \\
+\midrule
+\texttt{MPI\_Barrier(comm)} & \textbf{Barrière de synchronisation} : tous les processus attendent que le dernier arrive avant de continuer. Utile pour mesurer le temps sans biais. \\
+\texttt{MPI\_Bcast(\&buf, n, t, root, comm)} & \textbf{Diffusion} : le processus \texttt{root} envoie ses données à \textit{tous} les autres. \\
+\texttt{MPI\_Scatter(\&send, sc, st, \&recv, rc, rt, root, comm)} & \textbf{Distribution} : le processus \texttt{root} découpe son tableau en $p$ portions égales et envoie la $i$-ème portion au processus $i$. \\
+\texttt{MPI\_Gather(\&send, sc, st, \&recv, rc, rt, root, comm)} & \textbf{Collecte} : chaque processus envoie son tableau au \texttt{root} qui les concatène. C'est l'inverse de Scatter. \\
+\texttt{MPI\_Reduce(\&s, \&r, n, t, op, root, comm)} & \textbf{Réduction} : chaque processus envoie une valeur, le \texttt{root} reçoit le résultat de l'opération \texttt{op} (somme, max, min...) sur toutes les valeurs. \\
+\texttt{MPI\_Allreduce(\&s, \&r, n, t, op, comm)} & Comme Reduce, mais \textit{tous} les processus reçoivent le résultat (pas seulement root). \\
+\bottomrule
+\end{tabular}
+
+\textbf{Opérations disponibles pour MPI\_Reduce :} \texttt{MPI\_SUM} (somme), \texttt{MPI\_MAX} (maximum), \texttt{MPI\_MIN} (minimum), \texttt{MPI\_PROD} (produit), \texttt{MPI\_LAND} (ET logique), \texttt{MPI\_LOR} (OU logique).
+
+\begin{lstlisting}
+// Exemple complet : chaque processus calcule une somme partielle,
+// puis le processus 0 récupère la somme totale.
+float somme_locale = calculer_ma_part_du_tableau();
+float somme_totale;
+
+// Chaque processus envoie sa somme_locale,
+// le processus 0 reçoit la somme de toutes les sommes locales.
+MPI_Reduce(&somme_locale, &somme_totale, 1, MPI_FLOAT,
+           MPI_SUM,  // Opération : additionner
+           0,        // Processus qui reçoit le résultat (rang 0)
+           MPI_COMM_WORLD);
+
+if (rang == 0)
+    printf("Somme totale = %f\n", somme_totale);
+\end{lstlisting}
+
+\begin{mnemobox}[Mnémo pour les collectifs]
+\textbf{Bcast} = ``je crie à tout le monde'' (broadcast = diffusion).\\
+\textbf{Scatter} = ``je disperse des morceaux différents'' (scatter = disperser).\\
+\textbf{Gather} = ``je récolte les morceaux de tout le monde'' (gather = rassembler).\\
+\textbf{Reduce} = ``je récolte ET je calcule un résultat global'' (reduce = réduire à une valeur).\\
+\textbf{Allreduce} = Reduce mais tout le monde reçoit le résultat final.
+\end{mnemobox}
+
+\subsection{Topologie en anneau}
+
+\begin{lstlisting}
+// Calculer les voisins dans un anneau de P processus
+int voisin_droite = (rang + 1) % taille;
+int voisin_gauche = (rang - 1 + taille) % taille;
+// Le +taille dans le voisin_gauche évite les valeurs négatives pour le processus 0 :
+// rang 0 : voisin_gauche = (-1 + P) % P = P-1 (correct !)
+// Exemple avec 4 processus : P0 - P1 - P2 - P3 - P0 (anneau)
+\end{lstlisting}
+
+\subsection{Mesure du temps avec MPI}
+
+\begin{lstlisting}
+double t1 = MPI_Wtime();  // Temps courant en secondes (horloge murale, pas CPU)
+// ... code à mesurer ...
+double t2 = MPI_Wtime();
+if (rang == 0)
+    printf("Temps d'exécution = %.4f secondes\n", t2 - t1);
+// Remarque : ne PAS utiliser clock() en MPI. clock() mesure le temps CPU d'un seul
+// processus, pas le temps réel. MPI_Wtime() mesure le vrai temps écoulé.
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Tableaux Récapitulatifs}
+
+\begin{multicols}{2}
+
+\begin{importantbox}[Les 5 pièges classiques à l'examen]
+\begin{enumerate}
+  \item \textbf{Deadlock MPI} : deux \texttt{MPI\_Send} en même temps sans \texttt{MPI\_Recv} en face → alterner les rôles ou utiliser non-bloquant
+  \item \textbf{Race condition OpenMP} : écriture partagée sans protection → \texttt{critical}, \texttt{atomic} ou \texttt{reduction}
+  \item \textbf{private/shared oublié} : oublier de déclarer \texttt{private} → les threads s'écrasent
+  \item \textbf{Loi d'Amdahl} : $S_{\max} = 1/f$, pas infini
+  \item \textbf{Tasks trop fines} : créer trop de petites tâches → surcoût supérieur au gain
+\end{enumerate}
+\end{importantbox}
+
+\columnbreak
+
+\begin{tipbox}[Récap OpenMP rapide]
+\begin{tabular}{L{3.5cm}L{3.5cm}}
+Paralléliser boucle & \texttt{parallel for} \\
+Variable locale & \texttt{private(v)} \\
+Accumuler & \texttt{reduction(+:v)} \\
+Protéger écriture & \texttt{critical} / \texttt{atomic} \\
+Synchroniser & \texttt{barrier} \\
+1 seul thread & \texttt{single} \\
+Tâches dynamiques & \texttt{task} + \texttt{taskwait} \\
+Vectoriser & \texttt{simd} \\
+\end{tabular}
+\end{tipbox}
+
+\end{multicols}
+
+\begin{tipbox}[Récap MPI rapide]
+\begin{tabular}{L{5cm}L{9cm}}
+Envoyer à 1 processus & \texttt{MPI\_Send(\&buf, n, type, dest, tag, comm)} \\
+Recevoir d'1 processus & \texttt{MPI\_Recv(\&buf, n, type, src, tag, comm, \&status)} \\
+Envoyer sans bloquer & \texttt{MPI\_Isend(..., \&req)} + \texttt{MPI\_Wait(\&req, ...)} \\
+Diffuser à tous & \texttt{MPI\_Bcast(\&buf, n, type, root, comm)} \\
+Distribuer des portions & \texttt{MPI\_Scatter(..., root, comm)} \\
+Collecter des portions & \texttt{MPI\_Gather(..., root, comm)} \\
+Somme globale (root reçoit) & \texttt{MPI\_Reduce(\&s, \&r, 1, type, MPI\_SUM, 0, comm)} \\
+Somme globale (tous reçoivent) & \texttt{MPI\_Allreduce(\&s, \&r, 1, type, MPI\_SUM, comm)} \\
+Synchroniser tout le monde & \texttt{MPI\_Barrier(comm)} \\
+Mesurer le temps réel & \texttt{MPI\_Wtime()} \\
+\end{tabular}
+\end{tipbox}
+
+\end{document}

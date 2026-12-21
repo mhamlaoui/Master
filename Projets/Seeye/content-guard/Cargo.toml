@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/policy-core", "crates/native-bridge"]
+resolver = "2"

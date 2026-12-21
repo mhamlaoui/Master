@@ -1,0 +1,25 @@
+{
+  "checks": 5,
+  "shots": [
+    {
+      "name": "guard-unknown",
+      "red_pixels": 0,
+      "expected_visible": false
+    },
+    {
+      "name": "guard-cancelled-active",
+      "red_pixels": 0,
+      "expected_visible": false
+    },
+    {
+      "name": "guard-confirmed-pause",
+      "red_pixels": 49152,
+      "expected_visible": true
+    },
+    {
+      "name": "guard-stale-pause",
+      "red_pixels": 0,
+      "expected_visible": false
+    }
+  ]
+}
